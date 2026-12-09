@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Disney Magic Galleryの運営者情報ページです。サイトのコンセプト「Nikon Zfcで撮る、写真好きのための東京ディズニーリゾート攻略」と、運営者まい（使用機材：Nikon Zfc / Z50）のプロフィールを紹介します。">
+    <title>運営者情報・このサイトについて | Disney Magic Gallery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ヘッダーのスタイル */
+header {
+    background-color: #ffffff;
+    padding: 20px 0 10px;
+    text-align: center;
+    border-bottom: 1px solid #eaeaea;
+}
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+header h1 , header .site-logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1a1a1a;
+    letter-spacing: 1px;
+}
+header h1 span , header .site-logo span {
+    color: #00bcd4; /* Magicの部分の色 */
+}
+
+/* ナビゲーションメニューのスタイル */
+.global-nav {
+    background-color: #ffffff;
+    border-bottom: 1px solid #eaeaea;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 10px 0;
+}
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 0 20px;
+    flex-wrap: wrap; /* スマホなどで折り返す設定 */
+}
+.nav-container a {
+    text-decoration: none;
+    color: #555; /* 通常時の文字色（グレー） */
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.3s ease; /* ふわっと色が変わるアニメーション */
+}
+
+/* マウスを乗せた時(hover) と 現在いるページ(active) の色 */
+.nav-container a:hover, 
+.nav-container a.active {
+    color: #00bcd4; /* アクティブ時の文字色（青緑） */
+}
+        /* 共通スタイル・レイアウト（article.htmlと同じ設定です） */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #f8f9fa; color: #333; line-height: 1.6; }
+        header { background-color: #ffffff; border-bottom: 1px solid #eaeaea; position: sticky; top: 0; z-index: 100; padding: 20px 0; }
+        .header-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+        header h1 , header .site-logo { font-size: 24px; font-weight: 700; color: #1a1a1a; letter-spacing: 1px; text-decoration: none; }
+        header h1 span , header .site-logo span { color: #00bcd4; }
+        header a { text-decoration: none; }
+        
+        .global-nav { background-color: #ffffff; border-bottom: 1px solid #eaeaea; position: sticky; top: 0; z-index: 100; padding: 10px 0; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: center; gap: 30px; padding: 0 20px; }
+        .nav-container a { text-decoration: none; color: #555; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; transition: color 0.3s; }
+        .nav-container a:hover, .nav-container a.active { color: #00bcd4; }
+
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; display: flex; gap: 40px; }
+        .main-content { flex: 1; min-width: 0; background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .sidebar { width: 300px; flex-shrink: 0; }
+
+        .article-header { margin-bottom: 30px; border-bottom: 1px solid #eee; padding-bottom: 20px; }
+        .article-category { display: inline-block; background-color: #00bcd4; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-bottom: 15px; }
+        .article-title { font-size: 28px; line-height: 1.4; margin-bottom: 15px; color: #1a1a1a; }
+        .article-meta { color: #888; font-size: 14px; }
+        .article-eyecatch img { width: 100%; border-radius: 8px; margin-bottom: 30px; background-color: #eee; }
+        .article-body h2 { font-size: 22px; color: #1a1a1a; border-left: 5px solid #00bcd4; padding-left: 15px; margin: 40px 0 20px; }
+        .article-body p { margin-bottom: 20px; font-size: 16px; line-height: 1.8; }
+
+        .sidebar-widget { background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 30px; }
+        .sidebar-title { font-size: 18px; font-weight: bold; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #f0f0f0; }
+        .sidebar-title i { color: #00bcd4; margin-right: 8px; }
+        .ad-space { background-color: #e0e0e0; height: 250px; display: flex; align-items: center; justify-content: center; color: #888; border-radius: 4px; }
+
+        footer { background-color: #1a1a1a; color: #888; padding: 30px 20px; text-align: center; font-size: 14px; margin-top: 60px;}
+        @media (max-width: 768px) { .container { flex-direction: column; } .sidebar { width: 100%; } .main-content { padding: 20px; } }
+            .article-body ul { margin: 0 0 20px 1.5em; line-height: 1.8; font-size: 16px; }
+        .article-body li { margin-bottom: 8px; }
+        .article-body a { color: #00bcd4; }
+        .article-body h3 { font-size: 18px; color: #1a1a1a; margin: 30px 0 12px; }
+    </style>
+</head>
+<body>
+<header>
+        <div class="header-container">
+            <a href="index.html" style="text-decoration: none;"><div class="site-logo">Disney<span>Magic</span> Gallery</div></a>
+        </div>
+    </header>
+
+    <nav class="global-nav">
+        <div class="nav-container">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="parade.html"><i class="fas fa-book-open"></i> パークガイド</a>
+            <a href="photo_gallery.html"><i class="fas fa-images"></i> フォトギャラリー</a>
+            <a href="food_top.html"><i class="fas fa-utensils"></i> レストラン・フード</a>
+            <a href="couple.html"><i class="fas fa-heart"></i> カップル向け情報</a>
+            <a href="movie_list.html"><i class="fas fa-film"></i> 映画・考察</a>
+            <a href="minigame.html"><i class="fas fa-gamepad"></i> ミニゲーム</a>
+            <a href="showcase.html"><i class="fas fa-trophy"></i> 投稿企画</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <main class="main-content">
+            <article>
+                <div class="article-header">
+                    <span class="article-category">サイト情報</span>
+                    <h1 class="article-title">運営者情報・このサイトについて</h1>
+                    <div class="article-meta"><i class="far fa-user"></i> 運営者：まい</div>
+                </div>
+
+                <div class="article-body">
+                    <p>Disney Magic Galleryは、「Nikon Zfcで撮る、写真好きのための東京ディズニーリゾート攻略」をコンセプトにした、非公式ファンサイトです。</p>
+
+                    <h2>このサイトについて</h2>
+                    <p>パークで撮った写真をきれいに残したい。せっかく行くなら、アトラクションもショーもフードも効率よく楽しみたい。そんな写真好きの目線で、撮影テクニック、パークの回り方、レストラン・フード情報、映画の考察などを発信しています。</p>
+                    <ul>
+                        <li>パレードや夜景などの撮影テクニック・カメラ設定</li>
+                        <li>アトラクションやショーを効率よく楽しむパークガイド</li>
+                        <li>レストラン・フードのレポート</li>
+                        <li>ディズニー映画のレビュー・考察</li>
+                        <li>写真を使ったミニゲーム（クイズ）</li>
+                    </ul>
+
+                    <h2>運営者プロフィール</h2>
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <img src="images/profile-icon.jpg" alt="まい" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                        <p style="font-size: 18px; font-weight: bold; color: #1a1a1a; margin: 12px 0 5px;">まい (mai_._._disney)</p>
+                        <p style="font-size: 13px; color: #888;">'04 / Tokyo 🏰✨</p>
+                    </div>
+                    <p>「好きなものを好きなだけ🗝️」を大切に、ディズニーの世界を追いかけています。パークの何気ない風景やキャラクターたちの一瞬の輝きをエモく切り取るのが至福の時間。アトラクションやバックグラウンドストーリーからショー・パレード、フードまで全部大好きで、効率的なパークの回り方まで日々研究中です。</p>
+                    <p>ブログでは、Instagramに載せきれない濃い情報をお届けします。DMでの交流も大歓迎です◎</p>
+                    <h3>使用機材</h3>
+                    <ul>
+                        <li>Nikon Zfc</li>
+                        <li>Nikon Z50</li>
+                    </ul>
+                    <p style="text-align: center; margin: 30px 0;">
+                        <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 10px; color: #fff; background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aec 90%); padding: 12px 26px; border-radius: 30px; text-decoration: none; font-weight: bold; font-size: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.15);"><i class="fab fa-instagram" style="font-size: 20px;"></i> Instagramをフォローする</a>
+                    </p>
+
+                    <h2>当サイトの位置づけ</h2>
+                    <p>当サイトは非公式のファンサイトであり、株式会社オリエンタルランドおよびウォルト・ディズニー・カンパニーとは一切関係ありません。パークの最新情報は<a href="https://www.tokyodisneyresort.jp/" target="_blank" rel="noopener noreferrer">東京ディズニーリゾート公式サイト</a>でご確認ください。</p>
+                    <p>個人情報の取り扱いについては<a href="privacy.html">プライバシーポリシー</a>を、お問い合わせは<a href="contact.html">お問い合わせページ</a>をご覧ください。</p>
+                </div>
+            </article>
+        </main>
+
+<aside class="sidebar">
+<div class="sidebar-widget">
+    <h4 class="sidebar-title"><i class="fas fa-user-circle" style="color: #00bcd4;"></i> Profile</h4>
+    <div style="text-align: center;">
+        <!-- アイコン画像（images/profile-icon.jpgを実際の画像ファイル名に変更してください） -->
+        <img src="images/profile-icon.jpg" alt="まい" style="width: 100px; height: 100px; border-radius: 50%; margin-bottom: 12px; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+        <p style="font-size: 16px; font-weight: bold; color: #1a1a1a; margin-bottom: 5px;">まい (mai_._._disney)</p>
+        <p style="font-size: 12px; color: #888; margin-bottom: 15px;">'04 / Tokyo 🏰✨</p>
+        <p style="font-size: 13px; text-align: left; line-height: 1.7; color: #444;">
+            「好きなものを好きなだけ🗝️」を大切に、Disneysの世界を追いかけています。パークの何気ない風景やキャラクターたちの一瞬の輝きをエモく切り取るのが至福の時間。<br><br>
+            アトラクションやBGSからショーパレにフードまで全部大好きです♡効率的なパークの回り方まで日々研究中🏰🖤 ブログでは、インスタに載せきれない濃い情報をお届けします！DMでの交流も大歓迎です◎
+        </p>
+        
+        <!-- サイドバー内のSNSリンク -->
+        <div style="margin-top: 20px; display: flex; justify-content: center; gap: 15px;">
+            <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer" style="color: #E1306C; font-size: 24px; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'"><i class="fab fa-instagram"></i></a>
+            <a href="https://x.com/mai_disney_1118?s=11" target="_blank" rel="noopener noreferrer" style="color: #1DA1F2; font-size: 24px; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+    </div>
+</div>
+
+            <!-- 収益化：サイドバー広告 -->
+            <div class="sidebar-widget" style="padding: 15px; background: #fafafa; border: 1px solid #eaeaea;">
+                <p style="font-size: 11px; color: #888; text-align: center; margin-bottom: 8px;">スポンサーリンク</p>
+                <div style="width: 100%; height: 250px; background-color: #e0e0e0; display: flex; align-items: center; justify-content: center; color: #888; font-size: 12px; border-radius: 4px;">
+                    Google AdSense (250x250)
+                </div>
+            </div>
+
+            <!-- 人気記事（回遊率アップ） -->
+            <div class="sidebar-widget">
+                <h4 class="sidebar-title"><i class="fas fa-fire"></i> 人気の記事</h4>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 15px; border-bottom: 1px dotted #eee; padding-bottom: 10px;">
+                        <a href="article2.html" style="text-decoration: none; color: #333; font-size: 13px; font-weight: bold; display: block; transition: color 0.3s;" onmouseover="this.style.color='#00bcd4'" onmouseout="this.style.color='#333'">【完全保存版】スマホでプロ級！夜のシンデレラ城をエモく撮る3つの裏技</a>
+                    </li>
+                    <li style="margin-bottom: 15px; border-bottom: 1px dotted #eee; padding-bottom: 10px;">
+                        <a href="article.html" style="text-decoration: none; color: #333; font-size: 13px; font-weight: bold; display: block; transition: color 0.3s;" onmouseover="this.style.color='#00bcd4'" onmouseout="this.style.color='#333'">Dパレード撮影の設定公開！シャッタースピードの正解は？</a>
+                    </li>
+                    <li style="margin-bottom: 10px;">
+                        <a href="article3.html" style="text-decoration: none; color: #333; font-size: 13px; font-weight: bold; display: block; transition: color 0.3s;" onmouseover="this.style.color='#00bcd4'" onmouseout="this.style.color='#333'">知らなきゃ損！パレード待ち時間を劇的に減らす攻略ルート</a>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+<footer>
+        <div style="margin-bottom: 20px; display: flex; justify-content: center; gap: 25px;">
+            <!-- Instagramリンク -->
+            <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; width: 45px; height: 45px; border-radius: 50%; color: #fff; background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aec 90%); font-size: 22px; text-decoration: none; transition: transform 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <!-- X (Twitter) リンク -->
+            <a href="https://x.com/mai_disney_1118?s=11" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; width: 45px; height: 45px; border-radius: 50%; color: #fff; background-color: #111; font-size: 20px; text-decoration: none; transition: transform 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                <i class="fa-brands fa-x-twitter"></i>
+            </a>
+        </div>
+        <p>&copy; 2026 Disney Magic Gallery by まい. All Rights Reserved.</p>
+        <p style="font-size: 12px; margin-top: 15px;"><a href="privacy.html" style="color: #ccc; text-decoration: none;">プライバシーポリシー</a> ｜ <a href="about.html" style="color: #ccc; text-decoration: none;">運営者情報</a> ｜ <a href="contact.html" style="color: #ccc; text-decoration: none;">お問い合わせ</a></p>
+        <p style="font-size: 11px; margin-top: 10px; color: #555;">当サイトは非公式のファンサイトであり、株式会社オリエンタルランドおよびウォルト・ディズニー・カンパニーとは一切関係ありません。</p>
+            <p style="font-size: 11px; margin-top: 10px;">当サイトは非公式ファンサイトです。東京ディズニーリゾート公式サイトではありません。｜ Instagram: <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer">@mai_._._disney</a></p>
+    </footer>
+</body>
+</html>

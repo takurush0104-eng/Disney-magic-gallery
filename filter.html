@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="パークで撮った写真を魔法のように現像・デコレーションできるツールページです。フレームや加工を使って、お気に入りの一枚を物語のような仕上がりにできます。">
+    <title>魔法の現像＆デコレーション | Disney Magic Gallery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #1a1a1a; color: #fff; line-height: 1.6; padding: 40px 20px; text-align: center; }
+        
+        .header h1 { font-size: 28px; margin-bottom: 10px; }
+        .header p { color: #aaa; margin-bottom: 30px; font-size: 14px; }
+
+        .controls { background-color: #2a2a2a; padding: 20px; border-radius: 12px; max-width: 900px; margin: 0 auto 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        
+        .file-upload-wrapper { margin-bottom: 20px; }
+        .file-upload-wrapper input[type="file"] { display: none; }
+        .file-upload-btn { display: inline-block; background-color: #444; color: #fff; padding: 12px 25px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: background 0.3s; }
+        .file-upload-btn:hover { background-color: #555; }
+
+        /* ボタン群のレイアウト調整 */
+        .button-group-title { font-size: 14px; color: #aaa; margin: 15px 0 10px; border-bottom: 1px solid #444; padding-bottom: 5px; text-align: left; max-width: 800px; margin-left: auto; margin-right: auto; }
+        .filter-btns { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-bottom: 15px; }
+        
+        .btn { background-color: #00bcd4; color: #fff; border: none; padding: 12px 20px; border-radius: 25px; font-weight: bold; cursor: pointer; transition: opacity 0.3s, transform 0.2s; }
+        .btn:hover { opacity: 0.8; transform: scale(1.05); }
+        .btn:disabled { background-color: #555; color: #888; cursor: not-allowed; transform: none; }
+        
+        .btn-deco { background-color: #ff4081; } /* デコレーション系のボタン色 */
+        .btn-reset { background-color: #dc3545; }
+
+        .canvas-container { max-width: 800px; margin: 0 auto; background-image: linear-gradient(45deg, #333 25%, transparent 25%, transparent 75%, #333 75%, #333), linear-gradient(45deg, #333 25%, transparent 25%, transparent 75%, #333 75%, #333); background-size: 20px 20px; background-position: 0 0, 10px 10px; border: 2px solid #444; border-radius: 8px; overflow: hidden; }
+        canvas { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1><i class="fas fa-book-open"></i> Storybook Photo Maker</h1>
+        <p>ピクセル演算と描画レイヤーを駆使した、あなただけの魔法の1ページ</p>
+    </div>
+
+    <div class="controls">
+        <div class="file-upload-wrapper">
+            <label class="file-upload-btn">
+                <i class="fas fa-upload"></i> 写真を読み込む
+                <input type="file" id="imageLoader" accept="image/*">
+            </label>
+        </div>
+
+        <div class="button-group-title">1. 色調フィルター（ピクセル演算）</div>
+        <div class="filter-btns">
+            <button class="btn" id="btn-vivid" disabled><i class="fas fa-camera"></i> 風景ビビッド</button>
+            <button class="btn" id="btn-cinema" disabled><i class="fas fa-film"></i> シネマティック</button>
+            <button class="btn" id="btn-storybook" disabled style="background-color: #ff9800;"><i class="fas fa-paint-brush"></i> 絵本の世界（減色＆ウォーム）</button>
+        </div>
+
+        <div class="button-group-title">2. デコレーション（Canvas描画）</div>
+        <div class="filter-btns">
+            <button class="btn btn-deco" id="btn-frame-gold" disabled><i class="fas fa-border-style"></i> 魔法のゴールドフレーム</button>
+            <button class="btn btn-deco" id="btn-frame-polaroid" disabled><i class="fas fa-images"></i> 思い出のポラロイド風</button>
+        </div>
+
+        <div class="filter-btns" style="margin-top: 25px;">
+            <button class="btn btn-reset" id="btn-reset" disabled><i class="fas fa-undo"></i> 最初からやり直す</button>
+        </div>
+    </div>
+
+    <div class="canvas-container">
+        <canvas id="imageCanvas"></canvas>
+    </div>
+
+    <script>
+        const imageLoader = document.getElementById('imageLoader');
+        const canvas = document.getElementById('imageCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        let originalImageData = null;
+        let img = new Image();
+
+        imageLoader.addEventListener('change', function(e) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                img.onload = function() {
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    ctx.drawImage(img, 0, 0);
+                    originalImageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    document.querySelectorAll('.controls .btn').forEach(btn => btn.disabled = false);
+                }
+                img.src = event.target.result;
+            }
+            reader.readAsDataURL(e.target.files[0]);
+        });
+
+        const clamp = (val) => Math.min(255, Math.max(0, val));
+
+        // ==========================================
+        // フィルター処理（ピクセルデータの直接操作）
+        // ==========================================
+        function applyFilter(filterType) {
+            if (!originalImageData) return;
+
+            // フィルターをかける時は常に「元画像」をベースに再計算する
+            const imageData = new ImageData(
+                new Uint8ClampedArray(originalImageData.data),
+                originalImageData.width,
+                originalImageData.height
+            );
+            const data = imageData.data;
+
+            for (let i = 0; i < data.length; i += 4) {
+                let r = data[i];
+                let g = data[i + 1];
+                let b = data[i + 2];
+
+                if (filterType === 'vivid') {
+                    let l = 0.299 * r + 0.587 * g + 0.114 * b;
+                    let sat = 1.3; 
+                    r = l + (r - l) * sat; g = l + (g - l) * sat; b = l + (b - l) * sat;
+                } 
+                else if (filterType === 'cinema') {
+                    r = r * 0.9 + 15; g = g * 0.9 + 15; b = b * 0.9 + 25;
+                }
+                else if (filterType === 'storybook') {
+                    // 【絵本の世界】ポスタリゼーション（減色）アルゴリズム
+                    let step = 40; // この数値が大きいほど色がベタ塗りになる
+                    r = Math.floor(r / step) * step;
+                    g = Math.floor(g / step) * step;
+                    b = Math.floor(b / step) * step;
+                    
+                    // 絵本特有の暖かみ（セピア調）を足す
+                    r += 30; 
+                    g += 15;
+                    b -= 10;
+                }
+
+                data[i] = clamp(r);
+                data[i + 1] = clamp(g);
+                data[i + 2] = clamp(b);
+            }
+            ctx.putImageData(imageData, 0, 0);
+        }
+
+        // ==========================================
+        // デコレーション処理（Canvasの描画API）
+        // ==========================================
+        function applyFrame(frameType) {
+            if (!originalImageData) return;
+            
+            const w = canvas.width;
+            const h = canvas.height;
+            const shortSide = Math.min(w, h); // 縦横短い方を基準に線の太さを決める
+
+            if (frameType === 'gold') {
+                // 外側の白い太枠
+                ctx.strokeStyle = "#ffffff";
+                ctx.lineWidth = shortSide * 0.05; 
+                ctx.strokeRect(0, 0, w, h);
+
+                // 内側のエレガントなゴールドの細枠
+                ctx.strokeStyle = "#d4af37"; 
+                ctx.lineWidth = shortSide * 0.008;
+                let margin = ctx.lineWidth * 6;
+                ctx.strokeRect(margin, margin, w - margin*2, h - margin*2);
+            } 
+            else if (frameType === 'polaroid') {
+                // ポラロイド風の余白（下だけ太い）
+                ctx.fillStyle = "#ffffff";
+                
+                // 上、左、右の枠
+                let border = shortSide * 0.05;
+                let bottomBorder = shortSide * 0.25; // 下の余白を大きく取る
+                
+                ctx.fillRect(0, 0, w, border); // 上
+                ctx.fillRect(0, 0, border, h); // 左
+                ctx.fillRect(w - border, 0, border, h); // 右
+                ctx.fillRect(0, h - bottomBorder, w, bottomBorder); // 下
+
+                // 余白部分にテキストを描画
+                ctx.fillStyle = "#333333";
+                // 画像サイズに合わせてフォントサイズを動的に計算
+                let fontSize = shortSide * 0.08; 
+                ctx.font = `italic bold ${fontSize}px "Times New Roman", serif`;
+                ctx.textAlign = "center";
+                // テキストの配置（中央下部）
+                ctx.fillText("Once Upon a Time...", w / 2, h - (bottomBorder * 0.35));
+            }
+        }
+
+        // イベントリスナーの登録
+        document.getElementById('btn-vivid').addEventListener('click', () => applyFilter('vivid'));
+        document.getElementById('btn-cinema').addEventListener('click', () => applyFilter('cinema'));
+        document.getElementById('btn-storybook').addEventListener('click', () => applyFilter('storybook'));
+        
+        // フレームはフィルターの上に「重ねる」ため、順番に押して組み合わせることができます
+        document.getElementById('btn-frame-gold').addEventListener('click', () => applyFrame('gold'));
+        document.getElementById('btn-frame-polaroid').addEventListener('click', () => applyFrame('polaroid'));
+        
+        document.getElementById('btn-reset').addEventListener('click', () => {
+            if (originalImageData) {
+                ctx.putImageData(originalImageData, 0, 0); // 完全に元の状態にリセット
+            }
+        });
+    </script>
+    <footer style="text-align: center; padding: 20px; font-size: 12px; color: #aaa;">
+        <p>&copy; 2026 Disney Magic Gallery. All Rights Reserved.</p>
+        <p style="font-size: 11px; margin-top: 10px;">当サイトは非公式ファンサイトです。東京ディズニーリゾート公式サイトではありません。｜ Instagram: <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer">@mai_._._disney</a></p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="東京ディズニーリゾートの攻略、BGS（バックグラウンドストーリー）考察、撮影テクニック、映画考察をまとめた非公式ファンサイト「Disney Magic Gallery」のトップページです。">
+    <title>Disney Magic Gallery | パーク攻略・BGS・撮影テクニック＆映画考察</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* 基本スタイル */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* 収益化：広告プレースホルダー（トップ） */
+        .ad-banner-top {
+            background-color: #e9ecef;
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+            color: #888;
+            border-bottom: 1px solid #ddd;
+        }
+        .ad-placeholder {
+            display: inline-block;
+            width: 728px;
+            height: 90px;
+            background-color: #ccc;
+            line-height: 90px;
+            color: #555;
+            font-weight: bold;
+            max-width: 100%;
+        }
+
+        /* ヘッダーとナビゲーション */
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #eaeaea;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 , header .site-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        header h1 span , header .site-logo span {
+            color: #00bcd4;
+        }
+
+        .global-nav {
+            background-color: #ffffff;
+            border-bottom: 1px solid #eaeaea;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 10px 0;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            padding: 0 20px;
+            flex-wrap: wrap;
+        }
+        .nav-container a {
+            text-decoration: none;
+            color: #555;
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s;
+        }
+        .nav-container a:hover, 
+        .nav-container a.active {
+            color: #00bcd4;
+        }
+
+        /* ヒーローセクション */
+        .hero {
+            position: relative;
+            height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-align: center;
+            padding: 0 20px;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: opacity 1.5s ease-in-out;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h2 , .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 15px rgba(0,0,0,0.6);
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 750px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+        }
+
+        /* メインコンテンツエリア */
+        main {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 40px;
+        }
+
+        .main-content {
+            flex: 1;
+        }
+
+        .sidebar {
+            width: 300px;
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h3 {
+            font-size: 28px;
+            color: #1a1a1a;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h3::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background-color: #00bcd4;
+        }
+
+        /* ギャラリー（グリッドレイアウト） */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .gallery-item {
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .image-wrapper {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            background-color: #eee;
+            position: relative;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover .image-wrapper img {
+            transform: scale(1.08);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            backdrop-filter: blur(4px);
+        }
+
+        .item-info {
+            padding: 22px;
+        }
+
+        .item-category {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #00bcd4;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .item-title {
+            font-size: 18px;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .item-desc {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .read-more {
+            display: inline-block;
+            color: #00bcd4;
+            font-size: 13px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .read-more:hover {
+            color: #008ba3;
+            text-decoration: underline;
+        }
+
+        /* サイドバー */
+        .sidebar-widget {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .sidebar-title {
+            font-size: 18px;
+            font-weight: bold;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .sidebar-title i {
+            color: #00bcd4;
+            margin-right: 8px;
+        }
+
+        .affiliate-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            border-bottom: 1px dashed #eee;
+            padding-bottom: 15px;
+        }
+        
+        .affiliate-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .affiliate-img {
+            width: 70px;
+            height: 70px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .affiliate-info h4 {
+            font-size: 13px;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .affiliate-btn {
+            display: inline-block;
+            background-color: #ff9800;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .affiliate-btn:hover {
+            background-color: #e68a00;
+        }
+
+        .ad-sidebar {
+            width: 100%;
+            height: 250px;
+            background-color: #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            font-weight: bold;
+            border-radius: 8px;
+        }
+
+        .sns-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            color: #ffffff;
+            font-size: 18px;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .sns-btn.instagram {
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aec 90%);
+        }
+
+        .sns-btn.x-twitter {
+            background-color: #111111;
+        }
+
+        footer {
+            background-color: #1a1a1a;
+            color: #888;
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        @media (max-width: 992px) {
+            main {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero h2 , .hero h1 {
+                font-size: 30px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .ad-placeholder {
+                width: 100%;
+                height: 50px;
+                line-height: 50px;
+            }
+        }
+    
+        /* 診断ツールのスタイル */
+        .diagnosis-section {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 35px 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            border: 2px solid #e0f7fa;
+        }
+
+        .diagnosis-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .diagnosis-header h3 {
+            font-size: 24px;
+            color: #1a1a1a;
+            position: relative;
+            display: inline-block;
+        }
+
+        .diagnosis-header h3 i {
+            color: #00bcd4;
+            margin-right: 8px;
+        }
+
+        .diagnosis-header p {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .diagnosis-step {
+            display: none;
+        }
+
+        .diagnosis-step.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #00bcd4;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .option-btn {
+            background: #f8f9fa;
+            border: 2px solid #eaeaea;
+            border-radius: 10px;
+            padding: 18px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            color: #444;
+            font-size: 14px;
+        }
+
+        .option-btn:hover, .option-btn.selected {
+            border-color: #00bcd4;
+            background-color: #e0f7fa;
+            color: #008ba3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 188, 212, 0.15);
+        }
+
+        .option-btn i {
+            font-size: 26px;
+            color: #00bcd4;
+        }
+
+        .diagnosis-nav-btns {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+
+        .btn-diag {
+            padding: 10px 24px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn-diag:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-diag-prev {
+            background: #eee;
+            color: #666;
+        }
+
+        .btn-diag-prev:hover {
+            background: #ddd;
+        }
+
+        .btn-diag-next {
+            background: #00bcd4;
+            color: #fff;
+        }
+
+        .btn-diag-next:hover {
+            background: #0097a7;
+        }
+
+        /* 診断結果スタイル */
+        .result-box {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .result-card {
+            background: #f9fbfb;
+            border-radius: 10px;
+            padding: 25px;
+            border-left: 5px solid #00bcd4;
+            margin-bottom: 25px;
+        }
+
+        .result-type-badge {
+            display: inline-block;
+            background: #00bcd4;
+            color: #fff;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .result-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+        }
+
+        .result-desc {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .timeline-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            border-bottom: 2px dashed #b2ebf2;
+            padding-bottom: 8px;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 20px;
+            margin: 15px 0 25px;
+            border-left: 3px solid #b2ebf2;
+        }
+
+        .timeline-item {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26.5px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #00bcd4;
+            box-shadow: 0 0 0 3px #e0f7fa;
+        }
+
+        .timeline-time {
+            font-size: 12px;
+            font-weight: bold;
+            color: #00bcd4;
+            margin-bottom: 3px;
+        }
+
+        .timeline-text {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        .recommended-articles-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .rec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .rec-card {
+            background: #fff;
+            border: 1px solid #eaeaea;
+            border-radius: 8px;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .rec-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.08);
+        }
+
+        .rec-card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+
+        .rec-card-body {
+            padding: 12px;
+        }
+
+        .rec-card-tag {
+            font-size: 10px;
+            color: #00bcd4;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .rec-card-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-top: 4px;
+            line-height: 1.4;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- 収益化：トップバナー広告エリア -->
+    <div class="ad-banner-top">
+        <p style="margin-bottom: 5px;">スポンサーリンク</p>
+        <div class="ad-placeholder">Google AdSense 広告エリア (728x90)</div>
+    </div>
+
+    <header>
+        <div class="header-container">
+            <a href="index.html" style="text-decoration: none;"><div class="site-logo">Disney<span>Magic</span> Gallery</div></a>
+        </div>
+    </header>
+
+    <nav class="global-nav">
+        <div class="nav-container">
+            <a href="index.html" class="active"><i class="fas fa-home"></i> Home</a>
+            <a href="parade.html"><i class="fas fa-book-open"></i> パークガイド</a>
+            <a href="photo_gallery.html"><i class="fas fa-images"></i> フォトギャラリー</a>
+            <a href="food_top.html"><i class="fas fa-utensils"></i> レストラン・フード</a>
+            <a href="couple.html"><i class="fas fa-heart"></i> カップル向け情報</a>
+            <a href="movie_list.html"><i class="fas fa-film"></i> 映画・考察</a>
+            <a href="minigame.html"><i class="fas fa-gamepad"></i> ミニゲーム</a>
+            <a href="showcase.html"><i class="fas fa-trophy"></i> 投稿企画</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-bg" id="hero-bg-current" style="background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1541336032412-2048a678540d?auto=format&fit=crop&w=1200&q=80');"></div>
+        <div class="hero-bg" id="hero-bg-next" style="opacity: 0;"></div>
+        
+        <div class="hero-content">
+            <h1>Capturing the Magic & Stories</h1>
+            <p>パークの絶景写真、知られざるバックグラウンドストーリー（BGS）、徹底攻略ガイド、そしてディズニー映画の深層考察まで。読み応え抜群の記事をお届けします。</p>
+        </div>
+    </section>
+
+    <main>
+        <div class="main-content">
+
+            <!-- ✨ あなたにぴったりのパーク巡りコース診断セクション -->
+            <section class="diagnosis-section" id="diagnosis">
+                <div class="diagnosis-header">
+                    <h3><i class="fas fa-magic"></i> あなたにぴったりのパーク巡りコース診断</h3>
+                    <p>簡単な3ステップの質問に答えるだけ！目的と同伴者に合わせた最適なモデルコース＆攻略記事を提案します✨</p>
+                </div>
+
+                <!-- 診断フォームエリア -->
+                <div id="diag-form-container">
+                    <!-- Step 1: パーク選択 -->
+                    <div class="diagnosis-step active" id="step-1">
+                        <div class="step-title">STEP 1 / 3: どちらのパークへ行きますか？</div>
+                        <div class="options-grid">
+                            <div class="option-btn selected" onclick="selectOption(1, 'land', this)">
+                                <i class="fas fa-castle"></i>
+                                <span>東京ディズニーランド</span>
+                            </div>
+                            <div class="option-btn" onclick="selectOption(1, 'sea', this)">
+                                <i class="fas fa-water"></i>
+                                <span>東京ディズニーシー</span>
+                            </div>
+                        </div>
+                        <div class="diagnosis-nav-btns" style="justify-content: flex-end;">
+                            <button class="btn-diag btn-diag-next" onclick="nextStep(1)">次へ進む <i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: 目的選択 -->
+                    <div class="diagnosis-step" id="step-2">
+                        <div class="step-title">STEP 2 / 3: パークでの一番の目的は？</div>
+                        <div class="options-grid">
+                            <div class="option-btn selected" onclick="selectOption(2, 'photo', this)">
+                                <i class="fas fa-camera"></i>
+                                <span>写真・撮影メイン</span>
+                            </div>
+                            <div class="option-btn" onclick="selectOption(2, 'food', this)">
+                                <i class="fas fa-utensils"></i>
+                                <span>フード＆レストラン巡り</span>
+                            </div>
+                            <div class="option-btn" onclick="selectOption(2, 'attraction', this)">
+                                <i class="fas fa-rocket"></i>
+                                <span>アトラクション＆効率制覇</span>
+                            </div>
+                            <div class="option-btn" onclick="selectOption(2, 'couple', this)">
+                                <i class="fas fa-heart"></i>
+                                <span>ロマンチックデート</span>
+                            </div>
+                        </div>
+                        <div class="diagnosis-nav-btns">
+                            <button class="btn-diag btn-diag-prev" onclick="prevStep(2)"><i class="fas fa-chevron-left"></i> 前へ</button>
+                            <button class="btn-diag btn-diag-next" onclick="nextStep(2)">次へ進む <i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: 同伴者選択 -->
+                    <div class="diagnosis-step" id="step-3">
+                        <div class="step-title">STEP 3 / 3: 誰と一緒に行きますか？</div>
+                        <div class="options-grid">
+                            <div class="option-btn selected" onclick="selectOption(3, 'couple', this)">
+                                <i class="fas fa-user-friends"></i>
+                                <span>カップル / 夫婦</span>
+                            </div>
+                            <div class="option-btn" onclick="selectOption(3, 'friends', this)">
+                                <i class="fas fa-users"></i>
+                                <span>友達同士</span>
+                            </div>
+                            <div class="option-btn" onclick="selectOption(3, 'family', this)">
+                                <i class="fas fa-child"></i>
+                                <span>ファミリー</span>
+                            </div>
+                            <div class="option-btn" onclick="selectOption(3, 'solo', this)">
+                                <i class="fas fa-user"></i>
+                                <span>ひとりイン（ソロ）</span>
+                            </div>
+                        </div>
+                        <div class="diagnosis-nav-btns">
+                            <button class="btn-diag btn-diag-prev" onclick="prevStep(3)"><i class="fas fa-chevron-left"></i> 前へ</button>
+                            <button class="btn-diag btn-diag-next" style="background: #e91e63;" onclick="showResult()"><i class="fas fa-wand-magic-sparkles"></i> 診断結果を見る！</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 診断結果表示エリア -->
+                <div class="result-box" id="result-box"></div>
+            </section>
+
+            <div class="section-title">
+                <h3>Latest Articles & Deep Guides</h3>
+            </div>
+
+            <div class="gallery-grid">
+
+                <article class="gallery-item">
+                    <a href="article11.html" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; height: 100%;">
+                        <div class="image-wrapper">
+                            <span class="badge" style="background-color: #00bcd4;"><i class="fas fa-landmark"></i> TDL BGS</span>
+                            <img src="images/dsc-5712.jpg" alt="ディズニーランド">
+                        </div>
+                        <div class="item-info">
+                            <div class="item-category">TDL BACKSTORY</div>
+                            <h4 class="item-title">【保存版】ディズニーランド（TDL）の深すぎるBGS＆トリビア8選！</h4>
+                            <p class="item-desc">ウエスタンリバー鉄道が1駅の理由や、ビッグサンダーの呪い、ホーンテッドマンションの墓標など、知ればパークが10倍面白くなる物語。</p>
+                            <span class="read-more">記事を読む <i class="fas fa-chevron-right" style="font-size: 10px;"></i></span>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="gallery-item">
+                    <a href="article10.html" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; height: 100%;">
+                        <div class="image-wrapper">
+                            <span class="badge" style="background-color: #00bcd4;"><i class="fas fa-landmark"></i> TDL BGS</span>
+                            <img src="images/dsc-5712.jpg" alt="ディズニーランド">
+                        </div>
+                        <div class="item-info">
+                            <div class="item-category">TDL BACKSTORY</div>
+                            <h4 class="item-title">【保存版】ディズニーランド（TDL）の深すぎるBGS＆トリビア8選！</h4>
+                            <p class="item-desc">ウエスタンリバー鉄道が1駅の理由や、ビッグサンダーの呪い、ホーンテッドマンションの墓標など、知ればパークが10倍面白くなる物語。</p>
+                            <span class="read-more">記事を読む <i class="fas fa-chevron-right" style="font-size: 10px;"></i></span>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="gallery-item">
+                    <a href="article9.html" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; height: 100%;">
+                        <div class="image-wrapper">
+                            <span class="badge" style="background-color: #00bcd4;"><i class="fas fa-landmark"></i> TDL BGS</span>
+                            <img src="images/dsc-5712.jpg" alt="ディズニーランド">
+                        </div>
+                        <div class="item-info">
+                            <div class="item-category">TDL BACKSTORY</div>
+                            <h4 class="item-title">【保存版】ディズニーランド（TDL）の深すぎるBGS＆トリビア8選！</h4>
+                            <p class="item-desc">ウエスタンリバー鉄道が1駅の理由や、ビッグサンダーの呪い、ホーンテッドマンションの墓標など、知ればパークが10倍面白くなる物語。</p>
+                            <span class="read-more">記事を読む <i class="fas fa-chevron-right" style="font-size: 10px;"></i></span>
+                        </div>
+                    </a>
+                </article>
+                
+                <!-- 記事 8：TDL 深すぎるBGS -->
+                <article class="gallery-item">
+                    <a href="article8.html" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; height: 100%;">
+                        <div class="image-wrapper">
+                            <span class="badge" style="background-color: #00bcd4;"><i class="fas fa-landmark"></i> TDL BGS</span>
+                            <img src="images/dsc-5712.jpg" alt="ディズニーランド">
+                        </div>
+                        <div class="item-info">
+                            <div class="item-category">TDL BACKSTORY</div>
+                            <h4 class="item-title">【保存版】ディズニーランド（TDL）の深すぎるBGS＆トリビア8選！</h4>
+                            <p class="item-desc">ウエスタンリバー鉄道が1駅の理由や、ビッグサンダーの呪い、ホーンテッドマンションの墓標など、知ればパークが10倍面白くなる物語。</p>
+                            <span class="read-more">記事を読む <i class="fas fa-chevron-right" style="font-size: 10px;"></i></span>
+                        </div>
+                    </a>
+                </article>
+
+                <!-- 記事 7：ファンタジースプリングス BGS -->
+                <article class="gallery-item">
+                    <a href="article7.html" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; height: 100%;">
+                        <div class="image-wrapper">
+                            <span class="badge" style="background-color: #00bcd4;"><i class="fas fa-magic"></i> 新エリアBGS</span>
+                            <img src="images/dsc-5712.jpg" alt="ファンタジースプリングス">
+                        </div>
+                        <div class="item-info">
+                            <div class="item-category">FANTASY SPRINGS</div>
+                            <h4 class="item-title">【完全網羅】ファンタジースプリングスの深すぎるBGS＆魔法の泉の秘密</h4>
+                            <p class="item-desc">精霊が紡いだ魔法の泉の伝説から、フローズンキングダム、スナグリーダックリングの看板の傷まで、新エリアの物語を徹底解剖！</p>
+                            <span class="read-more">記事を読む <i class="fas fa-chevron-right" style="font-size: 10px;"></i></span>
+                        </div>
+                    </a>
+                </article>
+
+                <!-- 記事 6：ノートルダムの鐘 考察 -->
+                <article class="gallery-item">
+                    <a href="article6.html" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; height: 100%;">
+                        <div class="image-wrapper">
+                            <span class="badge" style="background-color: #00bcd4;"><i class="fas fa-film"></i> 映画深層考察</span>
+                            <img src="images/dsc-5712.jpg" alt="ノートルダム">
+                        </div>
+                        <div class="item-info">
+                            <div class="item-category">DISNEY MOVIE ANALYSIS</div>
+                            <h4 class="item-title">【深層考察】なぜ『ノートルダムの鐘』はDオタを魅了し続けるのか？光と闇の真実</h4>
+                            <p class="item-desc">光と邪悪、アラン・メンケン最高峰の重厚な音楽、そしてカジモドが掴んだ真の救いとは。大人がハマる名作の深層に迫る。</p>
+                            <span class="read-more">記事を読む <i class="fas fa-chevron-right" style="font-size: 10px;"></i></span>
+                        </div>
+                    </a>
+                </article>
+
+                <!-- 記事 5：ディズニーシー トリビア -->
+                <article class="gallery-item">
+                    <a href="article5.html" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; height: 100%;">
+                        <div class="image-wrapper">
+                            <span class="badge" style="background-color: #00bcd4;"><i class="fas fa-walking"></i> TDS散策</span>
+                            <img src="images/dsc-5712.jpg" alt="ディズニーシー">
+                        </div>
+                        <div class="item-info">
+                            <div class="item-category">TDS TRIVIA</div>
+                            <h4 class="item-title">待ち時間ゼロ！ディズニーシーを歩いて味わう究極のトリビア8選</h4>
+                            <p class="item-desc">ミラコスタのだまし絵、ポートディスカバリーの夜空の光、ネモ船長の削り跡まで、歩くだけで感動する極上トリビア。</p>
+                            <span class="read-more">記事を読む <i class="fas fa-chevron-right" style="font-size: 10px;"></i></span>
+                        </div>
+                    </a>
+                </article>
+
+                <!-- 記事 4：アトラクション攻略 -->
+                <article class="gallery-item">
+                    <a href="article4.html" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; height: 100%;">
+                        <div class="image-wrapper">
+                            <span class="badge" style="background-color: #00bcd4;"><i class="fas fa-clock"></i> パーク攻略</span>
+                            <img src="images/dsc-5712.jpg" alt="ソアリンとトイマニ">
+                        </div>
+                        <div class="item-info">
+                            <div class="item-category">PARK STRATEGY</div>
+                            <h4 class="item-title">【マニアの頭脳】ソアリンもトイマニも！激混みアトラクションを1日で制覇する立ち回り</h4>
+                            <p class="item-desc">年364日通う達人のロジック。朝の15分で勝負を決める最強ルートと、データの裏にある混雑の法則を解説。</p>
+                            <span class="read-more">記事を読む <i class="fas fa-chevron-right" style="font-size: 10px;"></i></span>
+                        </div>
+                    </a>
+                </article>
+
+                <!-- 記事 1：パレード撮影設定 -->
+                <article class="gallery-item">
+                    <a href="article.html" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; height: 100%;">
+                        <div class="image-wrapper">
+                            <span class="badge" style="background-color: rgba(0, 0, 0, 0.7);"><i class="fas fa-camera"></i> 撮影テクニック</span>
+                            <img src="images/dsc-5712.jpg" alt="カメラの設定">
+                        </div>
+                        <div class="item-info">
+                            <div class="item-category">CAMERA SETTINGS</div>
+                            <h4 class="item-title">パレード撮影の設定公開！シャッタースピードの正解は？</h4>
+                            <p class="item-desc">キャラクターの一瞬の微笑みを逃さない！ブレ防止のシャッタースピード設定やAF-C・瞳AFの活用法。</p>
+                            <span class="read-more">記事を読む <i class="fas fa-chevron-right" style="font-size: 10px;"></i></span>
+                        </div>
+                    </a>
+                </article>
+
+                <!-- 記事 2：夜のシンデレラ城スマホ撮影 -->
+                <article class="gallery-item">
+                    <a href="article2.html" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; height: 100%;">
+                        <div class="image-wrapper">
+                            <span class="badge" style="background-color: rgba(0, 0, 0, 0.7);"><i class="fas fa-mobile-alt"></i> スマホ撮影</span>
+                            <img src="images/dsc-5712.jpg" alt="夜のシンデレラ城">
+                        </div>
+                        <div class="item-info">
+                            <div class="item-category">SMARTPHONE PHOTO</div>
+                            <h4 class="item-title">【完全保存版】スマホでプロ級！夜のシンデレラ城をエモく撮る3つの裏技</h4>
+                            <p class="item-desc">露出調整、水溜まりのリフレクション、シルエット構図。一眼レフなしで映える夜景撮影術。</p>
+                            <span class="read-more">記事を読む <i class="fas fa-chevron-right" style="font-size: 10px;"></i></span>
+                        </div>
+                    </a>
+                </article>
+
+                <!-- 記事 3：パレード待ち時間削減 -->
+                <article class="gallery-item">
+                    <a href="article3.html" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; height: 100%;">
+                        <div class="image-wrapper">
+                            <span class="badge" style="background-color: rgba(0, 0, 0, 0.7);"><i class="fas fa-map-marked-alt"></i> パレード攻略</span>
+                            <img src="images/dsc-5712.jpg" alt="パレードルート">
+                        </div>
+                        <div class="item-info">
+                            <div class="item-category">PARK ROUTE</div>
+                            <h4 class="item-title">知らなきゃ損！パレード待ち時間を劇的に減らす攻略ルート</h4>
+                            <p class="item-desc">長時間の「地蔵」をせずにパレードを満喫するコツ。DPA活用と出発地点狙いのタイムパフォーマンス攻略。</p>
+                            <span class="read-more">記事を読む <i class="fas fa-chevron-right" style="font-size: 10px;"></i></span>
+                        </div>
+                    </a>
+                </article>
+
+            </div>
+        </div>
+
+        <!-- サイドバー -->
+        <aside class="sidebar">
+            <div class="sidebar-widget">
+                <h4 class="sidebar-title"><i class="fas fa-user-circle" style="color: #00bcd4;"></i> Profile</h4>
+                <div style="text-align: center;">
+                    <img src="images/profile-icon.jpg" alt="まい" style="width: 100px; height: 100px; border-radius: 50%; margin-bottom: 12px; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                    <p style="font-size: 16px; font-weight: bold; color: #1a1a1a; margin-bottom: 5px;">まい (mai_._._disney)</p>
+                    <p style="font-size: 12px; color: #888; margin-bottom: 15px;">'04 / Tokyo 🏰✨</p>
+                    <p style="font-size: 13px; text-align: left; line-height: 1.7; color: #444;">
+                        「好きなものを好きなだけ🗝️」を大切に、Disneyの世界を追いかけています。パークの何気ない風景やキャラクターたちの一瞬の輝きをエモく切り取るのが至福の時間。<br><br>
+                        アトラクションやBGSからショーパレ、映画の深層考察まで日々研究中🏰🖤 ここでは、インスタに載せきれない濃い情報をお届けします！
+                    </p>
+                    <div style="margin-top: 20px; display: flex; justify-content: center; gap: 15px;">
+                        <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer" style="color: #E1306C; font-size: 24px;"><i class="fab fa-instagram"></i></a>
+                        <a href="https://x.com/mai_disney_1118?s=11" target="_blank" rel="noopener noreferrer" style="color: #1DA1F2; font-size: 24px;"><i class="fa-brands fa-x-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- おすすめグッズ -->
+            <div class="sidebar-widget">
+                <h4 class="sidebar-title"><i class="fas fa-shopping-bag"></i> おすすめ撮影機材・グッズ</h4>
+                
+                <div class="affiliate-item">
+                    <div class="affiliate-img"><i class="fas fa-camera"></i></div>
+                    <div class="affiliate-info">
+                        <h4>パレード撮影に最適！望遠レンズ</h4>
+                        <p style="font-size: 11px; color: #888; margin-bottom: 8px;">遠くのフロートも鮮明に撮影できるおすすめレンズ。</p>
+                        <span class="affiliate-btn">Amazonで見る</span>
+                    </div>
+                </div>
+
+                <div class="affiliate-item">
+                    <div class="affiliate-img"><i class="fas fa-battery-full"></i></div>
+                    <div class="affiliate-info">
+                        <h4>大容量モバイルバッテリー</h4>
+                        <p style="font-size: 11px; color: #888; margin-bottom: 8px;">アプリ活用や撮影に必須の大容量タイプ。</p>
+                        <span class="affiliate-btn">楽天で見る</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 広告エリア -->
+            <div class="sidebar-widget" style="padding: 15px;">
+                <p style="font-size: 11px; color: #888; text-align: center; margin-bottom: 5px;">スポンサーリンク</p>
+                <div class="ad-sidebar">
+                    Google AdSense<br>スクエア広告 (250x250)
+                </div>
+            </div>
+
+            <!-- 人気記事ウィジェット -->
+            <div class="sidebar-widget">
+                <h4 class="sidebar-title"><i class="fas fa-fire"></i> 人気の記事ランキング</h4>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 15px; border-bottom: 1px dotted #eee; padding-bottom: 10px;">
+                        <a href="article8.html" style="text-decoration: none; color: #333; font-size: 13px; font-weight: bold; display: block; transition: color 0.3s;" onmouseover="this.style.color='#00bcd4'" onmouseout="this.style.color='#333'">
+                            【保存版】ディズニーランド（TDL）の深すぎるBGS＆トリビア8選！
+                        </a>
+                    </li>
+                    <li style="margin-bottom: 15px; border-bottom: 1px dotted #eee; padding-bottom: 10px;">
+                        <a href="article7.html" style="text-decoration: none; color: #333; font-size: 13px; font-weight: bold; display: block; transition: color 0.3s;" onmouseover="this.style.color='#00bcd4'" onmouseout="this.style.color='#333'">
+                            【完全網羅】ファンタジースプリングスの深すぎるBGS＆魔法の泉の秘密
+                        </a>
+                    </li>
+                    <li style="margin-bottom: 15px; border-bottom: 1px dotted #eee; padding-bottom: 10px;">
+                        <a href="article6.html" style="text-decoration: none; color: #333; font-size: 13px; font-weight: bold; display: block; transition: color 0.3s;" onmouseover="this.style.color='#00bcd4'" onmouseout="this.style.color='#333'">
+                            【深層考察】なぜ『ノートルダムの鐘』はDオタを魅了し続けるのか？
+                        </a>
+                    </li>
+                    <li style="margin-bottom: 10px;">
+                        <a href="article5.html" style="text-decoration: none; color: #333; font-size: 13px; font-weight: bold; display: block; transition: color 0.3s;" onmouseover="this.style.color='#00bcd4'" onmouseout="this.style.color='#333'">
+                            待ち時間ゼロ！ディズニーシーを歩いて味わう究極のトリビア8選
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+    </main>
+
+    <footer>
+        <div style="margin-bottom: 20px;">
+            <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer" class="sns-btn instagram" title="Instagram" style="margin: 0 10px;">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://x.com/mai_disney_1118?s=11" target="_blank" rel="noopener noreferrer" class="sns-btn x-twitter" title="X (Twitter)" style="margin: 0 10px;">
+                <i class="fa-brands fa-x-twitter"></i>
+            </a>
+        </div>
+        <p>&copy; 2026 Disney Magic Gallery by まい. All Rights Reserved.</p>
+        <p style="font-size: 11px; margin-top: 10px; color: #666;">当サイトは非公式のファンサイトであり、株式会社オリエンタルランドおよびウォルト・ディズニー・カンパニーとは一切関係ありません。</p>
+            <p style="font-size: 11px; margin-top: 10px;">当サイトは非公式ファンサイトです。東京ディズニーリゾート公式サイトではありません。｜ Instagram: <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer">@mai_._._disney</a></p>
+    </footer>
+
+    <script>
+        const heroImages = [
+            "https://images.unsplash.com/photo-1541336032412-2048a678540d?auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80"
+        ];
+
+        const bgCurrent = document.getElementById('hero-bg-current');
+        const bgNext = document.getElementById('hero-bg-next');
+        let currentHeroIndex = 0;
+
+        function changeHeroImage() {
+            let nextIndex;
+            do {
+                nextIndex = Math.floor(Math.random() * heroImages.length);
+            } while (nextIndex === currentHeroIndex && heroImages.length > 1);
+            
+            currentHeroIndex = nextIndex;
+            const nextImage = heroImages[currentHeroIndex];
+            
+            bgNext.style.backgroundImage = `linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5)), url('${nextImage}')`;
+            bgNext.style.opacity = 1;
+            
+            setTimeout(() => {
+                bgCurrent.style.backgroundImage = `linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5)), url('${nextImage}')`;
+                bgNext.style.opacity = 0; 
+            }, 1500); 
+        }
+
+        setInterval(changeHeroImage, 5000);
+    </script>
+
+    <script>
+        // --- パーク巡り診断ツールのJavaScript ---
+        let diagData = {
+            park: 'land',
+            goal: 'photo',
+            companion: 'couple'
+        };
+
+        function selectOption(step, value, element) {
+            if (step === 1) diagData.park = value;
+            if (step === 2) diagData.goal = value;
+            if (step === 3) diagData.companion = value;
+
+            const parent = element.parentElement;
+            const options = parent.querySelectorAll('.option-btn');
+            options.forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        function nextStep(currentStep) {
+            if (currentStep === 1 && !diagData.park) {
+                alert('パークを選択してください');
+                return;
+            }
+            if (currentStep === 2 && !diagData.goal) {
+                alert('目的を選択してください');
+                return;
+            }
+            document.getElementById(`step-${currentStep}`).classList.remove('active');
+            document.getElementById(`step-${currentStep + 1}`).classList.add('active');
+        }
+
+        function prevStep(currentStep) {
+            document.getElementById(`step-${currentStep}`).classList.remove('active');
+            document.getElementById(`step-${currentStep - 1}`).classList.add('active');
+        }
+
+        const courseDatabase = {
+            'land_photo': {
+                typeBadge: 'TDL × フォトジェニック撮影',
+                title: 'エモい瞬間を逃さない！シンデレラ城＆パレード撮影徹底攻略コース',
+                desc: '晴天の光を活かした街並みポートレートから、1/1000秒でキャラクターの最高の表情を止めるパレード撮影、そして夜の幻想的な露出調整テクニックまで満載のカメラ好き・SNS派に捧ぐ1日！',
+                timeline: [
+                    { time: '08:30', text: '開園＆ワールドバザールのアンティークな鏡前でミラーツインショット撮影' },
+                    { time: '10:00', text: 'トゥーンタウンのパステルカラーのドア前でカチューシャポーズ撮影' },
+                    { time: '12:00', text: 'プラザ周辺でパレードの場所取り＆テイクアウトフード撮影' },
+                    { time: '14:00', text: 'パレード本番！シャッタースピード1/800〜1/1000秒でキャラの笑顔をGET' },
+                    { time: '17:00', text: '夕暮れのファンタジーランドで温かい光を活かした雰囲気ショット' },
+                    { time: '19:30', text: '夜のシンデレラ城前で露出を下げる裏技ナイトフォト撮影' }
+                ],
+                articles: [
+                    { link: 'article.html', img: 'images/dsc-3555.jpg', tag: 'CAMERA SETTINGS', title: 'Dパレード撮影の設定公開！シャッタースピードの正解は？' },
+                    { link: 'article2.html', img: 'images/photo-115.jpg', tag: 'SMARTPHONE', title: '【完全保存版】スマホでプロ級！夜のシンデレラ城をエモく撮る3つの裏技' },
+                    { link: 'couple_photo_land.html', img: 'https://images.unsplash.com/photo-1542361042-452297f648d4?auto=format&fit=crop&w=600&q=80', tag: 'PHOTO SPOT', title: '【ランド編】照れ屋な二人でも大丈夫！エモい写真スポット＆リンクコーデ' }
+                ]
+            },
+            'land_food': {
+                typeBadge: 'TDL × グルメ＆パレードめし',
+                title: '絶品チュロス＆パレード地蔵めし食べ尽くしコース',
+                desc: '話題の焼きたてミッキーワッフルから、長時間パレードを待つ地蔵（待機）に欠かせない片手フード、大箱レストランでののんびり休憩まで食を遊び尽くす欲張りプラン！',
+                timeline: [
+                    { time: '08:30', text: 'モバイルオーダーでグレートアメリカン・ワッフルカンパニーを確保＆朝ワッフル' },
+                    { time: '11:00', text: 'トゥモローランド・テラスで広々席を確保しハンバーガーランチ' },
+                    { time: '13:30', text: 'ペコスビル・カフェでポークライスロール購入＆パレード地蔵スタート' },
+                    { time: '16:00', text: 'チャイナボイジャーで本格中華麺を堪能' },
+                    { time: '18:30', text: 'カフェ・オーリンズでホットクレープ＆あったかガンボスープ' }
+                ],
+                articles: [
+                    { link: 'restaurant_land.html', img: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=600&q=80', tag: 'RESTAURANT', title: 'ディズニーランド レストランガイド＆パレード地蔵めし' },
+                    { link: 'article3.html', img: 'images/dsc-0884.jpg', tag: 'PARK STRATEGY', title: '知らなきゃ損！パレード待ち時間を劇的に減らす攻略ルート' }
+                ]
+            },
+            'land_attraction': {
+                typeBadge: 'TDL × アトラクション＆BGS制覇',
+                title: '待ち時間最小化！三大マウンテン＆深すぎるBGS探訪コース',
+                desc: '「美女と野獣“魔法のものがたり”」などの超人気アトラクションを効率よく攻略しつつ、スプラッシュ・マウンテンやクリッターカントリーの隠されたバックグラウンドストーリーまで味わい尽くす大満足コース！',
+                timeline: [
+                    { time: '08:30', text: '入園直後に「美女と野獣」DPA取得＆スペース・マウンテンヘ直行' },
+                    { time: '10:30', text: 'ビッグサンダー・マウンテン＆スプラッシュ・マウンテンのBGS（ダム決壊の歴史）探索' },
+                    { time: '13:00', text: 'プラズマ・レイズ・ダイナーで星型ライスボウルで迅速パワーチャージ' },
+                    { time: '15:00', text: 'スター・ツアーズ＆モンスターズ・インク攻略' },
+                    { time: '18:00', text: '美女と野獣“魔法のものがたり”乗車' },
+                    { time: '20:00', text: 'カリブの海賊＆夜のホーンテッドマンション' }
+                ],
+                articles: [
+                    { link: 'article4.html', img: 'images/dsc-5996.jpg', tag: 'STRATEGY GUIDE', title: '【マニアの頭脳】激混みアトラクションを1日で制覇する黄金ルート' },
+                    { link: 'splash_bgs.html', img: 'https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=600&q=80', tag: 'BACKSTORY', title: '【今のうちに】スプラッシュマウンテンを満喫する為の事前知識' },
+                    { link: 'article8.html', img: 'https://images.unsplash.com/photo-1542361042-452297f648d4?auto=format&fit=crop&w=600&q=80', tag: 'TRIVIA', title: '【保存版】ディズニーランドの深すぎるBGS＆トリビア8選' }
+                ]
+            },
+            'land_couple': {
+                typeBadge: 'TDL × ロマンチックデート',
+                title: '二人の距離がキュッと縮まる！甘くて映えるロマンチックランドデートコース',
+                desc: '人混みを避けて二人だけの世界観を作れる穴場撮影スポットから、アリスの絵本の世界のようなファンタジーレストラン、そしてライトアップされたシンデレラ城を眺める最高のナイトコース。',
+                timeline: [
+                    { time: '09:00', text: 'ワールドバザールのショーウィンドウ巡り＆アンティーク鏡でツーショット' },
+                    { time: '11:30', text: 'クイーン・オブ・ハートのバンケットホールで優雅な絵本世界ランチ' },
+                    { time: '14:00', text: 'トゥーンタウンのパステルドア前でカチューシャポーズ撮影' },
+                    { time: '16:30', text: '蒸気船マークトウェイン号で夕暮れのウエスタンランド周遊' },
+                    { time: '19:00', text: 'シンデレラ城前のベンチでロマンチックなナイトショー鑑賞' }
+                ],
+                articles: [
+                    { link: 'couple_photo_land.html', img: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80', tag: 'COUPLE GUIDE', title: '【ランド編】照れ屋な二人でも大丈夫！エモい写真スポット＆リンクコーデ' },
+                    { link: 'article2.html', img: 'images/photo-115.jpg', tag: 'SMARTPHONE', title: '【完全保存版】スマホでプロ級！夜のシンデレラ城をエモく撮る3つの裏技' }
+                ]
+            },
+            'sea_photo': {
+                typeBadge: 'TDS × 絶景＆景観フォト',
+                title: '異国情緒あふれるヴェネツィア＆ファンタジースプリングス映え景観コース',
+                desc: '地中海港町のロマンチックな街並みから、パラッツォ・カナルの運河沿い、ファンタジースプリングスの魔法の泉まで、どこを切っても映画のワンシーンになる極上フォトコース！',
+                timeline: [
+                    { time: '08:30', text: 'メディテレーニアンハーバーの朝景＆アクアトピア前の水面フォト' },
+                    { time: '10:30', text: 'パラッツォ・カナル（ヴェネツィアン・ゴンドラ乗り場付近）で運河フォト' },
+                    { time: '13:00', text: 'アメリカンウォーターフロントのニューヨークレトロ街並み撮影' },
+                    { time: '15:30', text: 'アラビアンコーストの宮殿アーチ＆夕刻の噴水撮影' },
+                    { time: '18:00', text: 'ファンタジースプリングスの魔法の泉でライトアップ撮影' },
+                    { time: '19:30', text: 'S.S.コロンビア号甲板から見る夜のプロメテウス火山' }
+                ],
+                articles: [
+                    { link: 'article7.html', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80', tag: 'NEW AREA', title: '【完全網羅】ファンタジースプリングスの深すぎるBGS＆魔法の泉の秘密' },
+                    { link: 'couple_photo_sea.html', img: 'https://images.unsplash.com/photo-1541336032412-2048a678540d?auto=format&fit=crop&w=600&q=80', tag: 'PHOTO SPOT', title: '【シー編】大人な二人のためのエモい写真スポット＆バウンドコーデ術' },
+                    { link: 'article5.html', img: 'images/dsc-8544.jpg', tag: 'TRIVIA', title: '待ち時間ゼロ！ディズニーシーを歩いて味わう究極のトリビア8選' }
+                ]
+            },
+            'sea_couple': {
+                typeBadge: 'TDS × 大人のシーデート',
+                title: '大人な二人のためのシックな雰囲気＆夕景ヴェネツィアゴンドラコース',
+                desc: 'ダッフィーやオズワルドのシックなバウンドコーデで、イタリア旅行のような運河沿い散歩、夕暮れの豪華客船甲板、そして宵闇のアラビアンコーストを楽しむ大人デート。',
+                timeline: [
+                    { time: '09:00', text: 'メディテレーニアンハーバー散策＆シックなバウンドコーデ撮影' },
+                    { time: '11:30', text: 'カフェ・ポルトフィーノで港を眺めながらゆったりパスタランチ' },
+                    { time: '14:00', text: 'ヴェネツィアン・ゴンドラでロマンチックな運河の船旅' },
+                    { time: '16:30', text: 'S.S.コロンビア号の甲板で海風を感じる夕暮れツーショット' },
+                    { time: '18:30', text: '夜のアラビアンコーストでオレンジの温かい光に包まれる幻想的ショット' }
+                ],
+                articles: [
+                    { link: 'couple_photo_sea.html', img: 'https://images.unsplash.com/photo-1541336032412-2048a678540d?auto=format&fit=crop&w=600&q=80', tag: 'COUPLE GUIDE', title: '【シー編】大人な二人のためのエモい写真スポット＆バウンドコーデ術' },
+                    { link: 'article5.html', img: 'images/dsc-8544.jpg', tag: 'STRATEGY', title: '待ち時間ゼロ！ディズニーシーを歩いて味わう究極のトリビア8選' }
+                ]
+            },
+            'sea_attraction': {
+                typeBadge: 'TDS × ソアリン＆FSアトラクション制覇',
+                title: 'ソアリン・トイマニ・ファンタジースプリングス完全制覇コース',
+                desc: '最先端アトラクションのソアリンやファンタジースプリングスの世界へ乗り込みつつ、アトラクション待ち時間中もエリアのBGS（バックグラウンドストーリー）を満喫する最強プラン！',
+                timeline: [
+                    { time: '08:30', text: '入園後直ちに「ソアリン」DPA取得＆タワー・オブ・テラーヘ' },
+                    { time: '11:00', text: 'インディ・ジョーンズ＆レイジングスピリッツ乗車' },
+                    { time: '13:30', text: 'メディテレーニアンハーバーで本格ピッツァランチ＆BGS探索' },
+                    { time: '16:00', text: 'ファンタジースプリングスエリアで新アトラクション体験' },
+                    { time: '19:00', text: 'ソアリン：ファンタスティック・フライトで世界空の旅へ' }
+                ],
+                articles: [
+                    { link: 'article4.html', img: 'images/dsc-5996.jpg', tag: 'STRATEGY GUIDE', title: '【マニアの頭脳】ソアリンもトイマニも！激混みアトラクションを1日で制覇する黄金ルート' },
+                    { link: 'article7.html', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80', tag: 'NEW AREA', title: '【完全網羅】ファンタジースプリングスの深すぎるBGS＆魔法の泉の秘密' }
+                ]
+            },
+            'sea_food': {
+                typeBadge: 'TDS × 絶品フード＆バル巡り',
+                title: '食べ歩きスナック＆大人カクテル満喫グルメコース',
+                desc: '定番のギョウザドッグやうきわまんに始まり、本格アルコールやテディ・ルーズヴェルト・ラウンジでの大人カクテルまで、ディズニーシーの「味」を極める大人ルート。',
+                timeline: [
+                    { time: '09:00', text: 'ノーチラスギャレーでギョウザドッグ＆生ビールで乾杯' },
+                    { time: '12:00', text: 'ニューヨーク・デリでマイルハイ・デリクラブランチ' },
+                    { time: '15:00', text: 'オープンセサミでチュロス＆ディープシーソーダ' },
+                    { time: '18:00', text: 'テディ・ルーズヴェルト・ラウンジ（豪華客船内のバー）でカクテルタイム' }
+                ],
+                articles: [
+                    { link: 'article3.html', img: 'images/dsc-0884.jpg', tag: 'PARK FOOD', title: '【2026年最新】絶対に外せない！絶品パークフード10選' },
+                    { link: 'couple_photo_sea.html', img: 'https://images.unsplash.com/photo-1541336032412-2048a678540d?auto=format&fit=crop&w=600&q=80', tag: 'SPOT GUIDE', title: '【シー編】大人な二人のためのエモい写真スポット＆バウンドコーデ' }
+                ]
+            }
+        };
+
+        function showResult() {
+            if (!diagData.companion) {
+                alert('誰と一緒に行くか選択してください');
+                return;
+            }
+
+            const formContainer = document.getElementById('diag-form-container');
+            const resultBox = document.getElementById('result-box');
+
+            let key = `${diagData.park}_${diagData.goal}`;
+            if (!courseDatabase[key]) {
+                key = `${diagData.park}_photo`;
+            }
+
+            const course = courseDatabase[key];
+
+            let timelineHtml = '';
+            course.timeline.forEach(item => {
+                timelineHtml += `
+                    <div class="timeline-item">
+                        <div class="timeline-time">${item.time}</div>
+                        <div class="timeline-text">${item.text}</div>
+                    </div>
+                `;
+            });
+
+            let articlesHtml = '';
+            course.articles.forEach(art => {
+                articlesHtml += `
+                    <a href="${art.link}" class="rec-card">
+                        <img src="${art.img}" alt="${art.title}">
+                        <div class="rec-card-body">
+                            <div class="rec-card-tag">${art.tag}</div>
+                            <div class="rec-card-title">${art.title}</div>
+                        </div>
+                    </a>
+                `;
+            });
+
+            resultBox.innerHTML = `
+                <div class="result-card">
+                    <span class="result-type-badge"><i class="fas fa-sparkles"></i> あなたにおすすめのモデルコース</span>
+                    <h4 class="result-title">${course.title}</h4>
+                    <p class="result-desc">${course.desc}</p>
+                    
+                    <div class="timeline-title"><i class="fas fa-clock" style="color: #00bcd4;"></i> おすすめタイムスケジュール</div>
+                    <div class="timeline">
+                        ${timelineHtml}
+                    </div>
+
+                    <div class="recommended-articles-title"><i class="fas fa-book-open" style="color: #00bcd4;"></i> このコースにぴったりの関連記事</div>
+                    <div class="rec-grid">
+                        ${articlesHtml}
+                    </div>
+
+                    <div style="text-align: center; margin-top: 25px;">
+                        <button class="btn-diag btn-diag-prev" onclick="resetDiagnosis()"><i class="fas fa-redo"></i> もう一度診断する</button>
+                    </div>
+                </div>
+            `;
+
+            formContainer.style.display = 'none';
+            resultBox.style.display = 'block';
+            resultBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function resetDiagnosis() {
+            document.getElementById('diag-form-container').style.display = 'block';
+            document.getElementById('result-box').style.display = 'none';
+            
+            for (let i = 1; i <= 3; i++) {
+                document.getElementById(`step-${i}`).classList.remove('active');
+            }
+            document.getElementById('step-1').classList.add('active');
+
+            document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+            diagData = { park: 'land', goal: 'photo', companion: 'couple' };
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="アトラクションの攻略から、知る人ぞ知るバックグラウンドストーリー（BGS）、パレードの観賞術まで。パークをもっと深く楽しむための知識をまとめています。">
+    <title>パーク深掘りガイド | Disney Magic Gallery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ヘッダーのスタイル */
+header {
+    background-color: #ffffff;
+    padding: 20px 0 10px;
+    text-align: center;
+    border-bottom: 1px solid #eaeaea;
+}
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+header h1 , header .site-logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1a1a1a;
+    letter-spacing: 1px;
+}
+header h1 span , header .site-logo span {
+    color: #00bcd4; /* Magicの部分の色 */
+}
+
+/* ナビゲーションメニューのスタイル */
+.global-nav {
+    background-color: #ffffff;
+    border-bottom: 1px solid #eaeaea;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 10px 0;
+}
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 0 20px;
+    flex-wrap: wrap; /* スマホなどで折り返す設定 */
+}
+.nav-container a {
+    text-decoration: none;
+    color: #555; /* 通常時の文字色（グレー） */
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.3s ease; /* ふわっと色が変わるアニメーション */
+}
+
+/* マウスを乗せた時(hover) と 現在いるページ(active) の色 */
+.nav-container a:hover, 
+.nav-container a.active {
+    color: #00bcd4; /* アクティブ時の文字色（青緑） */
+}
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Helvetica Neue', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.6; }
+        header { background-color: #ffffff; padding: 20px 0 10px; text-align: center; border-bottom: 1px solid #eaeaea; position: sticky; top: 0; z-index: 100; }
+        header h1 , header .site-logo { font-size: 24px; font-weight: 700; color: #1a1a1a; text-decoration: none; }
+        header h1 span , header .site-logo span { color: #00bcd4; }
+        header a { text-decoration: none; }
+        .global-nav { background-color: #ffffff; border-bottom: 1px solid #eaeaea; position: sticky; top: 73px; z-index: 99; padding: 10px 0; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: center; gap: 30px; padding: 0 20px; flex-wrap: wrap; }
+        .nav-container a { text-decoration: none; color: #555; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; transition: color 0.3s; }
+        .nav-container a:hover, .nav-container a.active { color: #00bcd4; }
+        .guide-hero { background: linear-gradient(135deg, #1a1a1a, #2c3e50); color: #fff; padding: 50px 20px; text-align: center; margin-bottom: 40px; }
+        .guide-hero h2 , .guide-hero h1 { font-size: 28px; margin-bottom: 15px; letter-spacing: 2px; font-weight: 800; }
+        .guide-hero p { font-size: 15px; color: #ddd; max-width: 600px; margin: 0 auto; line-height: 1.8; }
+        
+        /* レイアウト（メイン＋サイドバー） */
+        .container { max-width: 1200px; margin: 0 auto 60px; padding: 0 20px; display: flex; gap: 40px; }
+        .main-content { flex: 1; min-width: 0; }
+        .sidebar { width: 320px; flex-shrink: 0; }
+        
+        .category-section { margin-bottom: 50px; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+        .section-land { border-top: 6px solid #e91e63; }
+        .section-sea { border-top: 6px solid #00bcd4; }
+        .section-both { border-top: 6px solid #4caf50; }
+        .category-header { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
+        .category-header h3 { font-size: 26px; font-weight: bold; display: flex; align-items: center; gap: 10px; }
+        .header-land h3 { color: #e91e63; } .header-sea h3 { color: #00bcd4; } .header-both h3 { color: #4caf50; }
+        .category-header p { color: #666; font-size: 13px; margin-top: 5px; }
+        
+        /* 記事のグリッドレイアウト */
+        .article-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+        .article-card { background: #fff; border: 1px solid #f0f0f0; border-radius: 8px; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+        .article-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); border-color: transparent; }
+        .card-img-wrapper { height: 140px; overflow: hidden; position: relative; }
+        .card-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .article-card:hover .card-img-wrapper img { transform: scale(1.05); }
+        .card-badge { position: absolute; top: 10px; left: 10px; color: #fff; padding: 4px 10px; border-radius: 15px; font-size: 10px; font-weight: bold; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .badge-attraction { background-color: #ff5722; } .badge-bgs { background-color: #673ab7; } .badge-show { background-color: #e91e63; }
+        .card-content { padding: 15px; display: flex; flex-direction: column; flex-grow: 1; }
+        .card-title { font-size: 14px; font-weight: bold; margin-bottom: 8px; line-height: 1.4; color: #1a1a1a; }
+        .card-desc { font-size: 11px; color: #666; line-height: 1.5; margin-bottom: 12px; flex-grow: 1; }
+        .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed #eee; padding-top: 10px; font-size: 11px; color: #999; }
+        .read-more { color: #00bcd4; font-weight: bold; }
+        
+        /* サイドバーウィジェット */
+        .sidebar-widget { background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .sidebar-title { font-size: 16px; font-weight: bold; margin-bottom: 20px; border-bottom: 2px solid #f4f7f6; padding-bottom: 10px; }
+        
+        /* アフィリエイトリンク風デザイン */
+        .affiliate-item { display: flex; gap: 15px; margin-bottom: 20px; border-bottom: 1px dashed #eee; padding-bottom: 15px; }
+        .affiliate-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .affiliate-img { width: 80px; height: 80px; background-color: #f9f9f9; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #aaa; font-size: 24px; flex-shrink: 0; box-shadow: inset 0 0 5px rgba(0,0,0,0.05); }
+        .affiliate-info h4 { font-size: 13px; margin-bottom: 5px; color: #333; line-height: 1.4; }
+        .affiliate-btn { display: inline-block; background-color: #ff9800; color: white; padding: 5px 12px; border-radius: 4px; font-size: 11px; text-decoration: none; font-weight: bold; transition: background 0.3s; margin-top: 5px; }
+        .affiliate-btn:hover { background-color: #e68a00; }
+        .ad-space { background-color: #e0e0e0; height: 250px; display: flex; align-items: center; justify-content: center; color: #888; border-radius: 4px; }
+        
+        @media (max-width: 992px) { .container { flex-direction: column; } .sidebar { width: 100%; } }
+    
+        /* パレード地蔵便利ツール スタイル */
+        .parade-tool-section {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            border: 2px solid #ffe082;
+        }
+
+        .parade-tool-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .parade-tool-header h3 {
+            font-size: 22px;
+            color: #1a1a1a;
+            display: inline-block;
+        }
+
+        .parade-tool-header h3 i {
+            color: #ff9800;
+            margin-right: 8px;
+        }
+
+        .parade-tool-header p {
+            font-size: 13px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .tool-card {
+            background: #fffdf8;
+            border: 1px solid #ffe0b2;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .tool-card-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #e65100;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 2px dashed #ffe082;
+            padding-bottom: 8px;
+        }
+
+        /* タイマースタイル */
+        .timer-select-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .timer-btn-preset {
+            background: #fff;
+            border: 1px solid #ffb74d;
+            color: #e65100;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .timer-btn-preset:hover, .timer-btn-preset.active {
+            background: #ff9800;
+            color: #fff;
+        }
+
+        .timer-input-custom {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .timer-input-custom input {
+            padding: 6px 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            width: 110px;
+        }
+
+        .timer-display {
+            background: #212121;
+            color: #ffeb3b;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .btn-timer {
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+            border: none;
+            transition: background 0.2s;
+        }
+
+        .btn-timer-start { background: #4caf50; color: #fff; }
+        .btn-timer-start:hover { background: #388e3c; }
+        .btn-timer-stop { background: #f44336; color: #fff; }
+        .btn-timer-stop:hover { background: #d32f2f; }
+        .btn-timer-reset { background: #9e9e9e; color: #fff; }
+        .btn-timer-reset:hover { background: #757575; }
+
+        /* チェックリストスタイル */
+        .checklist-progress-bar {
+            height: 8px;
+            background: #eee;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .checklist-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff9800, #4caf50);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .checklist-status {
+            font-size: 12px;
+            color: #666;
+            text-align: right;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .checklist-items {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 240px;
+            overflow-y: auto;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 5px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+            color: #444;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #ff9800;
+            cursor: pointer;
+        }
+
+        .checklist-item.checked {
+            text-decoration: line-through;
+            color: #aaa;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="index.html"><div class="site-logo">Disney<span>Magic</span> Gallery</div></a>
+        </div>
+    </header>
+
+    <nav class="global-nav">
+        <div class="nav-container">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+           
+            <a href="parade.html" class="active"><i class="fas fa-book-open"></i> パークガイド</a>
+            <a href="photo_gallery.html"><i class="fas fa-images"></i> フォトギャラリー</a>
+            <a href="food_top.html"><i class="fas fa-utensils"></i> レストラン・フード</a>
+            <a href="couple.html"><i class="fas fa-heart"></i> カップル向け情報</a>
+            <a href="movie_list.html"><i class="fas fa-film"></i> 映画・考察</a>
+            <a href="minigame.html"><i class="fas fa-gamepad"></i> ミニゲーム</a>
+            <a href="showcase.html"><i class="fas fa-trophy"></i> 投稿企画</a>
+        </div>
+    </nav>
+
+    <div class="guide-hero">
+        <h1>パーク深掘りガイド</h1>
+        <p>アトラクションの攻略から、知る人ぞ知るバックグラウンドストーリー（BGS）、パレードの観賞術まで。パークをもっと深く楽しむための知識をまとめています。</p>
+    </div>
+
+    <div class="container">
+        <main class="main-content">
+
+            <!-- 🎪 パレード地蔵（待機）便利ツールセクション -->
+            <section class="parade-tool-section" id="parade-tools">
+                <div class="parade-tool-header">
+                    <h3><i class="fas fa-stopwatch"></i> パレード待ち（地蔵）サポートツール</h3>
+                    <p>パレード開始までのカウントダウンタイマー＆地蔵に必要な持ち物チェックリストをご活用ください！</p>
+                </div>
+
+                <div class="tool-grid">
+                    <!-- 1. カウントダウンタイマー -->
+                    <div class="tool-card">
+                        <div class="tool-card-title"><i class="fas fa-clock"></i> パレード開始カウントダウン</div>
+                        
+                        <div class="timer-select-group">
+                            <button class="timer-btn-preset active" onclick="setPresetTime('11:30', this)">11:30</button>
+                            <button class="timer-btn-preset" onclick="setPresetTime('13:00', this)">13:00</button>
+                            <button class="timer-btn-preset" onclick="setPresetTime('15:45', this)">15:45</button>
+                            <button class="timer-btn-preset" onclick="setPresetTime('19:15', this)">19:15 (ナイツ)</button>
+                        </div>
+
+                        <div class="timer-input-custom">
+                            <span style="font-size: 12px; color: #666; font-weight: bold;">自由設定:</span>
+                            <input type="time" id="custom-time-input" value="13:00" onchange="onCustomTimeChange(this.value)">
+                        </div>
+
+                        <div class="timer-display" id="timer-display">00:00:00</div>
+
+                        <div class="timer-controls">
+                            <button class="btn-timer btn-timer-start" id="btn-timer-start" onclick="startTimer()"><i class="fas fa-play"></i> スタート</button>
+                            <button class="btn-timer btn-timer-stop" onclick="stopTimer()"><i class="fas fa-pause"></i> 一時停止</button>
+                            <button class="btn-timer btn-timer-reset" onclick="resetTimer()"><i class="fas fa-redo"></i> リセット</button>
+                        </div>
+                    </div>
+
+                    <!-- 2. 持ち物チェックリスト -->
+                    <div class="tool-card">
+                        <div class="tool-card-title"><i class="fas fa-clipboard-list"></i> パレード地蔵 持ち物チェック</div>
+                        
+                        <div class="checklist-status" id="checklist-status">準備完了率: 0% (0/8)</div>
+                        <div class="checklist-progress-bar">
+                            <div class="checklist-progress-fill" id="checklist-progress-fill"></div>
+                        </div>
+
+                        <ul class="checklist-items" id="checklist-items">
+                            <li class="checklist-item" onclick="toggleCheckItem(this)">
+                                <input type="checkbox" onchange="updateChecklistProgress()">
+                                <span>🪑 ポータブルクッション / 折りたたみ座布団</span>
+                            </li>
+                            <li class="checklist-item" onclick="toggleCheckItem(this)">
+                                <input type="checkbox" onchange="updateChecklistProgress()">
+                                <span>⛺ レジャーシート（1人分の敷物）</span>
+                            </li>
+                            <li class="checklist-item" onclick="toggleCheckItem(this)">
+                                <input type="checkbox" onchange="updateChecklistProgress()">
+                                <span>🔋 モバイルバッテリー＆充電ケーブル</span>
+                            </li>
+                            <li class="checklist-item" onclick="toggleCheckItem(this)">
+                                <input type="checkbox" onchange="updateChecklistProgress()">
+                                <span>☂️ 折りたたみ日傘 / 雨具（天候対策）</span>
+                            </li>
+                            <li class="checklist-item" onclick="toggleCheckItem(this)">
+                                <input type="checkbox" onchange="updateChecklistProgress()">
+                                <span>🥤 飲み物＆片手テイクアウトフード</span>
+                            </li>
+                            <li class="checklist-item" onclick="toggleCheckItem(this)">
+                                <input type="checkbox" onchange="updateChecklistProgress()">
+                                <span>📸 一眼レフ / 高速SDカード（UHS-II）</span>
+                            </li>
+                            <li class="checklist-item" onclick="toggleCheckItem(this)">
+                                <input type="checkbox" onchange="updateChecklistProgress()">
+                                <span>🧴 日焼け止め / タオル or カイロ</span>
+                            </li>
+                            <li class="checklist-item" onclick="toggleCheckItem(this)">
+                                <input type="checkbox" onchange="updateChecklistProgress()">
+                                <span>🧻 ウェットティッシュ＆ゴミ袋</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- 東京ディズニーランド -->
+            <section class="category-section section-land">
+                <div class="category-header header-land">
+                    <div>
+                        <h3><i class="fab fa-fort-awesome"></i> Tokyo Disneyland</h3>
+                        <p>東京ディズニーランドの攻略・BGS・ショーパレード情報</p>
+                    </div>
+                </div>
+                <div class="article-grid">
+                    
+                        <div class="card-img-wrapper"><span class="card-badge badge-bgs">BGS・考察</span><img src="https://images.unsplash.com/photo-1542361042-452297f648d4?auto=format&fit=crop&w=600&q=80" alt="ホーンテッドマンション"></div>
+                        <div class="card-content"><h4 class="card-title">公式vs非公式!? ホーンテッドマンションの亡霊たちに隠された真実</h4><p class="card-desc">花嫁コンスタンスの過去や、ヒッチハイキングゴーストの悲しき脱走劇を深掘り。</p><div class="card-footer"><span><i class="far fa-clock"></i> 2026.07.16</span><span class="read-more">記事を読む <i class="fas fa-chevron-right"></i></span></div></div>
+                    
+                    <a href="pooh_bgs.html" class="article-card">
+                        <div class="card-img-wrapper"><span class="card-badge badge-bgs">BGS・考察</span><img src="https://images.unsplash.com/photo-1581611083401-4470bc650ee4?auto=format&fit=crop&w=600&q=80" alt="絵本"></div>
+                        <div class="card-content"><h4 class="card-title">【解説】プーさんのハニーハントの入口は、なぜ本なのか？</h4><p class="card-desc">スペルミスに込められた意味と、最後にピグレットやラビットがいない理由。</p><div class="card-footer"><span><i class="far fa-clock"></i> 2026.07.16</span><span class="read-more">記事を読む <i class="fas fa-chevron-right"></i></span></div></div>
+                    </a>
+                    <a href="splash_bgs.html" class="article-card">
+                        <div class="card-img-wrapper"><span class="card-badge badge-bgs">BGS・考察</span><img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=600&q=80" alt="スプラッシュマウンテン"></div>
+                        <div class="card-content"><h4 class="card-title">【今のうちに】スプラッシュマウンテンを100倍満喫する事前知識</h4><p class="card-desc">水しぶき山の誕生秘話。天才建築家ビーバーブラザーズの失敗と挑戦。</p><div class="card-footer"><span><i class="far fa-clock"></i> 2026.07.16</span><span class="read-more">記事を読む <i class="fas fa-chevron-right"></i></span></div></div>
+                    </a>
+                    <a href="pirates_bgs.html" class="article-card">
+                        <div class="card-img-wrapper"><span class="card-badge badge-bgs">BGS・考察</span><img src="https://images.unsplash.com/photo-1522861214044-846fdb7cdff0?auto=format&fit=crop&w=600&q=80" alt="海賊"></div>
+                        <div class="card-content"><h4 class="card-title">【カリブの海賊】聞き取れない声の正体と、海賊達の本当の目的</h4><p class="card-desc">バルボッサの怒号の理由と、時代と共に変化するオークションシーンの真実。</p><div class="card-footer"><span><i class="far fa-clock"></i> 2026.07.16</span><span class="read-more">記事を読む <i class="fas fa-chevron-right"></i></span></div></div>
+                    </a>
+                    <a href="article3.html" class="article-card">
+                        <div class="card-img-wrapper"><span class="card-badge badge-show">ショー・パレード</span><img src="images/dsc-0884.jpg" alt="パレードルート"></div>
+                        <div class="card-content"><h4 class="card-title">知らなきゃ損！パレード待ち時間を劇的に減らす攻略ルート</h4><p class="card-desc">出発地点のメリットや、DPAを活用したスマートな観賞戦略。</p><div class="card-footer"><span><i class="far fa-clock"></i> 2026.07.10</span><span class="read-more">記事を読む <i class="fas fa-chevron-right"></i></span></div></div>
+                    </a>
+                    <a href="article.html" class="article-card">
+                        <div class="card-img-wrapper"><span class="card-badge badge-show">ショー・パレード</span><img src="images/dsc-3555.jpg" alt="カメラ"></div>
+                        <div class="card-content"><h4 class="card-title">Dパレード撮影の設定公開！シャッタースピードの正解は？</h4><p class="card-desc">動くキャラクターをブレずに止めるカメラの数値やコツを解説。</p><div class="card-footer"><span><i class="far fa-clock"></i> 2026.07.05</span><span class="read-more">記事を読む <i class="fas fa-chevron-right"></i></span></div></div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 東京ディズニーシー -->
+            <section class="category-section section-sea">
+                <div class="category-header header-sea">
+                    <div>
+                        <h3><i class="fas fa-ship"></i> Tokyo DisneySea</h3>
+                        <p>東京ディズニーシーの攻略・BGS・ショーパレード情報</p>
+                    </div>
+                </div>
+                <div class="article-grid">
+                    <a href="mysterious_bgs.html" class="article-card">
+                        <div class="card-img-wrapper"><span class="card-badge badge-bgs">BGS・考察</span><img src="https://images.unsplash.com/photo-1541336032412-2048a678540d?auto=format&fit=crop&w=600&q=80" alt="火山"></div>
+                        <div class="card-content"><h4 class="card-title">【ミステリアスアイランド】舞台は地図から消えた島!?</h4><p class="card-desc">ジュール・ベルヌの世界観。ネモ船長の発明と「モビリス」に込められた意味。</p><div class="card-footer"><span><i class="far fa-clock"></i> 2026.07.16</span><span class="read-more">記事を読む <i class="fas fa-chevron-right"></i></span></div></div>
+                    </a>
+                    <a href="20000_leagues_bgs.html" class="article-card">
+                        <div class="card-img-wrapper"><span class="card-badge badge-bgs">BGS・考察</span><img src="https://images.unsplash.com/photo-1682687981974-c5ef2111640c?auto=format&fit=crop&w=600&q=80" alt="深海"></div>
+                        <div class="card-content"><h4 class="card-title">【海底2万マイル】海に沈んだ人類のロマンと、海底人の正体とは</h4><p class="card-desc">なぜ彼らは海底人になったのか？ルシファー海溝に眠るアトランティス大陸の謎。</p><div class="card-footer"><span><i class="far fa-clock"></i> 2026.07.16</span><span class="read-more">記事を読む <i class="fas fa-chevron-right"></i></span></div></div>
+                    </a>
+                    <a href="frozensea_bgs.html" class="article-card">
+                        <div class="card-img-wrapper"><span class="card-badge badge-bgs">BGS・考察</span><img src="https://images.unsplash.com/photo-1518386341178-5db0d4ceee3d?auto=format&fit=crop&w=600&q=80" alt="雪"></div>
+                        <div class="card-content"><h4 class="card-title">【ファンスプ解説】超小ネタを見ると分かる…暖かいアナ雪の世界</h4><p class="card-desc">Qラインに隠されたオラフの手紙や、エルサの手袋無料配布の張り紙の「エモさ」。</p><div class="card-footer"><span><i class="far fa-clock"></i> 2026.07.16</span><span class="read-more">記事を読む <i class="fas fa-chevron-right"></i></span></div></div>
+                    </a>
+                    <a href="believe_guide.html" class="article-card">
+                        <div class="card-img-wrapper"><span class="card-badge badge-show">ショー・パレード</span><img src="https://images.unsplash.com/photo-1533903345306-15d1c30952de?auto=format&fit=crop&w=600&q=80" alt="夜景"></div>
+                        <div class="card-content"><h4 class="card-title">【ビリーヴ】待ち時間”30分”!! 長時間待てない方向けの究極の鑑賞位置</h4><p class="card-desc">ソアリン前の高台など、直前でも泣けるほど綺麗に見える穴場スポットを解説。</p><div class="card-footer"><span><i class="far fa-clock"></i> 2026.07.16</span><span class="read-more">記事を読む <i class="fas fa-chevron-right"></i></span></div></div>
+                    </a>
+                    <a href="article4.html" class="article-card">
+                        <div class="card-img-wrapper"><span class="card-badge badge-attraction">アトラクション攻略</span><img src="https://images.unsplash.com/photo-1516997121675-4c2d1684aa3e?auto=format&fit=crop&w=600&q=80" alt="アトラクション"></div>
+                        <div class="card-content"><h4 class="card-title">【マニアの頭脳】ソアリンもトイマニも！激混みアトラクション制覇の立ち回り</h4><p class="card-desc">身長制限がもたらす待ち時間の偏りなど、論理的に攻略します。</p><div class="card-footer"><span><i class="far fa-clock"></i> 2026.07.15</span><span class="read-more">記事を読む <i class="fas fa-chevron-right"></i></span></div></div>
+                    </a>
+                    <a href="article5.html" class="article-card">
+                        <div class="card-img-wrapper"><span class="card-badge badge-bgs">BGS・考察</span><img src="https://images.unsplash.com/photo-1541336032412-2048a678540d?auto=format&fit=crop&w=600&q=80" alt="風景"></div>
+                        <div class="card-content"><h4 class="card-title">待ち時間ゼロ！ディズニーシーを歩いて味わう究極のトリビア8選</h4><p class="card-desc">ストームライダーの誘導灯からネモ船長の削り跡まで徹底解説。</p><div class="card-footer"><span><i class="far fa-clock"></i> 2026.07.16</span><span class="read-more">記事を読む <i class="fas fa-chevron-right"></i></span></div></div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- パーク共通・その他 -->
+            <section class="category-section section-both">
+                <div class="category-header header-both">
+                    <div>
+                        <h3><i class="fas fa-magic"></i> パーク共通・その他</h3>
+                        <p>両パークで使える小ネタや共通の知識</p>
+                    </div>
+                </div>
+                <div class="article-grid">
+                    
+                        <div class="card-img-wrapper"><span class="card-badge badge-bgs">小ネタ</span><img src="https://images.unsplash.com/photo-1518099074172-2e47ee6cb394?auto=format&fit=crop&w=600&q=80" alt="イラスト"></div>
+                        <div class="card-content"><h4 class="card-title">10秒で描ける!? 待ち時間に自慢できる「横顔ミッキー」の描き方</h4><p class="card-desc">地蔵中やレストランで！誰でも簡単に描ける魔法の4ステップ。</p><div class="card-footer"><span><i class="far fa-clock"></i> 2026.07.15</span><span class="read-more">記事を読む <i class="fas fa-chevron-right"></i></span></div></div>
+                    
+                </div>
+            </section>
+        </main>
+
+        <!-- サイドバー -->
+        <aside class="sidebar">
+            <!-- プロフィールウィジェット -->
+            <div class="sidebar-widget">
+                <h4 class="sidebar-title"><i class="fas fa-user-circle" style="color: #00bcd4;"></i> Profile</h4>
+                <div style="text-align: center;">
+                    <img src="images/icon.png" alt="まい" style="width: 100px; height: 100px; border-radius: 50%; margin-bottom: 12px; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                    <p style="font-size: 16px; font-weight: bold; color: #1a1a1a; margin-bottom: 5px;">まい (mai_._._disney)</p>
+                    <p style="font-size: 12px; color: #888; margin-bottom: 15px;">'04 / Tokyo 🏰✨</p>
+                    <p style="font-size: 13px; text-align: left; line-height: 1.7; color: #444;">
+                        「好きなものを好きなだけ🗝️」を大切に、Disneyの世界を追いかけています。パークの何気ない風景やキャラクターたちの一瞬の輝きをエモく切り取るのが至福の時間。<br><br>
+                        アトラクションやBGSから、ショーパレの写真の撮り方📸、効率的なパークの回り方まで日々研究中🏰🖤 ここでは、インスタに載せきれない情報をお届けします！DMでの交流も大歓迎です◎
+                    </p>
+                    <div style="margin-top: 20px; display: flex; justify-content: center; gap: 15px;">
+                        <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer" style="color: #E1306C; font-size: 24px; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'"><i class="fab fa-instagram"></i></a>
+                        <a href="https://x.com/mai_disney_1118?s=11" target="_blank" rel="noopener noreferrer" style="color: #1DA1F2; font-size: 24px; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'"><i class="fa-brands fa-x-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- アフィリエイト（おすすめグッズ）ウィジェット -->
+            <div class="sidebar-widget">
+                <h4 class="sidebar-title"><i class="fas fa-shopping-bag" style="color: #00bcd4;"></i> 愛用の撮影機材・グッズ</h4>
+                
+                <div class="affiliate-item">
+                    <div class="affiliate-img"><i class="fas fa-camera"></i></div>
+                    <div class="affiliate-info">
+                        <h4>Nikon zfc ミラーレス一眼</h4>
+                        <p style="font-size: 11px; color: #888; margin-bottom: 8px;">クラシカルなデザインが可愛い私の相棒。エモい写真が撮れます📸</p>
+                        <span class="affiliate-btn">Amazonで見る</span>
+                    </div>
+                </div>
+
+                <div class="affiliate-item">
+                    <div class="affiliate-img"><i class="fas fa-battery-full"></i></div>
+                    <div class="affiliate-info">
+                        <h4>大容量モバイルバッテリー</h4>
+                        <p style="font-size: 11px; color: #888; margin-bottom: 8px;">地蔵（待機）中のスマホ充電やカメラの給電に必須のアイテム。</p>
+                        <span class="affiliate-btn">楽天で見る</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 広告枠 -->
+            <div class="sidebar-widget">
+                <h4 class="sidebar-title"><i class="fas fa-ad" style="color: #00bcd4;"></i> スポンサーリンク</h4>
+                <div class="ad-space">Google AdSense<br>(300x250)</div>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <div style="margin-bottom: 20px; display: flex; justify-content: center; gap: 25px;">
+            <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; width: 45px; height: 45px; border-radius: 50%; color: #fff; background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aec 90%); font-size: 22px; text-decoration: none; transition: transform 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://x.com/mai_disney_1118?s=11" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; width: 45px; height: 45px; border-radius: 50%; color: #fff; background-color: #111; font-size: 20px; text-decoration: none; transition: transform 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                <i class="fa-brands fa-x-twitter"></i>
+            </a>
+        </div>
+        <p>&copy; 2026 Disney Magic Gallery by まい. All Rights Reserved.</p>
+        <p style="font-size: 11px; margin-top: 10px; color: #555;">当サイトは非公式のファンサイトであり、株式会社オリエンタルランドおよびウォルト・ディズニー・カンパニーとは一切関係ありません。</p>
+            <p style="font-size: 11px; margin-top: 10px;">当サイトは非公式ファンサイトです。東京ディズニーリゾート公式サイトではありません。｜ Instagram: <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer">@mai_._._disney</a></p>
+    </footer>
+
+    <script>
+        // --- パレード便利ツールのJavaScript ---
+        let timerInterval = null;
+        let targetTargetTime = null;
+
+        function setPresetTime(timeStr, btn) {
+            document.querySelectorAll('.timer-btn-preset').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('custom-time-input').value = timeStr;
+            resetTimer();
+        }
+
+        function onCustomTimeChange(timeStr) {
+            document.querySelectorAll('.timer-btn-preset').forEach(b => b.classList.remove('active'));
+            resetTimer();
+        }
+
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+
+            const timeStr = document.getElementById('custom-time-input').value;
+            if (!timeStr) return;
+
+            const now = new Date();
+            const [hours, minutes] = timeStr.split(':').map(Number);
+            
+            targetTargetTime = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hours, minutes, 0);
+
+            // もし設定時刻が過去なら明日に設定
+            if (targetTargetTime <= now) {
+                targetTargetTime.setDate(targetTargetTime.getDate() + 1);
+            }
+
+            updateTimerDisplay();
+            timerInterval = setInterval(updateTimerDisplay, 1000);
+        }
+
+        function updateTimerDisplay() {
+            if (!targetTargetTime) return;
+
+            const now = new Date();
+            const diff = targetTargetTime - now;
+
+            if (diff <= 0) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                document.getElementById('timer-display').innerText = '00:00:00';
+                alert('🎉 パレード開始時間になりました！撮影準備はお済みですか？');
+                return;
+            }
+
+            const h = Math.floor(diff / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+            const displayStr = [
+                h.toString().padStart(2, '0'),
+                m.toString().padStart(2, '0'),
+                s.toString().padStart(2, '0')
+            ].join(':');
+
+            document.getElementById('timer-display').innerText = displayStr;
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function resetTimer() {
+            stopTimer();
+            targetTargetTime = null;
+            document.getElementById('timer-display').innerText = '00:00:00';
+        }
+
+        // --- チェックリスト機能 ---
+        function toggleCheckItem(liElement) {
+            const checkbox = liElement.querySelector('input[type="checkbox"]');
+            if (event.target !== checkbox) {
+                checkbox.checked = !checkbox.checked;
+            }
+            if (checkbox.checked) {
+                liElement.classList.add('checked');
+            } else {
+                liElement.classList.remove('checked');
+            }
+            updateChecklistProgress();
+        }
+
+        function updateChecklistProgress() {
+            const items = document.querySelectorAll('#checklist-items .checklist-item');
+            const total = items.length;
+            let checkedCount = 0;
+
+            items.forEach(item => {
+                const cb = item.querySelector('input[type="checkbox"]');
+                if (cb.checked) checkedCount++;
+            });
+
+            const percent = Math.round((checkedCount / total) * 100);
+            document.getElementById('checklist-progress-fill').style.width = `${percent}%`;
+            document.getElementById('checklist-status').innerText = `準備完了率: ${percent}% (${checkedCount}/${total})`;
+            
+            // ローカルストレージに保存
+            const state = Array.from(items).map(item => item.querySelector('input[type="checkbox"]').checked);
+            localStorage.setItem('disney_parade_checklist', JSON.stringify(state));
+        }
+
+        // ページロード時にストレージからチェック状態を復元
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedState = localStorage.getItem('disney_parade_checklist');
+            if (savedState) {
+                try {
+                    const state = JSON.parse(savedState);
+                    const items = document.querySelectorAll('#checklist-items .checklist-item');
+                    items.forEach((item, index) => {
+                        if (state[index]) {
+                            const cb = item.querySelector('input[type="checkbox"]');
+                            cb.checked = true;
+                            item.classList.add('checked');
+                        }
+                    });
+                    updateChecklistProgress();
+                } catch (e) {}
+            }
+        });
+    </script>
+
+</body>
+</html>

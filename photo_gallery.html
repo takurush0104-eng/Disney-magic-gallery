@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="パークで撮影した写真を集めたフォトギャラリーです。美女と野獣やシンデレラなど、キャラクターや風景の一瞬を切り取った作品をテーマごとに展示しています。">
+    <title>フォトギャラリー | Disney Magic Gallery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ヘッダーのスタイル */
+header {
+    background-color: #ffffff;
+    padding: 20px 0 10px;
+    text-align: center;
+    border-bottom: 1px solid #eaeaea;
+}
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+header h1 , header .site-logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1a1a1a;
+    letter-spacing: 1px;
+}
+header h1 span , header .site-logo span {
+    color: #00bcd4; /* Magicの部分の色 */
+}
+
+/* ナビゲーションメニューのスタイル */
+.global-nav {
+    background-color: #ffffff;
+    border-bottom: 1px solid #eaeaea;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 10px 0;
+}
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 0 20px;
+    flex-wrap: wrap; /* スマホなどで折り返す設定 */
+}
+.nav-container a {
+    text-decoration: none;
+    color: #555; /* 通常時の文字色（グレー） */
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.3s ease; /* ふわっと色が変わるアニメーション */
+}
+
+/* マウスを乗せた時(hover) と 現在いるページ(active) の色 */
+.nav-container a:hover, 
+.nav-container a.active {
+    color: #00bcd4; /* アクティブ時の文字色（青緑） */
+}
+        /* 共通スタイル */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #f8f9fa; color: #333; line-height: 1.6; }
+        
+        /* ヘッダー */
+        header { background-color: #ffffff; padding: 20px 0 10px; text-align: center; border-bottom: 1px solid #eaeaea; }
+        header h1 , header .site-logo { font-size: 24px; font-weight: 700; color: #1a1a1a; letter-spacing: 1px; }
+        header h1 span , header .site-logo span { color: #00bcd4; }
+        header a { text-decoration: none; }
+
+        /* ナビゲーションメニュー */
+        .global-nav {
+            background-color: #ffffff;
+            border-bottom: 1px solid #eaeaea;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 10px 0;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 0 20px;
+        }
+        .nav-container a {
+            text-decoration: none;
+            color: #555;
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s;
+        }
+        .nav-container a:hover, .nav-container a.active {
+            color: #00bcd4;
+        }
+
+        /* メインコンテンツ */
+        main { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        
+        .section-title { text-align: center; margin-bottom: 40px; }
+        .section-title h2 , .section-title h1 { font-size: 28px; color: #1a1a1a; position: relative; display: inline-block; padding-bottom: 10px; }
+        .section-title h2::after , .section-title h1::after { content: ''; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 50px; height: 3px; background-color: #00bcd4; }
+
+        /* ギャラリーグリッド */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        .gallery-item {
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+        .image-wrapper { width: 100%; height: 260px; overflow: hidden; background-color: #eee; position: relative; }
+        .image-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .gallery-item:hover .image-wrapper img { transform: scale(1.05); }
+        
+        .item-info { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
+        .item-title { font-size: 18px; color: #1a1a1a; margin-bottom: 10px; font-weight: 600; }
+        .item-desc { font-size: 14px; color: #666; line-height: 1.5; margin-bottom: 20px; flex-grow: 1; }
+
+        /* Instagramボタンの専用デザイン */
+        .insta-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: opacity 0.3s, transform 0.2s;
+            margin-top: auto; /* ボタンを常にカードの一番下に配置 */
+        }
+        .insta-btn:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+            color: #ffffff; /* ホバー時も文字色を白にキープ */
+        }
+
+        footer { background-color: #1a1a1a; color: #888; padding: 30px 20px; text-align: center; font-size: 14px; margin-top: 60px;}
+
+        @media (max-width: 768px) {
+            .nav-container { gap: 15px; flex-wrap: wrap; }
+            .nav-container a { font-size: 13px; }
+            .gallery-grid { grid-template-columns: 1fr; }
+        }
+        /* ボトムウィジェット（プロフィール＆広告） */
+        .bottom-widgets {
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            padding: 0 20px;
+            display: flex;
+            gap: 30px;
+        }
+        .bottom-profile, .bottom-ad {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            flex: 1;
+        }
+        .bottom-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+            color: #333;
+        }
+        .profile-content { display: flex; gap: 20px; align-items: center; }
+        
+        /* 画像を綺麗な円形にする設定 */
+        .profile-content img { 
+            width: 70px; 
+            height: 70px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .profile-text { font-size: 13px; color: #555; line-height: 1.6; }
+        .ad-banner-small { background-color: #eee; height: 100px; display: flex; align-items: center; justify-content: center; color: #aaa; font-size: 12px; border-radius: 8px; }
+
+        @media (max-width: 768px) {
+            .bottom-widgets { flex-direction: column; }
+            .profile-content { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+        <div class="header-container">
+            <a href="index.html" style="text-decoration: none;"><div class="site-logo">Disney<span>Magic</span> Gallery</div></a>
+        </div>
+    </header>
+
+    <nav class="global-nav">
+        <div class="nav-container">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="parade.html"><i class="fas fa-book-open"></i> パークガイド</a>
+            <a href="photo_gallery.html" class="active"><i class="fas fa-images"></i> フォトギャラリー</a>
+            <a href="food_top.html"><i class="fas fa-utensils"></i> レストラン・フード</a>
+            <a href="couple.html"><i class="fas fa-heart"></i> カップル向け情報</a>
+            <a href="movie_list.html"><i class="fas fa-film"></i> 映画・考察</a>
+            <a href="minigame.html"><i class="fas fa-gamepad"></i> ミニゲーム</a>
+            <a href="showcase.html"><i class="fas fa-trophy"></i> 投稿企画</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="section-title">
+            <h1>Photo Gallery</h1>
+            <p style="color: #666; margin-top: 10px;"> 「好きなものを好きなだけ🗝️」を大切に、Disneyの世界を追いかけています。パークの何気ない風景やキャラクターたちの一瞬の輝きをエモく切り取るのが至福の時間。
+
+アトラクションやBGSから、ショーパレの写真の撮り方📸、効率的なパークの回り方まで日々研究中🏰🖤 ここでは、インスタに載せきれない情報をお届けします！DMでの交流も大歓迎です◎や日常の切り抜き。詳細はInstagramでも発信しています。</p>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="images/gallery-t1.jpg" alt="Beauty and the Beast">
+                </div>
+                <div class="item-info">
+                    <h3 class="item-title">美女と野獣🥀</h3>
+                    <p class="item-desc">映画でもアトラクでもパレードでも素敵すぎる2人🥀</p>
+                    
+                    <a href="https://www.instagram.com/p/Da2QIJyRrKe/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="insta-btn">
+                        <i class="fab fa-instagram"></i> Instagramで見る
+                    </a>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="images/gallery-t2.jpg" alt="風景写真2">
+                </div>
+                <div class="item-info">
+                    <h3 class="item-title">シンデレラ💎</h3>
+                    <p class="item-desc">夜のパレードのシンデレラはいつもよりキラキラして見える💖</p>
+                    <a href="https://www.instagram.com/p/Da2SLzfEaxi/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="insta-btn">
+                        <i class="fab fa-instagram"></i> Instagramで見る
+                    </a>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="images/gallery-t3.jpg" alt="風景写真3">
+                </div>
+                <div class="item-info">
+                    <h3 class="item-title">最高の2人💙💛</h3>
+                    <p class="item-desc">エレクトリカルパレードをカメラで撮るのは設定が難しいなぁ🥺って思いながら撮ってたの覚えてる笑</p>
+                    <a href="https://www.instagram.com/p/Da2SWM1ke2i/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="insta-btn">
+                        <i class="fab fa-instagram"></i> Instagramで見る
+                    </a>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="images/gallery-t7.jpg" alt="風景写真4">
+                </div>
+                <div class="item-info">
+                    <h3 class="item-title">ポーズもらえた♡</h3>
+                    <p class="item-desc">すっっっごく大好きな映画！！ポーズ可愛すぎる🥺</p>
+                    <a href="https://www.instagram.com/p/Da2_jeCGuja/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="insta-btn">
+                        <i class="fab fa-instagram"></i> Instagramで見る
+                    </a>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="images/gallery-extra-01.jpg" alt="ハロウィーン衣装でバルコニーに立つドナルドダック">
+                </div>
+                <div class="item-info">
+                    <h3 class="item-title">ハロウィーンのドナルド🎃</h3>
+                    <p class="item-desc">バルコニーから手を振る、ハロウィーン衣装のドナルド。シルクハット姿が決まってる！</p>
+                    <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer" class="insta-btn">
+                        <i class="fab fa-instagram"></i> Instagramで見る
+                    </a>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="images/gallery-extra-02.jpg" alt="ベルと野獣が踊る美女と野獣のステンドグラス">
+                </div>
+                <div class="item-info">
+                    <h3 class="item-title">美女と野獣のステンドグラス🥀</h3>
+                    <p class="item-desc">ベルと野獣が踊るシーンのステンドグラス。光の当たり方で色が変わって見えるのが綺麗。</p>
+                    <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer" class="insta-btn">
+                        <i class="fab fa-instagram"></i> Instagramで見る
+                    </a>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="images/gallery-extra-03.jpg" alt="ドラゴンを従えたマレフィセントのステンドグラス">
+                </div>
+                <div class="item-info">
+                    <h3 class="item-title">マレフィセントのステンドグラス</h3>
+                    <p class="item-desc">カラスを従えたマレフィセントのステンドグラス。紫と青のコントラストが迫力満点。</p>
+                    <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer" class="insta-btn">
+                        <i class="fab fa-instagram"></i> Instagramで見る
+                    </a>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="images/gallery-extra-04.jpg" alt="パレードのフロートで両手を広げるジュディ・ホップス">
+                </div>
+                <div class="item-info">
+                    <h3 class="item-title">ジュディとニック🦊🐰</h3>
+                    <p class="item-desc">パレードで両手を広げるジュディ。後ろにはニックの姿も！</p>
+                    <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer" class="insta-btn">
+                        <i class="fab fa-instagram"></i> Instagramで見る
+                    </a>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="images/gallery-extra-05.jpg" alt="滝のある岩壁に彫られたポカホンタスの彫刻">
+                </div>
+                <div class="item-info">
+                    <h3 class="item-title">ポカホンタスの岩壁</h3>
+                    <p class="item-desc">滝の流れる岩壁に彫られたポカホンタス。ファンタジースプリングスのロックワークは見上げてしまう大きさ。</p>
+                    <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer" class="insta-btn">
+                        <i class="fab fa-instagram"></i> Instagramで見る
+                    </a>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="images/gallery-extra-06.jpg" alt="懐中時計を持つ白うさぎの像">
+                </div>
+                <div class="item-info">
+                    <h3 class="item-title">白うさぎと懐中時計⏰</h3>
+                    <p class="item-desc">「遅刻だ！」と急ぐ白うさぎ。大きな懐中時計が目印だよ。</p>
+                    <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer" class="insta-btn">
+                        <i class="fab fa-instagram"></i> Instagramで見る
+                    </a>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="images/gallery-extra-07.jpg" alt="ポーズをとるラプンツェルのグリーティング">
+                </div>
+                <div class="item-info">
+                    <h3 class="item-title">ラプンツェルに会えた日💜</h3>
+                    <p class="item-desc">花を編み込んだ長い三つ編みが素敵なラプンツェル。笑顔でポーズしてくれた！</p>
+                    <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer" class="insta-btn">
+                        <i class="fab fa-instagram"></i> Instagramで見る
+                    </a>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="images/gallery-extra-08.jpg" alt="ラプンツェルとフリン・ライダーのブロンズ像">
+                </div>
+                <div class="item-info">
+                    <h3 class="item-title">ラプンツェルとフリンの像</h3>
+                    <p class="item-desc">クリスタルの花々に囲まれた2人のブロンズ像。ロマンチックな展示だった。</p>
+                    <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer" class="insta-btn">
+                        <i class="fab fa-instagram"></i> Instagramで見る
+                    </a>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="images/gallery-extra-09.jpg" alt="ヴァネロペのスウィート・ポップ・ワールド仕様の東京ディズニーランドエントランス">
+                </div>
+                <div class="item-info">
+                    <h3 class="item-title">ヴァネロペ仕様のエントランス🍬</h3>
+                    <p class="item-desc">スウィーツだらけのデコレーションになったランドのエントランス。人通りの少ない朝の1枚。</p>
+                    <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer" class="insta-btn">
+                        <i class="fab fa-instagram"></i> Instagramで見る
+                    </a>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="images/gallery-extra-10.jpg" alt="展示されたライトニング・マックィーン">
+                </div>
+                <div class="item-info">
+                    <h3 class="item-title">ライトニング・マックィーン🏁</h3>
+                    <p class="item-desc">真っ赤なボディが映えるマックィーン。95番のゼッケンもバッチリ写せた！</p>
+                    <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer" class="insta-btn">
+                        <i class="fab fa-instagram"></i> Instagramで見る
+                    </a>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="images/gallery-extra-11.jpg" alt="楽器を演奏するシンドバッドの大男のアニマトロニクス">
+                </div>
+                <div class="item-info">
+                    <h3 class="item-title">シンドバッドの大男</h3>
+                    <p class="item-desc">楽器を奏でる大きな男。シンドバッド・ストーリーブック・ヴォヤッジの見どころシーン。</p>
+                    <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer" class="insta-btn">
+                        <i class="fab fa-instagram"></i> Instagramで見る
+                    </a>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="images/gallery-extra-12.jpg" alt="岩の上で横になるチェシャ猫の像">
+                </div>
+                <div class="item-info">
+                    <h3 class="item-title">チェシャ猫のひなたぼっこ</h3>
+                    <p class="item-desc">切り株の上でくつろぐチェシャ猫。あのにやり笑顔がたまらない。</p>
+                    <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer" class="insta-btn">
+                        <i class="fab fa-instagram"></i> Instagramで見る
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- 記事下：プロフィール＆控えめな広告 -->
+    <div class="bottom-widgets">
+        <div class="bottom-profile">
+            <div class="bottom-title"><i class="fas fa-user-circle" style="color: #00bcd4;"></i> Profile</div>
+            <div class="profile-content">
+                <img src="images/profile-icon.jpg" alt="プロフィール">
+                <div class="profile-text">
+                    <strong>まい🎀</strong><br>
+                    「好きなものを好きなだけ🗝️」を大切に、Disneyの世界を追いかけています。パークの何気ない風景やキャラクターたちの一瞬の輝きをエモく切り取るのが至福の時間。
+
+アトラクションやBGSから、ショーパレの写真の撮り方📸、効率的なパークの回り方まで日々研究中🏰🖤 ここでは、インスタに載せきれない情報をお届けします！DMでの交流も大歓迎です◎
+                </div>
+            </div>
+        </div>
+        <div class="bottom-ad">
+            <div class="bottom-title" style="font-size: 12px; color: #999; border:none; padding:0; margin-bottom: 8px;">スポンサーリンク</div>
+            <div class="ad-banner-small">Google AdSense 広告エリア</div>
+        </div>
+    </div>
+
+<footer>
+        <div style="margin-bottom: 20px; display: flex; justify-content: center; gap: 25px;">
+            <!-- Instagramリンク -->
+            <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; width: 45px; height: 45px; border-radius: 50%; color: #fff; background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aec 90%); font-size: 22px; text-decoration: none; transition: transform 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <!-- X (Twitter) リンク -->
+            <a href="https://x.com/mai_disney_1118?s=11" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; width: 45px; height: 45px; border-radius: 50%; color: #fff; background-color: #111; font-size: 20px; text-decoration: none; transition: transform 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                <i class="fa-brands fa-x-twitter"></i>
+            </a>
+        </div>
+        <p>&copy; 2026 Disney Magic Gallery by まい. All Rights Reserved.</p>
+        <p style="font-size: 11px; margin-top: 10px; color: #555;">当サイトは非公式のファンサイトであり、株式会社オリエンタルランドおよびウォルト・ディズニー・カンパニーとは一切関係ありません。</p>
+            <p style="font-size: 11px; margin-top: 10px;">当サイトは非公式ファンサイトです。東京ディズニーリゾート公式サイトではありません。｜ Instagram: <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer">@mai_._._disney</a></p>
+    </footer>
+
+</body>
+</html>

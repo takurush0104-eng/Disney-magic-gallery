@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="深度マップを使った2.5Dパララックスで、パークの写真が立体的に動く体験ができるページです。マウスやタッチの動きに合わせて写真の世界に入り込めます。">
+    <title>2.5D Parallax Magic | Disney Magic Gallery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/5.3.3/pixi.min.js"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #1a1a1a; color: #fff; text-align: center; overflow: hidden; }
+        
+        .header { padding: 30px; position: absolute; top: 0; width: 100%; z-index: 10; pointer-events: none; }
+        .header h1 { font-size: 32px; letter-spacing: 2px; text-shadow: 0 4px 10px rgba(0,0,0,0.8); }
+        .header p { color: #ccc; margin-top: 10px; font-size: 14px; text-shadow: 0 2px 5px rgba(0,0,0,0.8); }
+
+        /* WebGLを描画するキャンバスのラッパー */
+        #canvas-container {
+            width: 100vw;
+            height: 100vh;
+            display: block;
+        }
+        
+        /* キャンバス自体が画面いっぱいに広がるように設定 */
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .back-btn {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.4);
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            z-index: 10;
+            transition: all 0.3s;
+        }
+        .back-btn:hover { background: rgba(255,255,255,0.4); }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>2.5D Magic Parallax</h1>
+        <p>マウス（スマホの場合は指）を動かして、写真の奥行きを感じてください。</p>
+    </div>
+
+    <div id="canvas-container"></div>
+
+    <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> ギャラリーへ戻る</a>
+
+    <script>
+        // 1. Pixi.jsのアプリケーションを作成（画面いっぱいのサイズ）
+        const app = new PIXI.Application({
+            width: window.innerWidth,
+            height: window.innerHeight,
+            resizeTo: window, // 画面サイズ変更に自動追従
+            transparent: true
+        });
+        document.getElementById('canvas-container').appendChild(app.view);
+
+        // 2. 使用する画像のURL設定
+        // ※実際はご自身で撮影した写真と、Photoshop等で作った深度マップを使います
+        const imageUrl = "images/dsc-0884.jpg"; // 背景写真
+        const depthMapUrl = "images/dsc-0884-depth.png"; // 深度マップ（白黒の煙のような画像）
+
+        // 3. 画像を読み込んでスプライト（描画オブジェクト）として配置
+        const container = new PIXI.Container();
+        app.stage.addChild(container);
+
+        PIXI.Loader.shared
+            .add('image', imageUrl)
+            .add('depth', depthMapUrl)
+            .load((loader, resources) => {
+                
+                // 元画像のセット
+                const bgImage = new PIXI.Sprite(resources.image.texture);
+                bgImage.width = app.screen.width;
+                bgImage.height = app.screen.height;
+                container.addChild(bgImage);
+
+                // 深度マップ（Displacement Map）のセット
+                const depthMap = new PIXI.Sprite(resources.depth.texture);
+                depthMap.width = app.screen.width;
+                depthMap.height = app.screen.height;
+                // 深度マップ自体は画面に見せる必要はないので追加しませんが、フィルターとして適用します
+                app.stage.addChild(depthMap);
+
+                // 4. ピクセルの歪みを計算するフィルター（シェーダー）を適用
+                const displacementFilter = new PIXI.filters.DisplacementFilter(depthMap);
+                container.filters = [displacementFilter];
+
+                // 初期状態の歪み具合（ゼロにする）
+                displacementFilter.scale.x = 0;
+                displacementFilter.scale.y = 0;
+
+                // 5. マウスの動きに合わせて歪みを動的に変更する処理
+                window.addEventListener('mousemove', (e) => {
+                    // 画面の中心を基準に、マウスの座標を -1 〜 1 の範囲で計算
+                    const mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+                    const mouseY = (e.clientY / window.innerHeight) * 2 - 1;
+
+                    // マウスの位置に応じてフィルターのスケール（歪み幅）を変える
+                    // ※この数値を大きくするとよりグニャグニャ動きます
+                    displacementFilter.scale.x = mouseX * 20; 
+                    displacementFilter.scale.y = mouseY * 20; 
+                });
+                
+                // スマホのタッチ操作への対応
+                window.addEventListener('touchmove', (e) => {
+                    const touch = e.touches[0];
+                    const touchX = (touch.clientX / window.innerWidth) * 2 - 1;
+                    const touchY = (touch.clientY / window.innerHeight) * 2 - 1;
+                    displacementFilter.scale.x = touchX * 20; 
+                    displacementFilter.scale.y = touchY * 20; 
+                });
+            });
+    </script>
+    <footer style="text-align: center; padding: 20px; font-size: 12px; color: #aaa;">
+        <p>&copy; 2026 Disney Magic Gallery. All Rights Reserved.</p>
+        <p style="font-size: 11px; margin-top: 10px;">当サイトは非公式ファンサイトです。東京ディズニーリゾート公式サイトではありません。｜ Instagram: <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer">@mai_._._disney</a></p>
+    </footer>
+</body>
+</html>

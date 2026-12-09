@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="東京ディズニーランドのファンタジーランドに位置するニューファンタジーランド「美女と野獣エリア」。大人気アトラクション『美女と野獣“魔法のものがたり”』を目指して多くのゲストが訪れるエリアですが。">
+    <title>【BGS解説】アトラクションに乗る前から物語は始まっている！『美女と野獣エリア』に隠されたチャプター構造と西の塔の野獣の影 | Disney Magic Gallery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        header { background-color: #ffffff; padding: 20px 0 10px; text-align: center; border-bottom: 1px solid #eaeaea; }
+        .header-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+        header h1 , header .site-logo { font-size: 24px; font-weight: 700; color: #1a1a1a; letter-spacing: 1px; }
+        header h1 span , header .site-logo span { color: #00bcd4; }
+        .global-nav { background-color: #ffffff; border-bottom: 1px solid #eaeaea; position: sticky; top: 0; z-index: 100; padding: 10px 0; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: center; gap: 30px; padding: 0 20px; flex-wrap: wrap; }
+        .nav-container a { text-decoration: none; color: #555; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; transition: color 0.3s ease; }
+        .nav-container a:hover, .nav-container a.active { color: #00bcd4; }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Helvetica Neue', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.8; letter-spacing: 0.05em; }
+        .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; display: flex; gap: 40px; }
+        .main-content { flex: 1; min-width: 0; background: #fff; padding: 50px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+        .sidebar { width: 320px; flex-shrink: 0; }
+
+        .article-header { margin-bottom: 40px; text-align: center; }
+        .article-category { display: inline-block; background-color: #e91e63; color: #fff; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-bottom: 20px; letter-spacing: 1px; }
+        .article-title { font-size: 28px; line-height: 1.5; margin-bottom: 20px; color: #1a1a1a; font-weight: 800; }
+        .article-meta { color: #888; font-size: 14px; display: flex; justify-content: center; gap: 15px; }
+        
+        .hero-image { width: 100%; height: 400px; object-fit: cover; border-radius: 12px; margin-bottom: 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+
+        .article-body h2 { font-size: 24px; color: #1a1a1a; background: linear-gradient(transparent 70%, #f8bbd0 70%); display: inline-block; padding-right: 10px; margin: 50px 0 25px; }
+        .article-body h3 { font-size: 20px; color: #e91e63; margin: 40px 0 20px; border-bottom: 2px dashed #eee; padding-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .article-body p { margin-bottom: 25px; font-size: 16px; color: #444; }
+        .article-body strong { color: #c2185b; background: linear-gradient(transparent 70%, #f8bbd0 70%); padding: 0 4px; }
+        
+        .point-box { background-color: #fdf2f4; border: 1px solid #f8bbd0; border-left: 6px solid #e91e63; padding: 25px; border-radius: 8px; margin: 35px 0; }
+        .point-box h4 { color: #c2185b; margin-bottom: 15px; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+
+        .thought-block { background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin: 40px 0; position: relative; border: 1px solid #eaeaea; }
+        .thought-block::before { content: '\f0eb'; font-family: 'Font Awesome 5 Free'; font-weight: 900; color: #ffd54f; font-size: 24px; position: absolute; top: -15px; left: 25px; background: #fff; padding: 0 10px; }
+        
+        .sidebar-widget { background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .sidebar-title { font-size: 16px; font-weight: bold; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #f4f7f6; color: #1a1a1a; letter-spacing: 1px; }
+
+        footer { background-color: #1a1a1a; color: #888; padding: 40px 20px; text-align: center; font-size: 14px; margin-top: 80px;}
+        
+        @media (max-width: 768px) { .container { flex-direction: column; } .sidebar { width: 100%; } .main-content { padding: 30px 20px; } .article-title { font-size: 22px; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="index.html" style="text-decoration: none;"><div class="site-logo">Disney<span>Magic</span> Gallery</div></a>
+        </div>
+    </header>
+
+    <nav class="global-nav">
+        <div class="nav-container">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="index.html#diagnosis"><i class="fas fa-magic"></i> コース診断</a>
+            <a href="parade.html" class="active"><i class="fas fa-book-open"></i> パークガイド</a>
+            <a href="photo_gallery.html"><i class="fas fa-images"></i> フォトギャラリー</a>
+            <a href="food_top.html"><i class="fas fa-utensils"></i> レストラン・フード</a>
+            <a href="couple.html"><i class="fas fa-heart"></i> カップル向け情報</a>
+            <a href="movie_list.html"><i class="fas fa-film"></i> 映画・考察</a>
+            <a href="minigame.html"><i class="fas fa-gamepad"></i> ミニゲーム</a>
+            <a href="showcase.html"><i class="fas fa-trophy"></i> 投稿企画</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <main class="main-content">
+            <article>
+                <div class="article-header">
+                    <span class="article-category">NEW FANTASYLAND BGS</span>
+                    <h1 class="article-title">【BGS解説】アトラクションに乗る前から物語は始まっている！『美女と野獣エリア』に隠されたチャプター構造と西の塔の野獣の影</h1>
+                    <div class="article-meta">
+                        <span><i class="far fa-clock"></i> 2026.08.05 更新</span>
+                        <span><i class="fas fa-user-edit"></i> by まい</span>
+                    </div>
+                </div>
+
+                <img src="https://images.unsplash.com/photo-1542361042-452297f648d4?auto=format&fit=crop&w=1200&q=80" alt="美女と野獣の城" class="hero-image">
+
+                <div class="article-body">
+                    <p>東京ディズニーランドのファンタジーランドに位置するニューファンタジーランド「美女と野獣エリア」。大人気アトラクション『美女と野獣“魔法のものがたり”』を目指して多くのゲストが訪れるエリアですが、実は<b>「アトラクションのドアをくぐる前から、映画の物語（チャプター1）はすでに始まっている」</b>ことをご存知でしょうか？</p>
+                    <p>今回は、エリアを歩くだけで映画の主人公になれるチャプター構造と、夜限定で見られる<b>「西の塔の窓に浮かび上がる野獣の影」</b>などの激レアBGSを徹底解説します！</p>
+
+                    <h2>1. チャプター1：モーリスのコテージで響く「爆発音」の正体</h2>
+                    <p>エリアに入ってまず目に入るのが、ベルの実家である「モーリスのコテージ」です。</p>
+                    <p>水車や井戸、風車が忠実に再現されているこのコテージの近くで耳をすませていると、<b>「ドカン！」という大きな爆発音</b>が聞こえてきます。これは、発明家である父モーリスが家の中で実験に大失敗している音です！</p>
+
+                    <div class="point-box">
+                        <h4><i class="fas fa-cog"></i> 自動薪割り機とモーリスの出発前</h4>
+                        <p>コテージの脇には、モーリスが完成させた「自動薪割り機」が置かれています。爆発音が響いているということは、まだモーリスが家の中で発明に勤しんでいる状態。つまり、映画冒頭の名曲『朝の風景』が始まる直前の時系列（チャプター1）であることを意味しています。</p>
+                    </div>
+
+                    <h2>2. チャプター2：リトルタウン（村）に貼られた「ストーリーの伏線張り紙」</h2>
+                    <p>モーリスの家を抜け、数歩進むと広がるのがベルの住むフランスの村（リトルタウン）です。18世紀（1700年代）の南フランスが舞台のため、看板や文字はすべてフランス語表記になっています。</p>
+
+                    <h3>ガストンの噴水とナルシシズム</h3>
+                    <p>村の中央にあるガストンの噴水のプレートには、「庶民の皆へ、俺様からの活きのいいプレゼントだ」という旨が刻まれています。自腹で自分の像を建てて村に贈るという、ガストンの強烈な自惚れ屋ぶりが表現されています。</p>
+
+                    <h3>街の壁に貼られた2つの重要な張り紙</h3>
+                    <ul>
+                        <li><b>「発明家見本市の開催告知」：</b>モーリスが自動薪割り機を持って隣町へ出発する直前であることを示す貼り紙。</li>
+                        <li><b>「迷子の羊を探しています」：</b>「最後に見たのは噴水前で本（ページ）を食べているところ」と書かれています。これは映画冒頭で、ベルが羊に本をかじられる名シーンの余韻・伏線となっています。</li>
+                    </ul>
+
+                    <h2>3. チャプター3＆4：閉ざされたお城と「裏口侵入」の理由</h2>
+                    <p>村を抜けるとオオカミの遠吠えが響く暗い森へ入り、いよいよ野獣の城が見えてきます。ここで注目したいのが<b>お城の色と入口</b>です。</p>
+
+                    <div class="thought-block">
+                        <p><strong>【なぜ正面の大きな門から入らないのか？】</strong></p>
+                        <p>野獣の城全体が不気味な紫色に包まれており、正面の立派な大門は堅く閉ざされています。これは野獣が呪いによって心を閉ざし、誰も入れないよう閉じこもっている状態を表しているためです。そのため、ゲストは正面ではなく<b>「お城の裏口」</b>からこっそり館内へ足を踏み入れる構造になっているのです。</p>
+                    </div>
+
+                    <h2>4. 夜限定！西の塔の窓に映る「野獣の影」</h2>
+                    <p>ここで絶対に知っておきたい夜限定の激レアBGSがあります。</p>
+                    <p>日が落ちて暗くなったら、ベイマックスのハッピーライドやファンタジーフォレストシアター側からお城を見上げ、一番高く伸びる<b>「西の塔」の窓</b>に注目してください。</p>
+
+                    <div class="point-box">
+                        <h4><i class="fas fa-moon"></i> 窓辺でバラを見つめる野獣の姿</h4>
+                        <p>ズームレンズやカメラで西の塔の窓を凝視すると、<b>2足歩行で佇む野獣らしき人影</b>がはっきりと映り込んでいます。西の塔は一輪のバラが保管されている部屋。野獣が悲しそうに散りゆくバラを見つめている情景がリアルタイムで再現されているのです。</p>
+                    </div>
+
+                    <h2>5. 呪いの解けたお城と「幸福を呼ぶ白いハト」</h2>
+                    <p>お城の周りには恐ろしい顔をしたガーゴイル（魔除けの石像）が立ち並んでいますが、西の塔の近くにある塔のてっぺんをよく見ると、<b>1羽だけ可愛らしい白いハト</b>が止まっています。</p>
+                    <p>この白いハトは、やがて訪れるベルと野獣の真実の愛、勝ってお城に掛けられた呪いが解けるハッピーエンドを象徴する幸福のプロップスです。</p>
+
+                    <p>アトラクションに乗って感動のエンディングを迎えた後、お城の外に出て改めて見上げると、先ほどまで不気味な紫色だったお城が、<b>祝福のやわらかな光に包まれた美しい姿へと変化している</b>ことに気づくはずです。</p>
+
+                    <h2>まとめ：背景を知ればパーク体験は100倍深くなる</h2>
+                    <p>『美女と野獣エリア』は、ただアトラクションに乗るだけでなく、モーリスの実験音、村の張り紙、お城の入口、ポイント、そして西の塔の影まで、すべてが映画のストーリーと地続きで繋がっています。</p>
+                    <p>次回訪れる際は、ぜひチャプター1から順番に物語のページをめくるように、エリア散策を楽しんでみてくださいね！</p>
+                </div>
+            </article>
+        </main>
+
+        <aside class="sidebar">
+            <div class="sidebar-widget">
+                <h4 class="sidebar-title"><i class="fas fa-user-circle" style="color: #00bcd4;"></i> Profile</h4>
+                <div style="text-align: center;">
+                    <img src="images/profile-icon.jpg" alt="まい" style="width: 100px; height: 100px; border-radius: 50%; margin-bottom: 15px; object-fit: cover; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                    <p style="font-size: 13px; color: #555; text-align: left; line-height: 1.7;">
+                        <strong>まい🎀</strong><br>
+                        「好きなものを好きなだけ🗝️」を大切に、Disneyの世界を追いかけています。ニューファンタジーランドのBGS研究が大好きです！
+                    </p>
+                </div>
+            </div>
+
+            <div class="sidebar-widget">
+                <h4 class="sidebar-title"><i class="fas fa-fire" style="color: #00bcd4;"></i> Popular Articles</h4>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 20px; border-bottom: 1px dashed #eaeaea; padding-bottom: 15px;">
+                        <a href="article10.html" style="text-decoration: none; color: #333; font-size: 14px; font-weight: bold; display: block; line-height: 1.4; transition: color 0.3s;" onmouseover="this.style.color='#00bcd4'" onmouseout="this.style.color='#333'">【感動考察】なぜジョンだけが誘拐されたのか？ピーターパンBGSの真実</a>
+                    </li>
+                    <li style="margin-bottom: 20px; border-bottom: 1px dashed #eaeaea; padding-bottom: 15px;">
+                        <a href="article8.html" style="text-decoration: none; color: #333; font-size: 14px; font-weight: bold; display: block; line-height: 1.4; transition: color 0.3s;" onmouseover="this.style.color='#00bcd4'" onmouseout="this.style.color='#333'">【保存版】ディズニーランド（TDL）の深すぎるBGS＆トリビア8選！</a>
+                    </li>
+                    <li style="margin-bottom: 10px;">
+                        <a href="article7.html" style="text-decoration: none; color: #333; font-size: 14px; font-weight: bold; display: block; line-height: 1.4; transition: color 0.3s;" onmouseover="this.style.color='#00bcd4'" onmouseout="this.style.color='#333'">【完全網羅】ファンタジースプリングスの深すぎるBGS</a>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Disney Magic Gallery by まい. All Rights Reserved.</p>
+            <p style="font-size: 11px; margin-top: 10px;">当サイトは非公式ファンサイトです。東京ディズニーリゾート公式サイトではありません。｜ Instagram: <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer">@mai_._._disney</a></p>
+    </footer>
+</body>
+</html>

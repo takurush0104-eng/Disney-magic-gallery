@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="パレードのキャラクター写真から正解を導き出すディズニー・フォトクイズです。ランダムに出題される全10問で、あなたのディズニー愛が試されます。">
+    <title>ディズニー・フォトクイズ | Disney Magic Gallery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ヘッダーのスタイル */
+header {
+    background-color: #ffffff;
+    padding: 20px 0 10px;
+    text-align: center;
+    border-bottom: 1px solid #eaeaea;
+}
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+header h1 , header .site-logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1a1a1a;
+    letter-spacing: 1px;
+}
+header h1 span , header .site-logo span {
+    color: #00bcd4; /* Magicの部分の色 */
+}
+
+/* ナビゲーションメニューのスタイル */
+.global-nav {
+    background-color: #ffffff;
+    border-bottom: 1px solid #eaeaea;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 10px 0;
+}
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 0 20px;
+    flex-wrap: wrap; /* スマホなどで折り返す設定 */
+}
+.nav-container a {
+    text-decoration: none;
+    color: #555; /* 通常時の文字色（グレー） */
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.3s ease; /* ふわっと色が変わるアニメーション */
+}
+
+/* マウスを乗せた時(hover) と 現在いるページ(active) の色 */
+.nav-container a:hover, 
+.nav-container a.active {
+    color: #00bcd4; /* アクティブ時の文字色（青緑） */
+}
+        /* 共通スタイル・ナビゲーション */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #f8f9fa; color: #333; line-height: 1.6; }
+        header { background-color: #ffffff; padding: 20px 0 10px; text-align: center; border-bottom: 1px solid #eaeaea; }
+        header h1 , header .site-logo { font-size: 24px; font-weight: 700; color: #1a1a1a; letter-spacing: 1px; text-decoration: none;}
+        header h1 span , header .site-logo span { color: #00bcd4; }
+        header a { text-decoration: none; }
+        
+        .global-nav { background-color: #ffffff; border-bottom: 1px solid #eaeaea; position: sticky; top: 0; z-index: 100; padding: 10px 0; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: center; gap: 30px; padding: 0 20px; }
+        .nav-container a { text-decoration: none; color: #555; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; transition: color 0.3s; }
+        .nav-container a:hover, .nav-container a.active { color: #00bcd4; }
+
+        /* ミニゲーム専用レイアウト */
+        main { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+        .game-container { background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; }
+        
+        .section-title h2 , .section-title h1 { font-size: 28px; color: #1a1a1a; margin-bottom: 10px; }
+        .section-title p { color: #666; margin-bottom: 30px; }
+
+        /* クイズ画面 */
+        #quiz-screen { display: none; }
+        .quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-weight: bold; color: #00bcd4; }
+        
+        /* 出題画像（CSSフィルターでシルエット化やぼかしを適用可能） */
+        .quiz-image-wrapper { 
+            width: 100%; 
+            height: 350px; 
+            background-color: #eee; 
+            border-radius: 8px; 
+            overflow: hidden; 
+            margin-bottom: 25px; 
+            position: relative;
+        }
+        .quiz-image-wrapper img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: contain; /* ← cover を contain に変更 */
+            background-color: #eee; /* 余白の背景色（お好みで変更可） */
+            transition: filter 0.5s, transform 0.5s;
+        }
+        /* 出題時のエフェクトクラス */
+        .effect-blur { filter: brightness(0); } /* 真っ黒なシルエット */
+        .effect-blur { filter: blur(15px); transform: scale(1.1); } /* ぼかし＆ズーム */
+
+        /* 選択肢ボタン */
+        .choices-grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
+        .choice-btn { 
+            background-color: #f4f7f6; 
+            border: 2px solid #eaeaea; 
+            padding: 15px; 
+            border-radius: 8px; 
+            font-size: 16px; 
+            font-weight: bold; 
+            color: #333; 
+            cursor: pointer; 
+            transition: all 0.2s; 
+        }
+        .choice-btn:hover { background-color: #e0f7fa; border-color: #00bcd4; color: #00bcd4; }
+        .choice-btn:disabled { pointer-events: none; }
+        
+        /* 正解・不正解のフィードバック */
+        .choice-btn.correct { background-color: #d4edda; border-color: #28a745; color: #155724; }
+        .choice-btn.wrong { background-color: #f8d7da; border-color: #dc3545; color: #721c24; }
+
+        #feedback-area { margin-top: 25px; min-height: 60px; }
+        #feedback-text { font-size: 20px; font-weight: bold; margin-bottom: 10px; }
+        #next-btn { 
+            display: none; 
+            background-color: #00bcd4; 
+            color: #fff; 
+            border: none; 
+            padding: 10px 30px; 
+            border-radius: 25px; 
+            font-size: 16px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            margin: 0 auto; 
+        }
+        #next-btn:hover { background-color: #00a0b5; }
+
+        /* 結果画面 */
+        #result-screen { display: none; padding: 20px 0; }
+        .score-circle { 
+            width: 150px; height: 150px; 
+            border-radius: 50%; 
+            background: #e0f7fa; 
+            color: #00bcd4; 
+            display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            margin: 0 auto 20px; 
+            border: 5px solid #00bcd4; 
+        }
+        .score-circle span { font-size: 48px; font-weight: bold; line-height: 1; }
+        .result-msg { font-size: 18px; font-weight: bold; margin-bottom: 30px; }
+        
+        /* スタート／リトライボタン */
+        .action-btn { 
+            background-color: #1a1a1a; color: #fff; border: none; padding: 15px 40px; border-radius: 30px; font-size: 18px; font-weight: bold; cursor: pointer; transition: background 0.3s; 
+        }
+        .action-btn:hover { background-color: #333; }
+
+        footer { background-color: #1a1a1a; color: #888; padding: 30px 20px; text-align: center; font-size: 14px; margin-top: 60px;}
+        @media (max-width: 768px) { .nav-container { flex-wrap: wrap; gap: 15px; } .nav-container a { font-size: 13px; } .game-container { padding: 20px; } .quiz-image-wrapper { height: 250px; } }
+    /* ボトムウィジェット（プロフィール＆広告） */
+        .bottom-widgets {
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            padding: 0 20px;
+            display: flex;
+            gap: 30px;
+        }
+        .bottom-profile, .bottom-ad {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            flex: 1;
+        }
+        .bottom-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+            color: #333;
+        }
+        .profile-content { display: flex; gap: 20px; align-items: center; }
+        
+        /* 画像を綺麗な円形にする設定 */
+        .profile-content img { 
+            width: 70px; 
+            height: 70px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .profile-text { font-size: 13px; color: #555; line-height: 1.6; }
+        .ad-banner-small { background-color: #eee; height: 100px; display: flex; align-items: center; justify-content: center; color: #aaa; font-size: 12px; border-radius: 8px; }
+
+        @media (max-width: 768px) {
+            .bottom-widgets { flex-direction: column; }
+            .profile-content { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+        <div class="header-container">
+            <a href="index.html" style="text-decoration: none;"><div class="site-logo">Disney<span>Magic</span> Gallery</div></a>
+        </div>
+    </header>
+
+    <nav class="global-nav">
+        <div class="nav-container">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="parade.html"><i class="fas fa-book-open"></i> パークガイド</a>
+            <a href="photo_gallery.html"><i class="fas fa-images"></i> フォトギャラリー</a>
+            <a href="food_top.html"><i class="fas fa-utensils"></i> レストラン・フード</a>
+            <a href="couple.html"><i class="fas fa-heart"></i> カップル向け情報</a>
+            <a href="movie_list.html"><i class="fas fa-film"></i> 映画・考察</a>
+            <a href="minigame.html" class="active"><i class="fas fa-gamepad"></i> ミニゲーム</a>
+            <a href="showcase.html"><i class="fas fa-trophy"></i> 投稿企画</a>
+        </div>
+    </nav>
+    <main>
+        <div class="game-container">
+            
+            <div id="start-screen">
+                <div class="section-title">
+                    <h1>Dヲタ検定：フォトクイズ</h1>
+                    <p>パレードのキャラクター写真から正解を導き出せるか！？<br>ランダムに出題される全10問、あなたのディズニー愛が試されます。</p>
+                </div>
+                <button class="action-btn" onclick="startGame()">クイズを始める <i class="fas fa-play"></i></button>
+            </div>
+
+            <div id="quiz-screen">
+                <div class="quiz-header">
+                    <span id="question-number">Q. 1 / 10</span>
+                    <span id="current-score">Score: 0</span>
+                </div>
+                <h3 style="margin-bottom: 20px; font-size: 20px;">このキャラクターは誰でしょう？</h3>
+                
+                <div class="quiz-image-wrapper">
+                    <img id="quiz-image" src="" alt="クイズ画像">
+                </div>
+
+                <div class="choices-grid" id="choices-area">
+                    </div>
+
+                <div id="feedback-area">
+                    <div id="feedback-text"></div>
+                    <button id="next-btn" onclick="nextQuestion()">次の問題へ <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <div id="result-screen">
+                <h2>結果発表！</h2>
+                <div class="score-circle">
+                    <span id="final-score">0</span>
+                    <div style="font-size: 14px; margin-top: 5px;">/ 10問正解</div>
+                </div>
+                <p class="result-msg" id="result-msg">素晴らしい！</p>
+                
+                <div style="display: flex; justify-content: center; gap: 15px; margin-top: 20px;">
+                    <button class="action-btn" style="background-color: #00bcd4;" onclick="startGame()">もう一度挑戦する</button>
+                    <a href="#" id="share-btn" target="_blank" class="action-btn" style="background-color: #111; text-decoration: none; padding: 15px 25px; font-size: 16px;">
+                        <i class="fa-brands fa-x-twitter"></i> 結果をシェア
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+<div class="bottom-profile">
+    <div class="bottom-title"><i class="fas fa-user-circle" style="color: #00bcd4;"></i> Profile</div>
+    <div class="profile-content" style="display: flex; gap: 20px; align-items: center;">
+        <img src="images/profile-icon.jpg" alt="まい" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+        <div class="profile-text" style="font-size: 13px; color: #555; line-height: 1.7;">
+            <strong style="font-size: 15px; color: #333;">まい (mai_._._disney)</strong><br>
+            '04 / Tokyo 🏰✨<br>
+            「好きなものを好きなだけ🗝️」を大切に、Disneyの世界を追いかけています。パークの何気ない風景やキャラクターたちの一瞬の輝きをエモく切り取るのが至福の時間。アトラクションやBGSから、ショーパレの写真の撮り方📸、効率的なパークの回り方まで日々研究中🏰🖤 ここでは、インスタに載せきれない情報をお届けします！DMでの交流も大歓迎です◎
+            
+            <!-- 記事下プロフィールのSNSリンク -->
+            <div style="margin-top: 10px; display: flex; gap: 15px;">
+                <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer" style="color: #E1306C; font-size: 20px; text-decoration: none;"><i class="fab fa-instagram"></i></a>
+                <a href="https://x.com/mai_disney_1118?s=11" target="_blank" rel="noopener noreferrer" style="color: #1DA1F2; font-size: 20px; text-decoration: none;"><i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+        </div>
+    </div>
+</div>
+        <div class="bottom-ad">
+            <div class="bottom-title" style="font-size: 12px; color: #999; border:none; padding:0; margin-bottom: 8px;">スポンサーリンク</div>
+            <div class="ad-banner-small">Google AdSense 広告エリア</div>
+        </div>
+
+<footer>
+        <div style="margin-bottom: 20px; display: flex; justify-content: center; gap: 25px;">
+            <!-- Instagramリンク -->
+            <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; width: 45px; height: 45px; border-radius: 50%; color: #fff; background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aec 90%); font-size: 22px; text-decoration: none; transition: transform 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <!-- X (Twitter) リンク -->
+            <a href="https://x.com/mai_disney_1118?s=11" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; width: 45px; height: 45px; border-radius: 50%; color: #fff; background-color: #111; font-size: 20px; text-decoration: none; transition: transform 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                <i class="fa-brands fa-x-twitter"></i>
+            </a>
+        </div>
+        <p>&copy; 2026 Disney Magic Gallery by まい. All Rights Reserved.</p>
+        <p style="font-size: 11px; margin-top: 10px; color: #555;">当サイトは非公式のファンサイトであり、株式会社オリエンタルランドおよびウォルト・ディズニー・カンパニーとは一切関係ありません。</p>
+            <p style="font-size: 11px; margin-top: 10px;">当サイトは非公式ファンサイトです。東京ディズニーリゾート公式サイトではありません。｜ Instagram: <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer">@mai_._._disney</a></p>
+    </footer>
+
+    <script>
+        // ==========================================
+        // ★ 画像が入っているフォルダの指定
+        // HTMLファイルと同じ場所なら空文字 "" にします。
+        // imgというフォルダに入れている場合は "img/" に変更してください。
+        // ==========================================
+        const imageFolder = "images/"; 
+
+        // マスター問題集（すべてキャラクターを当てる形式に統一）
+        const allQuizData = [
+            {
+                image: "quiz-1.jpg", 
+                effect: "effect-blur", 
+                choices: ["アリエル", "ファウルフェロー", "オーロラ姫", "ベル"],
+                answerIndex: 1
+            },
+            {
+                image: "quiz-2.jpg",
+                effect: "effect-blur", 
+                choices: ["チェシャ猫", "ジャスミン", "白雪姫", "アナ"],
+                answerIndex: 0
+            },
+            {
+                image: "quiz-3.jpg",
+                effect: "effect-blur", 
+                choices: ["モアナ", "デイジーダック", "クラリス", "マリー"],
+                answerIndex: 0 
+            },
+            {
+                image: "quiz-4.jpg",
+                effect: "effect-blur",
+                choices: ["ボゴ署長", "フィニック", "イーヨー", "クロウハウザー"],
+                answerIndex: 2
+            },
+            {
+                image: "quiz-6.jpg",
+                effect: "effect-blur",
+                choices: ["ゼペット", "キング・ルイ", "マーリン", "モーリス"],
+                answerIndex: 1
+            },
+            {
+                image: "quiz-10.jpg",
+                effect: "effect-blur",
+                choices: ["アリエル", "ベル", "ニック・ワイルド", "シンデレラ"],
+                answerIndex: 2
+            },
+
+            {
+                image: "quiz-11.jpg", 
+                effect: "effect-blur", 
+                choices: ["アリエル", "ミッキーマウス", "オーロラ姫", "ベル"],
+                answerIndex: 1
+            },
+            {
+                image: "quiz-12.jpg",
+                effect: "effect-blur", 
+                choices: ["プーさん", "ジャスミン", "白雪姫", "アナ"],
+                answerIndex: 0
+            },
+            {
+                image: "quiz-13.jpg",
+                effect: "effect-blur", 
+                choices: ["マレフィセント", "デイジーダック", "クラリス", "マリー"],
+                answerIndex: 0
+            },
+            {
+                image: "quiz-14.jpg",
+                effect: "effect-blur",
+                choices: ["ボゴ署長", "フィニック", "ドナルドダック", "クロウハウザー"],
+                answerIndex: 2
+            },
+            {
+                image: "quiz-15.jpg",
+                effect: "effect-blur",
+                choices: ["ゼペット", "スヴェン", "マーリン", "モーリス"],
+                answerIndex: 1
+            },
+            {
+                image: "quiz-17.jpg",
+                effect: "effect-blur",
+                choices: ["アリエル", "ベル", "ミスター・スミー", "シンデレラ"],
+                answerIndex: 2
+            },
+
+            {
+                image: "quiz-18.jpg", 
+                effect: "effect-blur", 
+                choices: ["アリエル", "ラプンツェル", "オーロラ姫", "ベル"],
+                answerIndex: 1
+            },
+            {
+                image: "quiz-19.jpg",
+                effect: "effect-blur", 
+                choices: ["ミスター・スミー", "ジャスミン", "白雪姫", "アナ"],
+                answerIndex: 0
+            },
+            {
+                image: "quiz-20.jpg",
+                effect: "effect-blur", 
+                choices: ["ラビット", "デイジーダック", "クラリス", "マリー"],
+                answerIndex: 0 
+            },
+            {
+                image: "quiz-22.jpg",
+                effect: "effect-blur",
+                choices: ["ボゴ署長", "フィニック", "フック船長", "クロウハウザー"],
+                answerIndex: 2
+            },
+            {
+                image: "quiz-23.jpg",
+                effect: "effect-blur",
+                choices: ["ゼペット", "ドリゼラとアナスタシア", "マーリン", "モーリス"],
+                answerIndex: 1
+            },
+            {
+                image: "quiz-25.jpg",
+                effect: "effect-blur",
+                choices: ["アリエル", "ベル", "ミッキーマウス", "シンデレラ"],
+                answerIndex: 2
+            },
+
+            {
+                image: "quiz-26.jpg", 
+                effect: "effect-blur", 
+                choices: ["アリエル", "チップとデール", "オーロラ姫", "ベル"],
+                answerIndex: 1
+            },
+            {
+                image: "quiz-27.jpg",
+                effect: "effect-blur", 
+                choices: ["プルート", "ジャスミン", "白雪姫", "アナ"],
+                answerIndex: 0
+            },
+            {
+                image: "quiz-29.jpg",
+                effect: "effect-blur", 
+                choices: ["ミニーマウス", "デイジーダック", "クラリス", "マリー"],
+                answerIndex: 0 
+            },
+            {
+                image: "quiz-30.jpg",
+                effect: "effect-blur",
+                choices: ["ボゴ署長", "フィニック", "ピグレット", "クロウハウザー"],
+                answerIndex: 2
+            },
+            {
+                image: "quiz-33.jpg",
+                effect: "effect-blur",
+                choices: ["ゼペット", "ピグレット", "マーリン", "モーリス"],
+                answerIndex: 1
+            },
+            {
+                image: "quiz-34.jpg",
+                effect: "effect-blur",
+                choices: ["アリエル", "ベル", "ピグレット", "シンデレラ"],
+                answerIndex: 2
+            },
+
+            {
+                image: "quiz-36.jpg", 
+                effect: "effect-blur", 
+                choices: ["アリエル", "ピグレット", "オーロラ姫", "ベル"],
+                answerIndex: 1
+            },
+            {
+                image: "quiz-37.jpg",
+                effect: "effect-blur", 
+                choices: ["トランプの兵隊", "ジャスミン", "白雪姫", "アナ"],
+                answerIndex: 0
+            },
+            {
+                image: "quiz-38.jpg",
+                effect: "effect-blur", 
+                choices: ["ミッキーマウス", "デイジーダック", "クラリス", "マリー"],
+                answerIndex: 0 
+            },
+            {
+                image: "quiz-39.jpg",
+                effect: "effect-blur",
+                choices: ["ボゴ署長", "フィニック", "ビッグ・バッド・ウルフ", "クロウハウザー"],
+                answerIndex: 2
+            },
+            {
+                image: "quiz-40.jpg",
+                effect: "effect-blur",
+                choices: ["ゼペット", "チップとデール", "マーリン", "モーリス"],
+                answerIndex: 1
+            },
+            {
+                image: "quiz-42.jpg",
+                effect: "effect-blur",
+                choices: ["アリエル", "ベル", "ティガー", "シンデレラ"],
+                answerIndex: 2
+            },
+
+            {
+                image: "quiz-43.jpg", 
+                effect: "effect-blur", 
+                choices: ["アリエル", "ジェシー", "オーロラ姫", "ベル"],
+                answerIndex: 1
+            },
+            {
+                image: "quiz-44.jpg",
+                effect: "effect-blur", 
+                choices: ["ミニーマウス", "ジャスミン", "白雪姫", "アナ"],
+                answerIndex: 0
+            },
+            {
+                image: "quiz-46.jpg",
+                effect: "effect-blur", 
+                choices: ["グリーン・アーミーメン", "デイジーダック", "クラリス", "マリー"],
+                answerIndex: 0 
+            },
+            {
+                image: "quiz-47.jpg",
+                effect: "effect-blur",
+                choices: ["ボゴ署長", "フィニック", "ミニーマウス", "クロウハウザー"],
+                answerIndex: 2
+            },
+            {
+                image: "quiz-50.jpg",
+                effect: "effect-blur",
+                choices: ["ゼペット", "ミニーマウス", "マーリン", "モーリス"],
+                answerIndex: 1
+            },
+            {
+                image: "quiz-52.jpg",
+                effect: "effect-blur",
+                choices: ["アリエル", "ベル", "ドクター・ファシリエ", "シンデレラ"],
+                answerIndex: 2
+            },
+
+            {
+                image: "quiz-53.jpg", 
+                effect: "effect-blur", 
+                choices: ["アリエル", "バズ・ライトイヤー", "オーロラ姫", "ベル"],
+                answerIndex: 1
+            },
+            {
+                image: "quiz-54.jpg",
+                effect: "effect-blur", 
+                choices: ["ジェシー", "ジャスミン", "白雪姫", "アナ"],
+                answerIndex: 0
+            },
+            {
+                image: "quiz-55.jpg",
+                effect: "effect-blur", 
+                choices: ["ミニーマウス", "デイジーダック", "クラリス", "マリー"],
+                answerIndex: 0 
+            },
+            {
+                image: "quiz-56.jpg",
+                effect: "effect-blur",
+                choices: ["ボゴ署長", "フィニック", "3人の妖精", "クロウハウザー"],
+                answerIndex: 2
+            },
+            {
+                image: "quiz-60.jpg",
+                effect: "effect-blur",
+                choices: ["アリエル", "ベル", "ラプンツェル", "シンデレラ"],
+                answerIndex: 3
+            },
+
+            {
+                image: "quiz-61.jpg", 
+                effect: "effect-blur", 
+                choices: ["アリエル", "バズ・ライトイヤー", "オーロラ姫", "ベル"],
+                answerIndex: 1
+            },
+            {
+                image: "quiz-63.jpg",
+                effect: "effect-blur", 
+                choices: ["ラプンツェル", "ジャスミン", "白雪姫", "アナ"],
+                answerIndex: 2
+            },
+            {
+                image: "quiz-64.jpg",
+                effect: "effect-blur", 
+                choices: ["ガストン", "デイジーダック", "クラリス", "マリー"],
+                answerIndex: 0 
+            },
+            {
+                image: "quiz-65.jpg",
+                effect: "effect-blur",
+                choices: ["ボゴ署長", "フィニック", "ピグレット", "クロウハウザー"],
+                answerIndex: 2
+            },
+            {
+                image: "quiz-66.jpg",
+                effect: "effect-blur",
+                choices: ["ゼペット", "ピグレット", "マーリン", "モーリス"],
+                answerIndex: 1
+            },
+            {
+                image: "quiz-71.jpg",
+                effect: "effect-blur",
+                choices: ["アリエル", "ベル", "ブレア・ラビット", "シンデレラ"],
+                answerIndex: 2
+            }
+            // ここにさらに画像を追加できます
+            // { image: "quiz-1.jpg", effect: "effect-blur", choices: ["キャラ1", "キャラ2", "キャラ3", "キャラ4"], answerIndex: 正解の番号 },
+        ];
+
+        let quizData = []; 
+        let currentQuestion = 0;
+        let score = 0;
+
+        // HTML要素の取得
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const quizImage = document.getElementById('quiz-image');
+        const choicesArea = document.getElementById('choices-area');
+        const feedbackText = document.getElementById('feedback-text');
+        const nextBtn = document.getElementById('next-btn');
+
+        // 配列をランダムに並び替える関数
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // ゲーム開始
+        function startGame() {
+            // 全問題をシャッフルし、最大10問を切り取る
+            const maxQuestions = 10; 
+            const shuffledData = shuffleArray([...allQuizData]);
+            const questionCount = Math.min(maxQuestions, shuffledData.length);
+            quizData = shuffledData.slice(0, questionCount);
+
+            currentQuestion = 0;
+            score = 0;
+            startScreen.style.display = 'none';
+            resultScreen.style.display = 'none';
+            quizScreen.style.display = 'block';
+            
+            loadQuestion();
+        }
+
+        // 問題の読み込み
+        function loadQuestion() {
+            const currentData = quizData[currentQuestion];
+            
+            document.getElementById('question-number').innerText = `Q. ${currentQuestion + 1} / ${quizData.length}`;
+            document.getElementById('current-score').innerText = `Score: ${score}`;
+            
+            // ★ 画像の読み込み時に、指定したフォルダのパス（imageFolder）を結合する
+            quizImage.src = imageFolder + currentData.image;
+            quizImage.className = currentData.effect; 
+            
+            feedbackText.innerText = '';
+            nextBtn.style.display = 'none';
+
+            choicesArea.innerHTML = '';
+            currentData.choices.forEach((choice, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn';
+                btn.innerText = choice;
+                btn.onclick = () => checkAnswer(index, btn);
+                choicesArea.appendChild(btn);
+            });
+        }
+
+        // 正誤判定
+        function checkAnswer(selectedIndex, selectedBtn) {
+            const currentData = quizData[currentQuestion];
+            const allBtns = choicesArea.querySelectorAll('.choice-btn');
+            
+            allBtns.forEach(btn => btn.disabled = true);
+            quizImage.className = ''; // エフェクト解除で正体を明かす
+
+            if (selectedIndex === currentData.answerIndex) {
+                selectedBtn.classList.add('correct');
+                feedbackText.innerHTML = '<span style="color: #28a745;"><i class="fas fa-check-circle"></i> 正解！</span>';
+                score++;
+                document.getElementById('current-score').innerText = `Score: ${score}`;
+            } else {
+                selectedBtn.classList.add('wrong');
+                allBtns[currentData.answerIndex].classList.add('correct');
+                feedbackText.innerHTML = '<span style="color: #dc3545;"><i class="fas fa-times-circle"></i> ザンネン...</span>';
+            }
+
+            nextBtn.style.display = 'block';
+        }
+
+        // 次の問題へ
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        // 結果発表
+        function showResult() {
+            quizScreen.style.display = 'none';
+            resultScreen.style.display = 'block';
+            
+            document.getElementById('final-score').innerText = score;
+            document.querySelector('.score-circle div').innerText = `/ ${quizData.length}問正解`;
+            
+            const msgEl = document.getElementById('result-msg');
+            let tweetText = "";
+            
+            if (score === quizData.length) {
+                msgEl.innerText = "パーフェクト！あなたは真のDヲタです！";
+                tweetText = `ディズニーフォトクイズで全問（${score}問）正解しました！完璧なDヲタです👑`;
+            } else if (score >= quizData.length * 0.6) {
+                msgEl.innerText = "素晴らしい！パークにかなり詳しいですね！";
+                tweetText = `ディズニーフォトクイズで${quizData.length}問中${score}問正解しました！なかなか詳しいです📸`;
+            } else {
+                msgEl.innerText = "次はもっと正解できるはず！パークに遊びに行こう！";
+                tweetText = `ディズニーフォトクイズで${quizData.length}問中${score}問正解しました！もっと修行します🔥`;
+            }
+
+            const siteUrl = window.location.href; 
+            const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}&url=${encodeURIComponent(siteUrl)}&hashtags=DisneyMagicGallery,ディズニーフォトクイズ`;
+            document.getElementById('share-btn').href = shareUrl;
+        }
+    </script>
+</body>
+</html>

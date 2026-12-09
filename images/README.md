@@ -88,3 +88,14 @@ minigame.html のJSデータ（imageFolder = "images/" ＋ ファイル名）を
 | game_img/71.JPG | images/quiz-71.jpg |  |
 
 クイズ画像は全48件です。
+
+## トップページのカード用に追加した画像（2026-12-10）
+
+| 元ファイル | 配置名 | 内容・用途 |
+|---|---|---|
+| image-intake-20261210/raw/92.jpg | images/card-woody.jpg | ウッディとブルズアイのフロート（下部のゲストを避けてクロップ）。index の article9 カード |
+| image-intake-20261210/raw/193.jpg | images/card-haunted-night.jpg | 夜のホーンテッドマンション「ホリデーナイトメアー」。index の article8 カード |
+| image-intake-20261210/raw/156.jpg | images/card-crush-nemo.jpg | クラッシュとニモのフロート（右側の観客を避けてクロップ）。index の診断JS（article5） |
+| image-intake2-20261210/raw/DSC_5770.JPG | images/card-rapunzel-tower.jpg | 塔のそばのラプンツェル全身。index の診断JS（article7） |
+
+いずれも最大幅1200px・JPEG品質80に変換。

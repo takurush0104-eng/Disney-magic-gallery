@@ -99,3 +99,20 @@ minigame.html のJSデータ（imageFolder = "images/" ＋ ファイル名）を
 | image-intake2-20261210/raw/DSC_5770.JPG | images/card-rapunzel-tower.jpg | 塔のそばのラプンツェル全身。index の診断JS（article7） |
 
 いずれも最大幅1200px・JPEG品質80に変換。
+
+## 記事内Unsplash差し替えで追加した画像（2026-12-10）
+
+| 元ファイル | 配置名 | 内容・用途 |
+|---|---|---|
+| image-intake-20261210/raw/169.jpg | images/article5-hero.jpg | ファンタジースプリングスの光る魔法の扉。article5 アイキャッチ／parade の article5 カード |
+| image-intake-20261210/raw/175.jpg | images/article8-hero.jpg | ファンタジーランドのピノキオ噴水像。article8 アイキャッチ |
+| image-intake-20261210/raw/104.jpg | images/pooh-hero.jpg | ワールドバザール前で手を振るプーさん。pooh_bgs アイキャッチ |
+| image-intake-20261210/raw/196.jpg | images/in-parade-2.jpg | ハニーハントのキューラインで寝そべるプーのぬいぐるみ。parade のプー記事カード |
+| image-intake-20261210/raw/122.jpg | images/in-couple-photo-2.jpg | ステラ・ルーのぬいぐるみ。couple_photo のグッズ文脈 |
+| image-intake-20261210/raw/163.jpg | images/in-food-top-3.jpg | ヴァネロペのスイーツデコレーション。food_top の食べ歩きマップカード |
+| image-intake-20261210/raw/197.jpg | images/in-queen-of-heart-1.jpg | クイーン・オブ・ハートのバンケットホールのトランプ兵。couple_rest_land／map |
+| image-intake-20261210/raw/168.jpg | images/in-restaurant-5.jpg | ロストリバーデルタのミゲル像。restaurant のミゲルズ店舗カード |
+| image-intake-20261210/raw/135.jpg | images/in-restaurant-10.jpg | フリン・ライダーの指名手配ポスター。restaurant のスナグリーダックリング店舗カード |
+| image-intake2-20261210/raw/DSC_3638.jpg | images/in-couple-photo-land-2.jpg | ハロウィーン衣装のチップとデール。couple_photo_land のコーデ文脈 |
+
+いずれも最大幅1600px・JPEG品質80に変換。詳細は `Unsplash差し替えレポート_20261210.md` 参照。

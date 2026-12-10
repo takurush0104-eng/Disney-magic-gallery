@@ -116,3 +116,11 @@ minigame.html のJSデータ（imageFolder = "images/" ＋ ファイル名）を
 | image-intake2-20261210/raw/DSC_3638.jpg | images/in-couple-photo-land-2.jpg | ハロウィーン衣装のチップとデール。couple_photo_land のコーデ文脈 |
 
 いずれも最大幅1600px・JPEG品質80に変換。詳細は `Unsplash差し替えレポート_20261210.md` 参照。
+
+## レンズ使い分けガイド用に追加した画像（2026-12-10）
+
+| 元ファイル | 配置名 | 内容・用途 |
+|---|---|---|
+| image-intake-20261210/raw/50.jpg | images/lens-guide-hero.jpg | ハロウィーン衣装のミニーの望遠クローズアップ（横長にクロップ）。lens_guide.html のアイキャッチ／parade.html のカード |
+
+最大幅1600px・JPEG品質80に変換。

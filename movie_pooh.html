@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="1977年公開『くまのプーさん 完全版』を深掘り考察。3つの短編が描くテーマの違い、プーの「何もしない」哲学、そしてラストの別れが大人にこそ刺さる理由を読み解きます。">
+    <meta property="og:title" content="『くまのプーさん 完全版』考察｜大人に刺さる、100エーカーの森と別れの物語">
+    <meta property="og:description" content="1977年公開『くまのプーさん 完全版』を深掘り考察。3つの短編が描くテーマの違い、プーの「何もしない」哲学、そしてラストの別れが大人にこそ刺さる理由を読み解きます。">
+    <meta property="og:type" content="article">
+    <title>『くまのプーさん 完全版』考察｜大人に刺さる、100エーカーの森と別れの物語 | Disney Magic Gallery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ヘッダーのスタイル */
+header {
+    background-color: #ffffff;
+    padding: 20px 0 10px;
+    text-align: center;
+    border-bottom: 1px solid #eaeaea;
+}
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+header h1 , header .site-logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1a1a1a;
+    letter-spacing: 1px;
+}
+header h1 span , header .site-logo span {
+    color: #00bcd4; /* Magicの部分の色 */
+}
+
+/* ナビゲーションメニューのスタイル */
+.global-nav {
+    background-color: #ffffff;
+    border-bottom: 1px solid #eaeaea;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 10px 0;
+}
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 0 20px;
+    flex-wrap: wrap; /* スマホなどで折り返す設定 */
+}
+.nav-container a {
+    text-decoration: none;
+    color: #555; /* 通常時の文字色（グレー） */
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.3s ease; /* ふわっと色が変わるアニメーション */
+}
+
+/* マウスを乗せた時(hover) と 現在いるページ(active) の色 */
+.nav-container a:hover, 
+.nav-container a.active {
+    color: #00bcd4; /* アクティブ時の文字色（青緑） */
+}
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Helvetica Neue', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.8; letter-spacing: 0.05em; }
+        header { background-color: #ffffff; padding: 20px 0 10px; text-align: center; border-bottom: 1px solid #eaeaea; position: sticky; top: 0; z-index: 100;}
+        header h1 , header .site-logo { font-size: 24px; font-weight: 700; color: #1a1a1a; text-decoration: none; } header h1 span , header .site-logo span { color: #00bcd4; }
+        .global-nav { background-color: #ffffff; border-bottom: 1px solid #eaeaea; position: sticky; top: 73px; z-index: 99; padding: 12px 0; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: center; gap: 35px; padding: 0 20px; flex-wrap: wrap; }
+        .nav-container a { text-decoration: none; color: #555; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; transition: color 0.3s; }
+        .nav-container a:hover { color: #00bcd4; }
+        .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; display: flex; gap: 40px; }
+        .main-content { flex: 1; background: #fff; padding: 50px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+        .sidebar { width: 320px; flex-shrink: 0; }
+        .article-category { display: inline-block; background-color: #00bcd4; color: #fff; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-bottom: 20px; }
+        .article-title { font-size: 28px; line-height: 1.5; margin-bottom: 20px; font-weight: 800; }
+        .hero-image { width: 100%; height: 400px; object-fit: cover; border-radius: 12px; margin-bottom: 40px; }
+        .article-body h2 { font-size: 24px; border-left: 6px solid #00bcd4; padding-left: 15px; margin: 50px 0 25px; }
+        .article-body p { margin-bottom: 25px; }
+        .point-box { background-color: #e0f7fa; border-left: 6px solid #00bcd4; padding: 25px; border-radius: 8px; margin: 35px 0; }
+        .point-box h4 { color: #006064; margin-bottom: 15px; }
+        .sidebar-widget { background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .sidebar-title { font-size: 16px; font-weight: bold; margin-bottom: 20px; border-bottom: 2px solid #f4f7f6; padding-bottom: 10px; }
+        .ad-space { background-color: #e0e0e0; height: 250px; display: flex; align-items: center; justify-content: center; color: #888; border-radius: 4px; }
+    
+        .thought-block { background: #fff8e1; border: 1px solid #ffe082; padding: 25px; border-radius: 12px; margin: 35px 0; }
+        .thought-block h4 { color: #8d6e00; margin-bottom: 15px; }
+        .article-body h3 { font-size: 20px; margin: 40px 0 20px; color: #006064; }
+        .article-body ul { margin: 0 0 25px 20px; }
+        .article-body li { margin-bottom: 8px; }
+        .note-box { background-color: #f4f7f6; border: 1px dashed #00bcd4; padding: 20px 25px; border-radius: 8px; margin: 35px 0; font-size: 14px; }
+        footer { background-color: #1a1a1a; color: #888; padding: 40px 20px; text-align: center; font-size: 14px; margin-top: 80px; }
+
+    </style>
+</head>
+<body>
+<header>
+        <div class="header-container">
+            <a href="index.html" style="text-decoration: none;"><div class="site-logo">Disney<span>Magic</span> Gallery</div></a>
+        </div>
+    </header>
+
+    <nav class="global-nav">
+        <div class="nav-container">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="parade.html"><i class="fas fa-book-open"></i> パークガイド</a>
+            <a href="photo_gallery.html"><i class="fas fa-images"></i> フォトギャラリー</a>
+            <a href="food_top.html"><i class="fas fa-utensils"></i> レストラン・フード</a>
+            <a href="couple.html"><i class="fas fa-heart"></i> カップル向け情報</a>
+            <a href="movie_list.html" class="active"><i class="fas fa-film"></i> 映画・考察</a>
+            <a href="minigame.html"><i class="fas fa-gamepad"></i> ミニゲーム</a>
+            <a href="showcase.html"><i class="fas fa-trophy"></i> 投稿企画</a>
+        </div>
+    </nav>
+    <div class="container">
+        <main class="main-content">
+            <span class="article-category">MOVIE</span>
+            <h1 class="article-title">『くまのプーさん 完全版』が大人にこそ刺さる理由</h1>
+            <img src="images/movie-pooh-hero.jpg" alt="手を振るくまのプーさん" class="hero-image">
+            <div class="article-body">
+
+                <div class="note-box">
+                    <p>⚠️ <strong>この記事は『くまのプーさん 完全版』の結末に触れるネタバレを含みます。未鑑賞の方はご注意ください。</strong></p>
+                    <p>当サイトは非公式ファンサイトです。東京ディズニーリゾート公式サイトではありません。</p>
+                </div>
+
+                <p>「プーさんなんて、子ども向けのほのぼのした話でしょ？」——そう思って大人になってから観返した人ほど、ラストシーンで不意打ちのように泣かされます。1977年に公開された『くまのプーさん 完全版』（原題：The Many Adventures of Winnie the Pooh）は、1966年『プーさんとハチミツ』、1968年『プーさんの大あらし』、1974年『プーさんとティガー』という3本の短編を、絵本のページをめくるナレーションでつないだ長編です。</p>
+                <p>大きな悪役はいない。世界を救う戦いもない。あるのは、ハチミツが大好きなクマと、森の仲間たちの他愛のない毎日だけ。それでも観終わったあとに静かな余韻が残るのは、3つの短編それぞれが描くテーマの「違い」と、最後に用意された「別れ」の描き方があるからです。</p>
+
+                <div class="point-box">
+                    <h4><i class="fas fa-lightbulb"></i> この記事で分かること</h4>
+                    <ul>
+                        <li>100エーカーの森＝クリストファー・ロビンの想像世界、という読み解き</li>
+                        <li>プーの「何もしないこと」の哲学が、忙しい大人に刺さる理由</li>
+                        <li>短編3本それぞれのテーマの違い</li>
+                        <li>ラストの別れと成長の描き方</li>
+                    </ul>
+                </div>
+
+                <h2>1. 100エーカーの森は、ひとりの少年の想像世界</h2>
+                <p>本作の舞台である100エーカーの森は、もともとA.A.ミルンの原作絵本がそうであったように、少年クリストファー・ロビンがぬいぐるみたちと遊ぶ想像の世界として描かれます。映画は実写の子ども部屋から始まり、絵本が開いて物語の中へ入っていく。森の住人たちは、少年の部屋にいるぬいぐるみたちそのものです。</p>
+                <p>この「入れ子構造」が分かると、森で起こる出来事の見え方が変わります。プーがハチミツに振り回され、ピグレットが嵐に怯え、ティガーが跳ね回る。どれも大事件ではありません。けれど子どもの想像の中では、風の強い日は世界の終わりのような大嵐であり、ハチミツの壺ひとつが人生最大の宝物です。<strong>大人の尺度では「小さな出来事」が、子どもの世界では全力で生きる理由になる。</strong>本作はその視点の切り替えを、説教くさくなく、ただ物語の形で見せてくれます。</p>
+                <p>そしてこの構造は、ラストの意味を決定的に重くします。想像の世界の住人たちにとって、クリストファー・ロビンの「成長」は、そのまま世界の終わりを意味するからです。</p>
+
+                <div class="point-box">
+                    <h4><i class="fas fa-lightbulb"></i> 映画と原作の小さな豆知識</h4>
+                    <ul>
+                        <li>森の住人のうち、ゴーファー（ほりねずみ）だけはミルンの原作絵本に登場しない映画オリジナルのキャラクターで、作中でも「ぼくは本に出ていない」という趣旨の自己言及ギャグを飛ばします。想像世界の中に「原作にいない者」が混ざっているという、ちょっと不思議な立ち位置のキャラクターです。</li>
+                        <li>挿入歌「くまのプーさん」のテーマをはじめ、本作の楽曲はシャーマン兄弟によるもの。ほのぼのした旋律の裏で、物語の転換点に効いてくるのが短編2作目の夢のシークエンスです（第3章で触れます）。</li>
+                    </ul>
+                </div>
+
+                <h2>2. プーの「何もしないこと」の哲学</h2>
+                <p>プーさんは、ディズニー主人公の中でも異色の存在です。夢を追うわけでも、試練を乗り越えて成長するわけでもない。ハチミツが食べたいから木に登り、思いついたら歌い、疲れたら座る。頭をコツコツ叩いて「考えろ、考えろ」と言いながら、結局は流れに身を任せて解決してしまうことがほとんどです。</p>
+                <p>ところが大人になって観ると、この「何もしない」姿勢が、妙に深く見えてきます。プーは「今日が何の日か」を気にせず、予定に追われず、森のみんなのペースを乱しません。ピグレットが困っていればそばに行き、イーヨーが家をなくせば一緒に建てる。<strong>何かを成し遂げることではなく、誰かと一緒にいること。それ自体を目的にできる生き方</strong>です。</p>
+                <p>効率や成果を常に求められる大人の日常から見ると、プーの森の時間の流れはほとんど「異世界」です。だからこそ本作は、子ども向けのほのぼの映画であると同時に、大人にとっての「休み方」の物語として読み直すことができます。何もしない時間は、何も生まない時間ではない。プーはそれを、説教ではなく背中で教えてくれるのです。</p>
+
+                <div class="thought-block">
+                    <h4>写真好きの視点で観るプーの森</h4>
+                    <p>パークでシャッターを切っていると、「いい瞬間を撮らなければ」と焦ってしまうことがあります。でも森のプーは違って、ただ座って、ただ待って、結果的に一番いい場面に居合わせる。この映画を観返したあとは、パークでも少しだけ「待つ時間」を楽しめるようになる気がします。私にも、パレードルート沿いで座って待っている時間に、その「待つ時間そのもの」を楽しめた経験があります。始まるまでのんびり空を眺めたり、行き交うゲストの笑顔をぼんやり見ていたり。そういう時間に限って、ふいに目の前でキャラクターと目が合ったり、思いがけない瞬間に出会えたりするから不思議です。「いい瞬間は、追いかけているときより、待っているときに来る」——プーの森の時間の流れは、パークでも少しだけ本当なのだと思います。</p>
+                </div>
+
+                <h2>3. 短編3本、それぞれ違うテーマ</h2>
+                <p>『完全版』は3つの短編のオムニバスですが、並べてみるとテーマのグラデーションがはっきりしています。</p>
+
+                <h3>第1話『プーさんとハチミツ』（1966年）——「欲望」と小さな冒険</h3>
+                <p>ハチミツを求めるプーの奮闘記。風船で空を飛び、ラビットの家の穴に体が詰まって1週間動けなくなるという、シリーズを象徴するギャグが詰まった1本です。テーマはごくシンプルに「大好きなものへの欲望」。プーは反省しません。穴から抜け出した直後も、やっぱりハチミツが好きなままです。<strong>好きなものを好きなままでいることの肯定</strong>が、この短編の明るさの正体だと思います。</p>
+
+                <h3>第2話『プーさんの大あらし』（1968年）——「不安」と、小さな勇気</h3>
+                <p>風の強い日に始まり、やがて森全体が洪水に見舞われる1本。この短編の主役は、実はピグレットです。「とても小さい生き物」である自分に引け目を持つピグレットが、洪水の中でオウルを助け、「大きなこと」をやってのける。<strong>勇気とは、怖くないことではなく、小さくて怖くても動くこと</strong>だと教えてくれる物語です。</p>
+                <p>そして忘れてはいけないのが、プーの悪夢に現れるズオウとヒイタチ（ヘファランプとウィズル）のシークエンス。ハチミツを奪う者たちへの不安が、サイケデリックな映像で暴れ回ります。ほのぼの映画の皮をかぶって、子どもの「得体の知れないものへの恐怖」をここまで正面から映像化したのは、当時としても攻めた演出でした。なおこの短編は、アカデミー賞の短編アニメーション部門を受賞した作品としても知られています。</p>
+
+                <h3>第3話『プーさんとティガー』（1974年）——「違い」を受け入れること</h3>
+                <p>跳ね回ることが大好きなティガーは、森のみんなにとって「ちょっと困った存在」です。ラビットの畑を荒らし、静かな時間を跳ね散らかし、雪の日に高い木の上へ登って降りられなくなる。困り果てたラビットたちは、ティガーの「跳ねる」をやめさせるための作戦まで立てます。</p>
+                <p>けれど物語の着地点は、ティガーを「おとなしくさせる」ことではありません。雪の中で不安そうな顔を見せたティガーを、みんなが受け止める。<strong>ティガーはティガーのままでいい。「違い」は直すものではなく、その子らしさとして一緒に抱えていくもの</strong>——この短編が描くのは、違いの受容です。第1話の「好きの肯定」、第2話の「小さな勇気」と並べると、『完全版』は「自分らしくいること」を3つの角度から肯定する作品だと言えます。</p>
+
+                <h2>4. ラストの別れと、成長の描き方</h2>
+                <p>3つの短編のあと、『完全版』には長編ならではの締めくくりが用意されています。クリストファー・ロビンが学校へ通うようになり、森で一緒に過ごす時間が終わろうとしているのです。</p>
+                <p>注目したいのは、この別れが「事件」として描かれないことです。悪者が現れるわけでも、事故が起こるわけでもない。ただ、子どもが成長し、学校へ行き、ぬいぐるみと遊ぶ時間から少しずつ離れていく。それは誰の人生にも起こる、静かで、避けられない変化です。</p>
+                <p>ラストでクリストファー・ロビンはプーを「魔法の場所」へ連れて行き、約束を交わします。自分が100歳になってもプーのことを忘れないこと。そしてプーには、いつか戻ってくる自分を待ち続けてほしいと願うような言葉を残す。この場面の切なさは、観客の側が結末を知っているからこそ深くなります。プーは待ち続けるけれど、「あの頃のままの毎日」はもう戻ってこない。それでも森は消えず、プーはそこで変わらずにいる。<strong>成長とは、大切だった場所を捨てることではなく、その場所を胸の中に持ちながら先へ進むこと</strong>——本作の別れは、そのことを静かに描いています。</p>
+
+                <div class="thought-block">
+                    <h4>ラストで心が動いた場面</h4>
+                    <p>私がこの作品でいちばん心を動かされるのは、まさにこの「魔法の場所」での別れの場面です。子どもの頃は「プーとお別れしちゃうんだ、寂しいな」くらいの印象だったのですが、大人になって観返すと、クリストファー・ロビンの「忘れないで」という必死さのほうが胸に迫ってきます。忘れたいわけじゃないのに、日常に追われて少しずつ薄れていく記憶があることを、大人になると知ってしまうからです。プーが「待っているよ」という姿勢でいてくれることが、こんなにも救いに見えるなんて、子どもの頃には思いもしませんでした。</p>
+                </div>
+
+                <h2>5. 大人になって観ると、なぜ刺さるのか</h2>
+                <p>『完全版』が「大人にこそ刺さる」と言われる理由は、ラストの別れだけではありません。観返してみると、森の住人たちがそのまま「大人の自分の内面」のように見えてくるからです。</p>
+                <p>いつも不安げなピグレット、面倒見はいいけれど頑固なラビット、憂鬱を抱えたイーヨー、知識をひけらかしたいオウル、跳ね回らずにいられないティガー。子どもの頃は「個性豊かな仲間たち」に見えたキャラクターたちが、大人になると「ああ、どれも自分の中にいるな」と思えてきます。不安な日も、跳ね回りたい日も、誰かにそばにいてほしい日も、全部ひっくるめて「自分」なのだと、森は教えてくれるのです。</p>
+                <p>そして何より、森の時間は止まったままです。現実の自分だけが歳を取り、環境が変わっていく。だからこそ、変わらない森に「帰る」行為そのものが、大人にとっての癒やしになるのだと思います。</p>
+
+                <div class="thought-block">
+                    <h4>観返すたびに変わる印象</h4>
+                    <p>子どもの頃のプーさんは「ハチミツが好きな、のんびりしたクマ」という印象がほとんどでした。ところが大人になって観返すと、一番残るのは森のみんなの「待ち方」でした。誰かが困れば集まってきて、解決しなくてもそばにいて、また日常に戻っていく。その繰り返しの穏やかさが、忙しい日々の中で観ると驚くほど沁みます。子どもの頃は物語の「出来事」を追っていたのに、大人になると「時間の流れ方」に感動するようになる。観返すたびに印象が変わる映画は、きっと観る側の人生が進んでいる証拠なのだと思います。</p>
+                </div>
+
+                <h2>6. パークで出会うプーさん</h2>
+                <p>東京ディズニーランドでは、アトラクション「プーさんのハニーハント」で100エーカーの森の世界に入ることができます。絵本のページをめくるように場面が移り変わる演出は映画の入れ子構造とも響き合っており、短編の世界観と重なる場面も随所に見られます。</p>
+                <p>ハニーハントの入口が巨大な「本」になっている理由や、キューライン（待ち列）に仕掛けられたBGS（バックグラウンドストーリー）については、別記事で詳しく解説しています。映画を観返してから乗ると、ズオウとヒイタチの場面や、プーのハチミツへの執着の描かれ方がまた違って見えるはずです。</p>
+                <p>→ 詳しくは「<a href="pooh_bgs.html">プーさんのハニーハントの入口は、なぜ「本」なのか？</a>」へ</p>
+
+                <h2>まとめ：森は、いつまでもそこで待っている</h2>
+                <p>『くまのプーさん 完全版』は、大きな事件のない物語です。けれどその「何も起こらなさ」の中に、自分らしくいることの肯定、小さな勇気、違いの受容、そして避けられない別れと成長が、静かに詰め込まれています。</p>
+                <p>子どもの頃に観た人ほど、大人になってから観返す価値がある作品です。100エーカーの森は、あなたが何歳になっても、変わらない顔で待っていてくれます。</p>
+                <p>関連記事：<a href="pooh_bgs.html">プーさんのハニーハントの入口は、なぜ「本」なのか？</a>／<a href="movie_tangled.html">『塔の上のラプンツェル』考察</a>／<a href="movie_zootopia.html">『ズートピア』考察</a>／<a href="movie_list.html">映画・考察一覧</a></p>
+
+            </div>
+        </main>
+<aside class="sidebar">
+<div class="sidebar-widget">
+    <h4 class="sidebar-title"><i class="fas fa-user-circle" style="color: #00bcd4;"></i> Profile</h4>
+    <div style="text-align: center;">
+        <!-- アイコン画像 -->
+        <img src="images/profile-icon.jpg" alt="まい" style="width: 100px; height: 100px; border-radius: 50%; margin-bottom: 12px; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+        <p style="font-size: 16px; font-weight: bold; color: #1a1a1a; margin-bottom: 5px;">まい (mai_._._disney)</p>
+        <p style="font-size: 12px; color: #888; margin-bottom: 15px;">'04 / Tokyo 🏰✨</p>
+        <p style="font-size: 13px; text-align: left; line-height: 1.7; color: #444;">
+            「好きなものを好きなだけ」を大切に、Disneyの世界を追いかけています。パークの風景やパレードの一瞬を切り取るのが大好きなカメラマンです。100人規模の写真サークルで代表を務めた経験を活かし、Nikonのミラーレス一眼で撮影しています。アトラクションの裏側にあるBGS（バックグラウンドストーリー）の探求も趣味のひとつ。ここでは、Instagramに載せきれない濃い情報をお届けします！DMでの交流も大歓迎です◎
+        </p>
+        
+        <!-- サイドバー内のSNSリンク -->
+        <div style="margin-top: 20px; display: flex; justify-content: center; gap: 15px;">
+            <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer" style="color: #E1306C; font-size: 24px; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'"><i class="fab fa-instagram"></i></a>
+            <a href="https://x.com/mai_disney_1118?s=11" target="_blank" rel="noopener noreferrer" style="color: #1DA1F2; font-size: 24px; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+    </div>
+</div>
+            <div class="sidebar-widget">
+                <h4 class="sidebar-title">スポンサーリンク</h4>
+                <div class="ad-space">Google AdSense</div>
+            </div>
+        </aside>
+    </div>
+<footer>
+        <div style="margin-bottom: 20px; display: flex; justify-content: center; gap: 25px;">
+            <!-- Instagramリンク -->
+            <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; width: 45px; height: 45px; border-radius: 50%; color: #fff; background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aec 90%); font-size: 22px; text-decoration: none; transition: transform 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <!-- X (Twitter) リンク -->
+            <a href="https://x.com/mai_disney_1118?s=11" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; width: 45px; height: 45px; border-radius: 50%; color: #fff; background-color: #111; font-size: 20px; text-decoration: none; transition: transform 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                <i class="fa-brands fa-x-twitter"></i>
+            </a>
+        </div>
+        <p>&copy; 2026 Disney Magic Gallery by まい. All Rights Reserved.</p>
+        <p style="font-size: 12px; margin-top: 15px;"><a href="privacy.html" style="color: #ccc; text-decoration: none;">プライバシーポリシー</a> ｜ <a href="about.html" style="color: #ccc; text-decoration: none;">運営者情報</a> ｜ <a href="contact.html" style="color: #ccc; text-decoration: none;">お問い合わせ</a></p>
+        <p style="font-size: 11px; margin-top: 10px; color: #555;">当サイトは非公式のファンサイトであり、株式会社オリエンタルランドおよびウォルト・ディズニー・カンパニーとは一切関係ありません。</p>
+            <p style="font-size: 11px; margin-top: 10px;">当サイトは非公式ファンサイトです。東京ディズニーリゾート公式サイトではありません。｜ Instagram: <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer">@mai_._._disney</a></p>
+    </footer>
+</body>
+</html>

@@ -1,97 +1,73 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="この映画において、「光」は単なる照明以上の意味を持っていると感じます。ランタンが夜空に舞うシーンは、ただ美しいだけでなく、ラプンツェルの「外の世界への憧れ」が具現化したものです...">
-    <title>塔の上のラプンツェル - 考察・感想 | Disney Magic Gallery</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        /* ヘッダーのスタイル */
-header {
-    background-color: #ffffff;
-    padding: 20px 0 10px;
-    text-align: center;
-    border-bottom: 1px solid #eaeaea;
-}
-.header-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-header h1 , header .site-logo {
-    font-size: 24px;
-    font-weight: 700;
-    color: #1a1a1a;
-    letter-spacing: 1px;
-}
-header h1 span , header .site-logo span {
-    color: #00bcd4; /* Magicの部分の色 */
-}
-
-/* ナビゲーションメニューのスタイル */
-.global-nav {
-    background-color: #ffffff;
-    border-bottom: 1px solid #eaeaea;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    padding: 10px 0;
-}
-.nav-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    padding: 0 20px;
-    flex-wrap: wrap; /* スマホなどで折り返す設定 */
-}
-.nav-container a {
-    text-decoration: none;
-    color: #555; /* 通常時の文字色（グレー） */
-    font-size: 15px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    transition: color 0.3s ease; /* ふわっと色が変わるアニメーション */
-}
-
-/* マウスを乗せた時(hover) と 現在いるページ(active) の色 */
-.nav-container a:hover, 
-.nav-container a.active {
-    color: #00bcd4; /* アクティブ時の文字色（青緑） */
-}
-        /* 基本スタイルは既存のページと同じものを適用してください */
-        body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.8; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="『塔の上のラプンツェル』を深掘り考察。ランタンが象徴する「外の世界への憧れ」、髪が持つ力と束縛の二重性、ゴーテルの支配の描き方、終盤の選択の意味まで。ファンタジースプリングスのランタンフェスティバルとのつながりも紹介します。">
+<meta property="og:title" content="『塔の上のラプンツェル』考察：ランタンの光と「夢」が変わる瞬間">
+<meta property="og:description" content="『塔の上のラプンツェル』を深掘り考察。ランタンが象徴する「外の世界への憧れ」、髪が持つ力と束縛の二重性、ゴーテルの支配の描き方、終盤の選択の意味まで。ファンタジースプリングスのランタンフェスティバルとのつながりも紹介します。">
+<meta property="og:type" content="article">
+<title>『塔の上のラプンツェル』考察：ランタンの光と「夢」が変わる瞬間 | Disney Magic Gallery</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
         header { background-color: #ffffff; padding: 20px 0 10px; text-align: center; border-bottom: 1px solid #eaeaea; }
+        .header-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+        header h1 , header .site-logo { font-size: 24px; font-weight: 700; color: #1a1a1a; letter-spacing: 1px; }
+        header h1 span , header .site-logo span { color: #00bcd4; }
         .global-nav { background-color: #ffffff; border-bottom: 1px solid #eaeaea; position: sticky; top: 0; z-index: 100; padding: 10px 0; }
-        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
-        .nav-container a { text-decoration: none; color: #555; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: center; gap: 30px; padding: 0 20px; flex-wrap: wrap; }
+        .nav-container a { text-decoration: none; color: #555; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; transition: color 0.3s ease; }
+        .nav-container a:hover, .nav-container a.active { color: #00bcd4; }
         
-        main { max-width: 1200px; margin: 40px auto; padding: 0 20px; display: flex; gap: 40px; }
-        .main-content { flex: 1; }
-        .sidebar { width: 300px; flex-shrink: 0; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Helvetica Neue', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.8; letter-spacing: 0.05em; }
+        .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; display: flex; gap: 40px; }
+        .main-content { flex: 1; min-width: 0; background: #fff; padding: 50px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+        .sidebar { width: 320px; flex-shrink: 0; }
 
-        /* 記事エリア */
-        .article-card { background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); margin-bottom: 40px; }
-        .movie-hero { width: 100%; height: 400px; object-fit: cover; border-radius: 8px; margin-bottom: 30px; }
-        h1 , .site-logo { margin-bottom: 20px; font-size: 32px; color: #1a1a1a; }
-        .article-body { font-size: 16px; color: #444; margin-bottom: 40px; }
+        .article-header { margin-bottom: 40px; text-align: center; }
+        .article-category { display: inline-block; background-color: #00bcd4; color: #fff; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-bottom: 20px; letter-spacing: 1px; }
+        .article-title { font-size: 30px; line-height: 1.5; margin-bottom: 20px; color: #1a1a1a; font-weight: 800; }
+        .article-meta { color: #888; font-size: 14px; display: flex; justify-content: center; gap: 15px; }
+        
+        .hero-image { width: 100%; height: 400px; object-fit: cover; border-radius: 12px; margin-bottom: 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
 
-        /* コメントフォーム */
-        .comment-section { background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
-        .comment-section h2 { margin-bottom: 20px; }
+        .article-body h2 { font-size: 24px; color: #1a1a1a; background: linear-gradient(transparent 70%, #b2ebf2 70%); display: inline-block; padding-right: 10px; margin: 50px 0 25px; }
+        .article-body h3 { font-size: 20px; color: #00bcd4; margin: 40px 0 20px; border-bottom: 2px dashed #eee; padding-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .article-body p { margin-bottom: 25px; font-size: 16px; color: #444; }
+        .article-body strong { color: #d32f2f; background: linear-gradient(transparent 70%, #ffcdd2 70%); padding: 0 4px; }
+        
+        .point-box { background-color: #f4fcfe; border: 1px solid #b2ebf2; border-left: 6px solid #00bcd4; padding: 25px; border-radius: 8px; margin: 35px 0; }
+        .point-box h4 { color: #008ba3; margin-bottom: 15px; font-size: 18px; display: flex; align-items: center; gap: 10px; }
 
-        footer { background-color: #1a1a1a; color: #888; padding: 40px; text-align: center; margin-top: 60px; }
-    </style>
+        .thought-block { background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin: 40px 0; position: relative; border: 1px solid #eaeaea; }
+        .thought-block::before { content: '\f0eb'; font-family: 'Font Awesome 5 Free'; font-weight: 900; color: #ffd54f; font-size: 24px; position: absolute; top: -15px; left: 25px; background: #fff; padding: 0 10px; }
+        
+        .sidebar-widget { background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .sidebar-title { font-size: 16px; font-weight: bold; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #f4f7f6; color: #1a1a1a; letter-spacing: 1px; }
+
+        footer { background-color: #1a1a1a; color: #888; padding: 40px 20px; text-align: center; font-size: 14px; margin-top: 80px;}
+        
+        @media (max-width: 768px) { .container { flex-direction: column; } .sidebar { width: 100%; } .main-content { padding: 30px 20px; } .article-title { font-size: 24px; } }
+    
+.notice-box { background-color: #fff8e1; border: 1px solid #ffe082; border-left: 6px solid #ffb300; padding: 20px 25px; border-radius: 8px; margin-bottom: 35px; font-size: 14px; color: #555;}
+.notice-box p { margin-bottom: 8px;}
+.notice-box p:last-child { margin-bottom: 0;}
+.article-body ul { margin: 0 0 10px 20px;}
+.article-body li { margin-bottom: 8px; font-size: 16px; color: #444;}
+.point-box ul { margin-left: 20px;}
+.point-box li { margin-bottom: 8px; color: #444;}
+.related-box { background-color: #f4fcfe; border: 1px solid #b2ebf2; padding: 25px; border-radius: 8px; margin: 40px 0 10px;}
+.related-box h4 { color: #008ba3; margin-bottom: 15px; font-size: 18px;}
+.related-box ul { margin-left: 20px;}
+.related-box li { margin-bottom: 8px;}
+.related-box a { color: #008ba3; font-weight: bold; text-decoration: none;}
+.related-box a:hover { text-decoration: underline;}
+.comment-section { background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); margin-top: 40px;}
+.comment-section h2 { margin-bottom: 20px; font-size: 22px; color: #1a1a1a;}
+ </style>
 </head>
 <body>
-
 <header>
         <div class="header-container">
             <a href="index.html" style="text-decoration: none;"><div class="site-logo">Disney<span>Magic</span> Gallery</div></a>
@@ -101,6 +77,7 @@ header h1 span , header .site-logo span {
     <nav class="global-nav">
         <div class="nav-container">
             <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="index.html#diagnosis"><i class="fas fa-magic"></i> コース診断</a>
             <a href="parade.html"><i class="fas fa-book-open"></i> パークガイド</a>
             <a href="photo_gallery.html"><i class="fas fa-images"></i> フォトギャラリー</a>
             <a href="food_top.html"><i class="fas fa-utensils"></i> レストラン・フード</a>
@@ -111,18 +88,101 @@ header h1 span , header .site-logo span {
         </div>
     </nav>
 
-    <main>
-        <div class="main-content">
-            <article class="article-card">
-                <img src="images/dsc-0944-2.jpg" alt="ラプンツェル" class="movie-hero">
-                <h1>塔の上のラプンツェル：光と夢の考察</h1>
-                <div class="article-body">
-                    <p>この映画において、「光」は単なる照明以上の意味を持っていると感じます。ランタンが夜空に舞うシーンは、ただ美しいだけでなく、ラプンツェルの「外の世界への憧れ」が具現化したものです...</p>
-                </div>
-            </article>
+    
+<div class="container">
+<main class="main-content">
+<article>
+<div class="article-header">
+<span class="article-category">MOVIE ANALYSIS</span>
+<h1 class="article-title">『塔の上のラプンツェル』考察：ランタンの光と「夢」が変わる瞬間</h1>
+<div class="article-meta">
+<span><i class="far fa-clock"></i> 2026.12.10 更新</span>
+<span><i class="fas fa-user-edit"></i> by まい</span>
+</div>
+</div>
 
-            <!-- 感想投稿エリア -->
-            <section class="comment-section">
+<img src="images/dsc-0944-2.jpg" alt="パレードのフロートに乗るラプンツェル" class="hero-image">
+
+<div class="article-body">
+ <div class="notice-box">
+<p><strong>※この記事は『塔の上のラプンツェル』の結末を含むネタバレ考察です。未鑑賞の方はご注意ください。</strong></p>
+<p>当サイトは非公式ファンサイトです。東京ディズニーリゾート公式サイトではありません。</p>
+</div>
+
+<p>2010年公開の『塔の上のラプンツェル』は、生まれてから18年間、森の奥の塔から一歩も出たことのない少女が、空に浮かぶ「光」を追って外の世界へ踏み出す物語です。相棒のカメレオン、パスカルのコミカルな愛らしさ、テンポの良い冒険活劇としての面白さ。何度観てもワクワクする作品でありながら、この映画には「夢とは何か」「愛と支配はどう違うのか」という、大人になってから観返すほど刺さるテーマが何層にも織り込まれています。</p>
+<p>もともとこのページに書きかけていた一文があります。「この映画において、『光』は単なる照明以上の意味を持っている」。この考察では、その「光」を起点に、ランタンの象徴性、髪の二重性、ゴーテルによる支配の描き方、そして終盤の選択の意味までを掘り下げていきます。</p>
+
+<h2>1. ランタンは「外の世界への憧れ」そのもの</h2>
+<p>ラプンツェルは毎年、自分の誕生日に、遠くの空へ無数の光が昇っていくのを見て育ちました。あれが何なのか、誰が何のために放っているのか、彼女は何も知りません。それでも「あの光は、私のためにある気がする」と感じてしまう。ここが重要です。彼女にとってランタンは、知識ではなく直感の対象なのです。塔の中の生活に決定的な不満があるわけではない。それでも「自分の居場所は、本当はここではない」という感覚だけが、18年間ずっと消えなかった。</p>
+<p>実はあの光は、行方不明になった王女の帰還を願って、王と王妃、そして国の人々が毎年放ち続けてきたランタンです。つまり彼女が「私を呼んでいる」と感じたのは、比喩ではなく本当にその通りだった。自分の帰りを待つ人々の祈りが光になって届いていたのに、その正体を知る手段は塔の中のどこにもなかった。この残酷さと美しさの同居こそが、本作の出発点です。</p>
+
+<div class="point-box">
+<h4><i class="fas fa-lightbulb"></i> ランタンの二重の意味</h4>
+<ul>
+<li>ラプンツェルにとっては「まだ見ぬ外の世界への憧れ」</li>
+<li>放ち続ける王国の人々にとっては「帰ってきてほしい」という祈り</li>
+<li>両方の想いが、同じ光に重なっている</li>
+</ul>
+</div>
+
+<h2>2. 「夢」は一度すり替わる</h2>
+<p>物語の前半、登場人物たちはみんな「夢」を語ります。酒場の荒くれ者たちにだって夢はある（『誰にでも夢はある』）。フリンの夢は「お金持ちになって、自分だけの島を買うこと」。ラプンツェルの夢は「浮かぶ光（ランタン）を間近で見ること」。</p>
+<p>ところが物語が進むにつれて、二人の夢は静かにすり替わっていきます。クライマックスの『輝く未来（I See the Light）』で二人が歌うのは、願いが叶った喜びであると同時に、「本当に欲しかったものは、思っていたものとは違った」という気づきです。ラプンツェルにとっての「光」は、ランタンそのものではなく、隣にいる人と一緒に見る世界の輝きだった。フリンにとっても、島でもお金でもなく、信じられる相手と居場所こそが夢だった。</p>
+
+<div class="thought-block">
+<p>夢の対象が「場所・モノ」から「人・生き方」へ移っていくこと。これが本作をただの冒険譚で終わらせない、大人の鑑賞に耐える仕掛けです。</p>
+</div>
+
+<h2>3. フリンとの関係の変化：利用し合う二人から、弱さを見せ合う二人へ</h2>
+<p>出会った当初、二人の関係は完全な利害関係です。ラプンツェルはフリンに「案内人」を求め、フリンは奪われたティアラを取り戻すために彼女に付き合う。フライパンを武器に駆け引きし合う姿は、コメディとして最高に楽しい関係です。</p>
+<p>転機は、焚き火を囲む場面。フリンは自分の本名「ユージーン・フィッツハーバート」と、孤児として育った過去を明かします。盗賊として作り上げてきた「フリン・ライダー」という仮面を、自分の意思で外した瞬間です。対するラプンツェルも髪の秘密を打ち明け、彼の傷を癒す。互いの「弱さ」と「秘密」を交換したこの夜から、二人の関係は利用し合うものではなくなっていきます。</p>
+<p>そして終盤、ラプンツェルはゴーテルとの取引に応じようとします。「彼を助けてくれたら、もう逃げない。反抗もしない」。自分の自由とユージーンの命を引き換えに差し出そうとする。これは塔にいた頃の彼女には決してできなかった、「誰かのために自分の夢を手放す」という選択です。夢を追う物語が、夢を手放す覚悟の物語へと変わる。この転換こそ、本作で最も「大人」な部分だと思います。</p>
+
+<h2>4. ゴーテルの支配：「愛情の形をした支配」の怖さ</h2>
+<p>ゴーテルは、典型的な「悪の魔女」とは少し違います。彼女の支配は暴力ではなく、「愛情の言葉」でできているからです。『お母様はあなたのため（Mother Knows Best）』で繰り返されるのは、外の世界の危険と、「あなたは弱くて、世間知らずで、私がいなければ生きていけない」というメッセージ。恐怖を植え付け、自己評価を下げ、「言うことを聞いていれば安全だ」と思わせる手口は、現代の言葉でいうガスライティングに近い支配の形として読むこともできます。</p>
+<p>さらに手強いのは、ゴーテルが時折見せる「優しさ」です。ラプンツェルの好物のために、3日もかかる材料採りに出かけると言う。その優しさがあるからこそ、彼女は「本当はいい人なのかもしれない」と揺れ続け、18年間も塔を出られなかった。支配する側が100パーセントの悪人ではない。この解像度の高さが、ゴーテルをディズニー悪役の中でも際立って「リアルで怖い」存在にしています。</p>
+
+<div class="point-box">
+<h4><i class="fas fa-list"></i> ゴーテルの支配の3点セット</h4>
+<ul>
+<li>外の世界への恐怖の植え付け</li>
+<li>「あなたは何もできない」という自己評価の操作</li>
+<li>時折の優しさによる、罪悪感と恩義の喚起</li>
+</ul>
+</div>
+
+<h2>5. 髪＝力と束縛の二重性、そして終盤の選択</h2>
+<p>ラプンツェルの長い金色の髪は、傷や病を癒す魔法の力の源です。同時に、その力こそが彼女を塔に縛り付けた鎖でもありました。ゴーテルが彼女を手放さなかったのは、「娘」としてではなく、若さと癒しをもたらす「道具」として必要だったから。髪は、彼女が「守られている理由」であると同時に、「囚われている理由」そのものなのです。</p>
+<p>だからこそ終盤、ユージーンが彼女の髪を切り落とす場面の意味は重い。髪を失えば、自分の命を救える癒しの力も、ゴーテルの執着の理由も、すべて消える。彼は自分の命を救う唯一の手段を、彼女の自由と引き換えに自ら断ち切りました。これは、相手を所有物として抱え込むゴーテルとは正反対の、「相手の自由を自分の命より優先する」という選択です。</p>
+<p>そして物語は、癒しの力が完全には消えなかったことを示します。最後に残った「涙」に宿る力。力のありかが「持たされている髪」から、彼女自身の「感情」へと移った、と読むこともできるでしょう。縛るための力から、救うための力へ。この変化が、ラプンツェルの自立の完成を象徴しているように思います。</p>
+
+<h2>6. パークで出会うラプンツェル：ファンタジースプリングス</h2>
+
+<div class="thought-block">
+<p><strong></strong></p>
+<p>作品の世界は、東京ディズニーシーのファンタジースプリングスで実際に体験できます。アトラクション「ラプンツェルのランタンフェスティバル」は、ランタンが夜空に舞うあの名場面をボートで巡るライドで、「光」に憧れ続けた彼女の気持ちをゲスト自身が追体験できる作りになっています。エリアにはラプンツェルの塔も再現されていて、映画を観てから訪れると、塔を見上げる感覚がまるで違ってきます。「外に出たい」と願い続けた場所を外から眺める不思議な感覚は、作品を知っている人ほど深く刺さるはずです。</p>
+</div>
+
+<p>実際に乗ってみて、私が一番心に残ったのは、ランタンが一斉に近づいてくる場面でした。映画では「空に浮かぶ光」だったランタンが、ボートの周りを包むように広がって、思わず息をのんだのを覚えています。再現度という以上に、「あの光の中に自分もいる」という感覚が強くて、ラプンツェルの気持ちに一番近づけた瞬間でした。写真も何枚か撮りましたが、光が主役のシーンでは、撮ることより「見て浸る」ほうが満足度が高いかもしれません。私は結局、カメラを膝に置いて眺めてしまいました。</p>
+
+<h2>まとめ：「夢を追う」物語から、「夢の正体に気づく」物語へ</h2>
+<p>『塔の上のラプンツェル』は、「夢を追う」物語であると同時に、「夢の正体に気づく」物語です。ランタンへの憧れに背中を押されて一歩を踏み出し、旅の終わりに見つけたのは、場所でもモノでもなく、「隣にいてほしい人」と「自分の足で立つ人生」でした。塔を出ることは、この物語のゴールではなく始まりにすぎなかったのです。</p>
+<p>次に観返すときは、ぜひ「光」の演出に注目してみてください。窓から差す朝の光、森の木漏れ日、そして夜空に浮かぶランタン。光が変わるたびに、ラプンツェルの世界が少しずつ広がっていくことに気づくはずです。</p>
+<p>私が一番好きなのは、やっぱり「輝く未来（I See the Light）」のランタンの場面です。初めて観たとき、水面と空いっぱいに広がる光の美しさに圧倒されたのと同時に、「この光は、彼女がずっと待ち続けた答えなんだ」と思うと、きれいなだけではなく胸がぎゅっとしました。観返すたびに心が動く場面は少しずつ変わるのですが、この場面だけは毎回、同じところで目が潤みます。夢が叶う瞬間って、案外静かにやってくるんだな、と教えてくれる場面だと思っています。</p>
+
+<div class="related-box">
+<h4><i class="fas fa-book-open"></i> あわせて読みたい</h4>
+<ul>
+<li><a href="article7.html">ファンタジースプリングスの深すぎるBGS＆魔法の泉の秘密</a>（パーク側の深掘り）</li>
+<li><a href="frozensea_bgs.html">ファンタジースプリングス関連のBGS記事</a>（同じエリアを扱う考察）</li>
+<li><a href="movie_zootopia.html">『ズートピア』考察：「誰でも何にでもなれる」の裏側にある偏見と和解の物語</a></li>
+</ul>
+</div>
+</div>
+</article>
+
+<!-- 感想投稿エリア -->
+<section class="comment-section">
     <h2>みんなの感想・考察</h2>
     
     <div id="disqus_thread"></div>
@@ -148,31 +208,40 @@ header h1 span , header .site-logo span {
     </script>
     <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
 </section>
-        </div>
+</main>
 
-        <aside class="sidebar">
-            <!-- 既存のサイドバーと同じものを配置 -->
+<aside class="sidebar">
             <div class="sidebar-widget">
-                <h4 class="sidebar-title"><i class="fas fa-user-circle"></i> Profile</h4>
-                <p>「好きなものを好きなだけ」を大切に、Disneyの世界を追いかけています。パークの風景やパレードの一瞬を切り取るのが大好きなカメラマンです。100人規模の写真サークルで代表を務めた経験を活かし、Nikonのミラーレス一眼で撮影しています。アトラクションの裏側にあるBGS（バックグラウンドストーリー）の探求も趣味のひとつ。ここでは、Instagramに載せきれない濃い情報をお届けします！DMでの交流も大歓迎です◎</p>
+                <h4 class="sidebar-title">Profile</h4>
+                <div style="text-align: center;">
+                    <img src="images/profile-icon.jpg" alt="まい" style="width: 100px; height: 100px; border-radius: 50%; margin-bottom: 15px; object-fit: cover; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                    <p style="font-size: 13px; color: #555; text-align: left; line-height: 1.7;">
+                        <strong>まい🎀</strong><br>
+                        「好きなものを好きなだけ」を大切に、Disneyの世界を追いかけています。パークの風景やパレードの一瞬を切り取るのが大好きなカメラマンです。100人規模の写真サークルで代表を務めた経験を活かし、Nikonのミラーレス一眼で撮影しています。アトラクションの裏側にあるBGS（バックグラウンドストーリー）の探求も趣味のひとつ。ここでは、Instagramに載せきれない濃い情報をお届けします！DMでの交流も大歓迎です◎
+                    </p>
+                </div>
+            </div>
+
+            <div class="sidebar-widget">
+                <h4 class="sidebar-title">Popular Articles</h4>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 20px; border-bottom: 1px dashed #eaeaea; padding-bottom: 15px;">
+                        <a href="article5.html" style="text-decoration: none; color: #333; font-size: 14px; font-weight: bold; display: block; line-height: 1.4; transition: color 0.3s;" onmouseover="this.style.color='#00bcd4'" onmouseout="this.style.color='#333'">【マニアの視点】待ち時間ゼロのエンタメ！ディズニーシーを歩いて味わう究極のトリビア8選</a>
+                    </li>
+                    <li style="margin-bottom: 20px; border-bottom: 1px dashed #eaeaea; padding-bottom: 15px;">
+                        <a href="article4.html" style="text-decoration: none; color: #333; font-size: 14px; font-weight: bold; display: block; line-height: 1.4; transition: color 0.3s;" onmouseover="this.style.color='#00bcd4'" onmouseout="this.style.color='#333'">【マニアの頭脳】ソアリンもトイマニも！激混みアトラクションを1日で制覇する究極の立ち回り</a>
+                    </li>
+                    <li style="margin-bottom: 10px;">
+                        <a href="article2.html" style="text-decoration: none; color: #333; font-size: 14px; font-weight: bold; display: block; line-height: 1.4; transition: color 0.3s;" onmouseover="this.style.color='#00bcd4'" onmouseout="this.style.color='#333'">【完全保存版】スマホでプロ級！夜のシンデレラ城をエモく撮る3つの裏技</a>
+                    </li>
+                </ul>
             </div>
         </aside>
-    </main>
+</div>
 
 <footer>
-        <div style="margin-bottom: 20px; display: flex; justify-content: center; gap: 25px;">
-            <!-- Instagramリンク -->
-            <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; width: 45px; height: 45px; border-radius: 50%; color: #fff; background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aec 90%); font-size: 22px; text-decoration: none; transition: transform 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
-                <i class="fab fa-instagram"></i>
-            </a>
-            <!-- X (Twitter) リンク -->
-            <a href="https://x.com/mai_disney_1118?s=11" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; width: 45px; height: 45px; border-radius: 50%; color: #fff; background-color: #111; font-size: 20px; text-decoration: none; transition: transform 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
-                <i class="fa-brands fa-x-twitter"></i>
-            </a>
-        </div>
-        <p>&copy; 2026 Disney Magic Gallery by まい. All Rights Reserved.</p>
+        <p>&copy; 2026 Disney Magic Gallery. All Rights Reserved.</p>
         <p style="font-size: 12px; margin-top: 15px;"><a href="privacy.html" style="color: #ccc; text-decoration: none;">プライバシーポリシー</a> ｜ <a href="about.html" style="color: #ccc; text-decoration: none;">運営者情報</a> ｜ <a href="contact.html" style="color: #ccc; text-decoration: none;">お問い合わせ</a></p>
-        <p style="font-size: 11px; margin-top: 10px; color: #555;">当サイトは非公式のファンサイトであり、株式会社オリエンタルランドおよびウォルト・ディズニー・カンパニーとは一切関係ありません。</p>
             <p style="font-size: 11px; margin-top: 10px;">当サイトは非公式ファンサイトです。東京ディズニーリゾート公式サイトではありません。｜ Instagram: <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer">@mai_._._disney</a></p>
     </footer>
 </body>

@@ -1,97 +1,73 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="ディズニー映画『ズートピア』の考察・感想ページです。誰もが何にでもなれる街で、ジュディとニックが偏見や思い込みを乗り越えていく物語のテーマを深掘りします。">
-    <title>ズートピア - 考察・感想 | Disney Magic Gallery</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        /* ヘッダーのスタイル */
-header {
-    background-color: #ffffff;
-    padding: 20px 0 10px;
-    text-align: center;
-    border-bottom: 1px solid #eaeaea;
-}
-.header-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-header h1 , header .site-logo {
-    font-size: 24px;
-    font-weight: 700;
-    color: #1a1a1a;
-    letter-spacing: 1px;
-}
-header h1 span , header .site-logo span {
-    color: #00bcd4; /* Magicの部分の色 */
-}
-
-/* ナビゲーションメニューのスタイル */
-.global-nav {
-    background-color: #ffffff;
-    border-bottom: 1px solid #eaeaea;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    padding: 10px 0;
-}
-.nav-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    padding: 0 20px;
-    flex-wrap: wrap; /* スマホなどで折り返す設定 */
-}
-.nav-container a {
-    text-decoration: none;
-    color: #555; /* 通常時の文字色（グレー） */
-    font-size: 15px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    transition: color 0.3s ease; /* ふわっと色が変わるアニメーション */
-}
-
-/* マウスを乗せた時(hover) と 現在いるページ(active) の色 */
-.nav-container a:hover, 
-.nav-container a.active {
-    color: #00bcd4; /* アクティブ時の文字色（青緑） */
-}
-        /* 基本スタイルは既存のページと同じものを適用してください */
-        body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.8; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ディズニー映画『ズートピア』の考察・感想。ジュディとニック双方が抱える偏見、ナイトハウラー事件の構造、ベルウェザーの企み、謝罪と和解の描き方まで、「誰でも何にでもなれる」の裏側を深掘りします。">
+<meta property="og:title" content="ズートピア - 考察・感想">
+<meta property="og:description" content="ディズニー映画『ズートピア』の考察・感想。ジュディとニック双方が抱える偏見、ナイトハウラー事件の構造、ベルウェザーの企み、謝罪と和解の描き方まで、「誰でも何にでもなれる」の裏側を深掘りします。">
+<meta property="og:type" content="article">
+<title>ズートピア - 考察・感想 | Disney Magic Gallery</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
         header { background-color: #ffffff; padding: 20px 0 10px; text-align: center; border-bottom: 1px solid #eaeaea; }
+        .header-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+        header h1 , header .site-logo { font-size: 24px; font-weight: 700; color: #1a1a1a; letter-spacing: 1px; }
+        header h1 span , header .site-logo span { color: #00bcd4; }
         .global-nav { background-color: #ffffff; border-bottom: 1px solid #eaeaea; position: sticky; top: 0; z-index: 100; padding: 10px 0; }
-        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
-        .nav-container a { text-decoration: none; color: #555; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: center; gap: 30px; padding: 0 20px; flex-wrap: wrap; }
+        .nav-container a { text-decoration: none; color: #555; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; transition: color 0.3s ease; }
+        .nav-container a:hover, .nav-container a.active { color: #00bcd4; }
         
-        main { max-width: 1200px; margin: 40px auto; padding: 0 20px; display: flex; gap: 40px; }
-        .main-content { flex: 1; }
-        .sidebar { width: 300px; flex-shrink: 0; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Helvetica Neue', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.8; letter-spacing: 0.05em; }
+        .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; display: flex; gap: 40px; }
+        .main-content { flex: 1; min-width: 0; background: #fff; padding: 50px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+        .sidebar { width: 320px; flex-shrink: 0; }
 
-        /* 記事エリア */
-        .article-card { background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); margin-bottom: 40px; }
-        .movie-hero { width: 100%; height: 400px; object-fit: cover; border-radius: 8px; margin-bottom: 30px; }
-        h1 , .site-logo { margin-bottom: 20px; font-size: 32px; color: #1a1a1a; }
-        .article-body { font-size: 16px; color: #444; margin-bottom: 40px; }
+        .article-header { margin-bottom: 40px; text-align: center; }
+        .article-category { display: inline-block; background-color: #00bcd4; color: #fff; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-bottom: 20px; letter-spacing: 1px; }
+        .article-title { font-size: 30px; line-height: 1.5; margin-bottom: 20px; color: #1a1a1a; font-weight: 800; }
+        .article-meta { color: #888; font-size: 14px; display: flex; justify-content: center; gap: 15px; }
+        
+        .hero-image { width: 100%; height: 400px; object-fit: cover; border-radius: 12px; margin-bottom: 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
 
-        /* コメントフォーム */
-        .comment-section { background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
-        .comment-section h2 { margin-bottom: 20px; }
+        .article-body h2 { font-size: 24px; color: #1a1a1a; background: linear-gradient(transparent 70%, #b2ebf2 70%); display: inline-block; padding-right: 10px; margin: 50px 0 25px; }
+        .article-body h3 { font-size: 20px; color: #00bcd4; margin: 40px 0 20px; border-bottom: 2px dashed #eee; padding-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .article-body p { margin-bottom: 25px; font-size: 16px; color: #444; }
+        .article-body strong { color: #d32f2f; background: linear-gradient(transparent 70%, #ffcdd2 70%); padding: 0 4px; }
+        
+        .point-box { background-color: #f4fcfe; border: 1px solid #b2ebf2; border-left: 6px solid #00bcd4; padding: 25px; border-radius: 8px; margin: 35px 0; }
+        .point-box h4 { color: #008ba3; margin-bottom: 15px; font-size: 18px; display: flex; align-items: center; gap: 10px; }
 
-        footer { background-color: #1a1a1a; color: #888; padding: 40px; text-align: center; margin-top: 60px; }
-    </style>
+        .thought-block { background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin: 40px 0; position: relative; border: 1px solid #eaeaea; }
+        .thought-block::before { content: '\f0eb'; font-family: 'Font Awesome 5 Free'; font-weight: 900; color: #ffd54f; font-size: 24px; position: absolute; top: -15px; left: 25px; background: #fff; padding: 0 10px; }
+        
+        .sidebar-widget { background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); margin-bottom: 30px; }
+        .sidebar-title { font-size: 16px; font-weight: bold; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #f4f7f6; color: #1a1a1a; letter-spacing: 1px; }
+
+        footer { background-color: #1a1a1a; color: #888; padding: 40px 20px; text-align: center; font-size: 14px; margin-top: 80px;}
+        
+        @media (max-width: 768px) { .container { flex-direction: column; } .sidebar { width: 100%; } .main-content { padding: 30px 20px; } .article-title { font-size: 24px; } }
+    
+.notice-box { background-color: #fff8e1; border: 1px solid #ffe082; border-left: 6px solid #ffb300; padding: 20px 25px; border-radius: 8px; margin-bottom: 35px; font-size: 14px; color: #555;}
+.notice-box p { margin-bottom: 8px;}
+.notice-box p:last-child { margin-bottom: 0;}
+.article-body ul { margin: 0 0 10px 20px;}
+.article-body li { margin-bottom: 8px; font-size: 16px; color: #444;}
+.point-box ul { margin-left: 20px;}
+.point-box li { margin-bottom: 8px; color: #444;}
+.related-box { background-color: #f4fcfe; border: 1px solid #b2ebf2; padding: 25px; border-radius: 8px; margin: 40px 0 10px;}
+.related-box h4 { color: #008ba3; margin-bottom: 15px; font-size: 18px;}
+.related-box ul { margin-left: 20px;}
+.related-box li { margin-bottom: 8px;}
+.related-box a { color: #008ba3; font-weight: bold; text-decoration: none;}
+.related-box a:hover { text-decoration: underline;}
+.comment-section { background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); margin-top: 40px;}
+.comment-section h2 { margin-bottom: 20px; font-size: 22px; color: #1a1a1a;}
+ </style>
 </head>
 <body>
-
 <header>
         <div class="header-container">
             <a href="index.html" style="text-decoration: none;"><div class="site-logo">Disney<span>Magic</span> Gallery</div></a>
@@ -101,28 +77,124 @@ header h1 span , header .site-logo span {
     <nav class="global-nav">
         <div class="nav-container">
             <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="index.html#diagnosis"><i class="fas fa-magic"></i> コース診断</a>
             <a href="parade.html"><i class="fas fa-book-open"></i> パークガイド</a>
             <a href="photo_gallery.html"><i class="fas fa-images"></i> フォトギャラリー</a>
-            <a href="map.html"><i class="fas fa-map-marker-alt"></i> 食べ歩きマップ</a>
+            <a href="food_top.html"><i class="fas fa-utensils"></i> レストラン・フード</a>
             <a href="couple.html"><i class="fas fa-heart"></i> カップル向け情報</a>
-            <a href="movie_list.html"><i class="fas fa-film"></i> 映画・考察</a>
+            <a href="movie_list.html" class="active"><i class="fas fa-film"></i> 映画・考察</a>
             <a href="minigame.html"><i class="fas fa-gamepad"></i> ミニゲーム</a>
             <a href="showcase.html"><i class="fas fa-trophy"></i> 投稿企画</a>
         </div>
     </nav>
 
-    <main>
-        <div class="main-content">
-            <article class="article-card">
-                <img src="images/dsc-5661-2.jpg" alt="ズートピア" class="movie-hero">
-                <h1>ズートピア：多様性と夢の考察</h1>
-                <div class="article-body">
-                    <p>この映画において、「誰でも何にでもなれる」という街ズートピアの理想は、大きな意味を持っていると感じます。肉食動物と草食動物が共に暮らすこの街は、ただ賑やかなだけでなく、ジュディとニックが偏見や思い込みを乗り越えていく姿そのものが具現化したものです...</p>
-                </div>
-            </article>
+    
+<div class="container">
+<main class="main-content">
+<article>
+<div class="article-header">
+<span class="article-category">MOVIE ANALYSIS</span>
+<h1 class="article-title">『ズートピア』はなぜ大人の心にも刺さるのか？「誰でも何にでもなれる」の裏側にある偏見と和解の物語</h1>
+<div class="article-meta">
+<span><i class="far fa-clock"></i> 2026.12.10 更新</span>
+<span><i class="fas fa-user-edit"></i> by まい</span>
+</div>
+</div>
 
-            <!-- 感想投稿エリア -->
-            <section class="comment-section">
+<img src="images/dsc-5661-2.jpg" alt="ニック・ワイルドのクローズアップ（後方にジュディ）" class="hero-image">
+
+<div class="article-body">
+ <div class="notice-box">
+<p><strong>※この記事は『ズートピア』（2016年公開）の結末を含むネタバレ考察です。未鑑賞の方はご注意ください。</strong></p>
+<p>当サイトは非公式ファンサイトです。東京ディズニーリゾート公式サイトではありません。</p>
+</div>
+
+<p>「誰でも何にでもなれる」。2016年公開のディズニー長編アニメーション『ズートピア』のキャッチコピーであり、作中の街ズートピアが掲げる理想です。肉食動物と草食動物が共に暮らすこの街は、ただ賑やかなだけでなく、ジュディとニックが偏見や思い込みを乗り越えていく姿そのものが具現化した場所でもあります。</p>
+<p>現行ページの書きかけの文章は、まさにここで途切れていました。でも、考えてみてください。もし本当に「誰でも何にでもなれる」街なら、ジュディはあんなに苦労しなかったはずですし、ニックが詐欺まがいの商売で生きる必要もなかったはずです。この映画が公開から年月を経ても色褪せないのは、理想を歌い上げるだけの作品ではないから。理想の裏側にある「現実の痛み」を、真正面から描いた作品だからです。</p>
+<p>子ども向けの楽しいバディ・コップ映画の顔をしながら、その実、偏見・差別・恐怖の扇動といった、きわめて現代的なテーマを内包した『ズートピア』。今回は、その構造を一歩ずつ掘り下げていきます。</p>
+
+<h2>1. 「誰でも何にでもなれる」は本当か？理想と現実のギャップ</h2>
+<p>物語の出発点は、田舎町バニーバローで育ったウサギのジュディ・ホップスが、「ウサギ初の警察官になる」という夢を叶える場面です。彼女は警察学校を首席で卒業し、夢の街ズートピアへやって来ます。しかし、現実は冷たい。配属先で任されたのは駐車違反の取り締まり。署長ボゴは、ジュディの実力ではなく「ウサギだから」という理由で彼女を現場に出そうとしません。</p>
+<p>ここに、この映画の最初の仕掛けがあります。ズートピアは「誰でも何にでもなれる」と標榜しながら、実際には「種族ごとにふさわしい役割」が暗黙のうちに決まっている街なのです。駅に降り立ったジュディを迎える華やかな街並みと、歌姫ガゼルの「Try Everything」の高揚感。その輝きと、その後の落差。このギャップこそが、本作が最後まで描き続けるテーマの芯です。</p>
+
+<div class="point-box">
+<h4><i class="fas fa-balance-scale"></i> 理想の街の「建前」と「本音」</h4>
+<ul>
+<li>建前：種族に関係なく、誰でも何にでもなれる</li>
+<li>本音：ウサギは農家か駐車監視員、キツネは信用できない、肉食動物は「本能」で危険——といったレッテルが社会の隅々に染みついている</li>
+<li>ジュディ自身もまた、この「本音」と無関係ではいられなかった（第2章へ）</li>
+</ul>
+</div>
+
+<p>大切なのは、映画がこのギャップを「悪い誰か」のせいにしていないことです。ボゴ署長は悪人ではありません。彼は組織の論理の中で動いているだけです。偏見とは、特定の悪人が持つものではなく、社会の空気のように漂い、善良な人々の判断をも静かに歪めていくもの——。映画は序盤から、その前提を丁寧に積み上げていきます。</p>
+
+<h2>2. ジュディもまた、偏見の持ち主だった</h2>
+<p>本作が一級のドラマである最大の理由は、主人公ジュディが「偏見と戦う正義の味方」としてだけ描かれていない点にあります。</p>
+<p>行方不明事件の捜査でニックと組むことになったジュディは、彼を脅して協力させます。キツネは嘘つきで信用できない——その思い込みを、彼女自身が行動の前提にしているのです。そして事件解決後の記者会見。彼女は「肉食動物が凶暴化するのは、彼らの生物学的な本能かもしれない」と発言してしまいます。悪意はなかった。むしろ事件を説明しようと、善意で口にした言葉でした。しかしその発言は、街中の肉食動物への恐怖と差別を一気に加速させ、親友となったはずのニックの心をも深く傷つけました。</p>
+
+<div class="thought-block">
+<p><strong>善意の言葉が人を傷つけるとき</strong></p>
+<p>ジュディの失言は、「差別は悪人だけがするもの」という私たちの思い込みへの、静かな反論です。知識として「偏見はいけない」と分かっている人でも、無意識の前提が言葉の端々に漏れ出すことがある。そして傷つける側は、多くの場合、傷つけたことにすら気づかない。この残酷なほどリアルな描写があるからこそ、終盤の謝罪の場面があれほど胸を打つのだと思います。</p>
+</div>
+
+<p>注目したいのは、ジュディの偏見が「キツネへの恐怖」として幼少期に植え付けられた経験に根ざしている点です。子どもの頃、ギデオン・グレイに傷つけられた記憶。彼女がキツネ撃退スプレーを手放せないのは、合理的な警戒であると同時に、過去の経験が作った心の壁でもあります。偏見は生まれつきの悪意ではなく、経験と環境が育ててしまうもの。だからこそ、それは誰の心にも巣食い得るのです。</p>
+
+<h2>3. ニックの過去：レッテルは、人を「レッテル通り」にしてしまう</h2>
+<p>ジュディの偏見の向こう側にいるのが、キツネのニック・ワイルドです。彼はいつも皮肉な笑みを浮かべ、世の中を斜に構えて見ている詐欺師。なぜ彼がこんな生き方を選んだのかは、中盤の回想で明かされます。</p>
+<p>子どもの頃のニックは、「みんなの役に立ちたい」と願う真っ直ぐな少年でした。スカウトに入団した歓迎の場面で、彼は他の動物たちから口輪をはめられ、「キツネは信用できない」という言葉を浴びせられます。何も悪いことをしていないのに。ただキツネであるという、ただそれだけの理由で。</p>
+<p>この場面が突きつけるのは、「レッテルは人をレッテル通りの人間に変えてしまう」という恐ろしい因果です。「どうせ何をやっても信用されないのなら、期待される通りの"ずるいキツネ"でいてやる」。ニックの詐欺師としての人生は、社会が彼に貼ったラベルへの、彼なりの適応であり、復讐であり、諦めでもあったのです。</p>
+<p>ジュディとニックは、実は鏡合わせの存在です。レッテルを跳ね除けようと歯を食いしばってきた者と、レッテルに抗うことをやめてしまった者。2人が捜査を通して互いの傷に触れていく過程こそ、本作の物語の背骨です。だからこそ、記者会見でのジュディの発言は、ニックにとって二重の裏切りでした。「あの子は他の連中とは違う」と信じかけた相手が、結局は同じ目で自分を見ていたのだと知ってしまったからです。</p>
+
+<h2>4. ナイトハウラー事件の構造：恐怖は「作られる」</h2>
+<p>物語の軸である行方不明事件と肉食動物の凶暴化。その原因は、凶暴化を誘発する成分を持つ花「ナイトハウラー（ヨルハウラー）」でした。ここで重要なのは、凶暴化が肉食動物の「本能」ではなかったという点です。事件は自然現象ではなく、人為的に仕組まれたものでした。</p>
+<p>構造を整理すると、こうなります。</p>
+
+<div class="point-box">
+<h4><i class="fas fa-list"></i> ナイトハウラー事件の構図</h4>
+<ul>
+<li>実行の仕掛け：ナイトハウラーの成分を撃ち込まれた肉食動物が次々に凶暴化する</li>
+<li>社会の反応：メディアが「肉食動物の本能か」と報じ、市民の恐怖が膨らむ</li>
+<li>結果：人口の約9割を占める草食動物と、1割の肉食動物との間に、深い分断が生まれる</li>
+<li>漁夫の利：恐怖と分断の中で、「秩序を取り戻す存在」への支持が集まる</li>
+</ul>
+</div>
+
+<p>これは、現実社会でも繰り返し見られる構図です。恐怖は、それ自体よりも「恐怖を利用する者」によって何倍にも増幅される。ジュディの失言はその引き金の一部になりましたが、彼女は意図せざる加担者でしかありません。恐怖の物語には、いつもそれを必要とする設計者がいる。本作の黒幕は、その設計図を描いた人物でした。</p>
+
+<h2>5. ベルウェザーの企み：副市長という「見えにくい場所」から</h2>
+<p>黒幕は、副市長ドーン・ベルウェザー。羊である彼女は、いつもライオンハート市長にぞんざいに扱われ、物置同然の小さなオフィスに押し込められていた人物です。その「見えにくさ」こそが、彼女の武器でした。誰もが彼女を「無害な小動物」と見なしていたからこそ、計画は誰にも気づかれなかったのです。</p>
+<p>彼女の動機は、「いつも虐げられてきた小さな動物たちが、肉食動物への恐怖を束ねて権力を握る」という倒錯した復讐です。見逃せないのは、ベルウェザー自身も差別の被害者だという事実。しかし映画は、被害者であることを免罪符にはしません。傷つけられた経験は、他者を傷つける理由にはならない——。傷を抱えながら警察官を目指したジュディと、傷を復讐の燃料に変えたベルウェザー。2人の対比が、このテーマを静かに照らし出しています。</p>
+<p>もうひとつ皮肉なのは、「羊は大人しくて無害」というステレオタイプを、観客である私たち自身もどこかで信じていたはずだということです。その思い込みを利用してどんでん返しが成立すること自体が、「ステレオタイプで世界を見ているのは誰か」という問いを観客に突き返してきます。</p>
+
+<h2>6. 謝罪と和解：この映画が「大人の物語」である理由</h2>
+<p>事件の真相にたどり着いたジュディは、警察を辞め、実家に帰ってニンジン農家を手伝っています。夢を叶え、事件を解決しながら、自分の言葉が街と友人を傷つけた責任から逃げなかった。その彼女が再び立ち上がるきっかけは、かつて自分を傷つけたギデオン・グレイとの再会でした。いじめっ子だった彼は、謝罪の言葉とともに、ナイトハウラーの正体につながる決定的な手がかりをくれます。「変われる」という映画の主張は、端役に思えた彼の変化によっても、静かに裏書きされているのです。</p>
+<p>そして、橋の下での謝罪の場面。ジュディは言い訳をしません。「私はひどい友達だった。思い込みにとらわれていた」と、自分の過ちをそのまま言葉にします。ニックが彼女を許すのは、ジュディが完璧な善人だからではありません。過ちを認め、変わろうとする姿を見たからです。</p>
+
+<div class="thought-block">
+<p><strong>まいの考察——「Try Everything」が意味するもの</strong></p>
+<p>ガゼルの歌う主題歌「Try Everything」は、ジュディの応援歌であると同時に、失敗した者の再起の歌でもあるように思います。「何度転んでも、また挑戦する」。この映画が描くのは、偏見のない完璧な社会ではなく、偏見を持ってしまった人間が、それでも認め、謝り、変わろうとする社会の姿です。理想は「間違えないこと」ではなく「間違いから始め直せること」。そこにこそ、本作の成熟したメッセージがあると感じます。</p>
+</div>
+
+<p>私自身が一番心に残っているのは、ニックが子どもの頃の口輪の回想場面です。「どうせレッテル通りに見られるなら、その通りになってやる」——あの痛みが、ニックの皮肉っぽさや斜に構えた態度の理由を、一気に腑に落としてくれました。初めて観たときはジュディの物語だと思っていたのに、観終わる頃には「ニックの物語でもあった」と感じた、私にとっての転換点の場面です。だからこそ終盤、ニックがジュディを許す場面の重みが何倍にも増すのだと思います。</p>
+
+<h2>まとめ：乗り越えていく姿は、街そのものの姿だった</h2>
+<p>冒頭で引用した現行ページの言葉を、もう一度引いて締めくくりたいと思います。ズートピアという街は、「ジュディとニックが偏見や思い込みを乗り越えていく姿そのものが具現化したもの」です。理想の街は、完成されたユートピアとして最初から存在するのではありません。傷つけ、傷つき、謝り、許し、また一緒に歩き出す。そういう営みの積み重なりの中で少しずつ育っていくものなのだと思います。</p>
+<p>だから『ズートピア』は、子どもには痛快な冒険譚として、大人には自らの無意識を映す鏡として、二度おいしい作品です。観終わったあと、「自分は誰に、どんなレッテルを貼っていただろう」と静かに振り返りたくなる。そんな映画は、そう多くありません。まだ観ていない方はもちろん、一度観た方も、ぜひこの視点でもう一度観返してみてください。ジュディとニックの和解の場面が、きっと初回とは違って見えるはずです。</p>
+<p>みなさんは『ズートピア』のどの場面が心に残っていますか？よければ下のコメント欄で、あなたの考察も聞かせてください。</p>
+
+<div class="related-box">
+<h4><i class="fas fa-book-open"></i> あわせて読みたい</h4>
+<ul>
+<li><a href="movie_tangled.html">『塔の上のラプンツェル』考察：ランタンの光と「夢」が変わる瞬間</a></li>
+<li><a href="article6.html">【深層考察】なぜ『ノートルダムの鐘』はDオタを魅了し続けるのか？光と闇が紡ぐ名作の真実</a>（「偏見と受け入れること」というテーマが通底する考察記事）</li>
+<li><a href="movie_list.html">映画・考察一覧</a></li>
+</ul>
+</div>
+</div>
+</article>
+
+<!-- 感想投稿エリア -->
+<section class="comment-section">
     <h2>みんなの感想・考察</h2>
     
     <div id="disqus_thread"></div>
@@ -148,31 +220,40 @@ header h1 span , header .site-logo span {
     </script>
     <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
 </section>
-        </div>
+</main>
 
-        <aside class="sidebar">
-            <!-- 既存のサイドバーと同じものを配置 -->
+<aside class="sidebar">
             <div class="sidebar-widget">
-                <h4 class="sidebar-title"><i class="fas fa-user-circle"></i> Profile</h4>
-                <p>「好きなものを好きなだけ」を大切に、Disneyの世界を追いかけています。パークの風景やパレードの一瞬を切り取るのが大好きなカメラマンです。100人規模の写真サークルで代表を務めた経験を活かし、Nikonのミラーレス一眼で撮影しています。アトラクションの裏側にあるBGS（バックグラウンドストーリー）の探求も趣味のひとつ。ここでは、Instagramに載せきれない濃い情報をお届けします！DMでの交流も大歓迎です◎</p>
+                <h4 class="sidebar-title">Profile</h4>
+                <div style="text-align: center;">
+                    <img src="images/profile-icon.jpg" alt="まい" style="width: 100px; height: 100px; border-radius: 50%; margin-bottom: 15px; object-fit: cover; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                    <p style="font-size: 13px; color: #555; text-align: left; line-height: 1.7;">
+                        <strong>まい🎀</strong><br>
+                        「好きなものを好きなだけ」を大切に、Disneyの世界を追いかけています。パークの風景やパレードの一瞬を切り取るのが大好きなカメラマンです。100人規模の写真サークルで代表を務めた経験を活かし、Nikonのミラーレス一眼で撮影しています。アトラクションの裏側にあるBGS（バックグラウンドストーリー）の探求も趣味のひとつ。ここでは、Instagramに載せきれない濃い情報をお届けします！DMでの交流も大歓迎です◎
+                    </p>
+                </div>
+            </div>
+
+            <div class="sidebar-widget">
+                <h4 class="sidebar-title">Popular Articles</h4>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 20px; border-bottom: 1px dashed #eaeaea; padding-bottom: 15px;">
+                        <a href="article5.html" style="text-decoration: none; color: #333; font-size: 14px; font-weight: bold; display: block; line-height: 1.4; transition: color 0.3s;" onmouseover="this.style.color='#00bcd4'" onmouseout="this.style.color='#333'">【マニアの視点】待ち時間ゼロのエンタメ！ディズニーシーを歩いて味わう究極のトリビア8選</a>
+                    </li>
+                    <li style="margin-bottom: 20px; border-bottom: 1px dashed #eaeaea; padding-bottom: 15px;">
+                        <a href="article4.html" style="text-decoration: none; color: #333; font-size: 14px; font-weight: bold; display: block; line-height: 1.4; transition: color 0.3s;" onmouseover="this.style.color='#00bcd4'" onmouseout="this.style.color='#333'">【マニアの頭脳】ソアリンもトイマニも！激混みアトラクションを1日で制覇する究極の立ち回り</a>
+                    </li>
+                    <li style="margin-bottom: 10px;">
+                        <a href="article2.html" style="text-decoration: none; color: #333; font-size: 14px; font-weight: bold; display: block; line-height: 1.4; transition: color 0.3s;" onmouseover="this.style.color='#00bcd4'" onmouseout="this.style.color='#333'">【完全保存版】スマホでプロ級！夜のシンデレラ城をエモく撮る3つの裏技</a>
+                    </li>
+                </ul>
             </div>
         </aside>
-    </main>
+</div>
 
 <footer>
-        <div style="margin-bottom: 20px; display: flex; justify-content: center; gap: 25px;">
-            <!-- Instagramリンク -->
-            <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; width: 45px; height: 45px; border-radius: 50%; color: #fff; background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aec 90%); font-size: 22px; text-decoration: none; transition: transform 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
-                <i class="fab fa-instagram"></i>
-            </a>
-            <!-- X (Twitter) リンク -->
-            <a href="https://x.com/mai_disney_1118?s=11" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; width: 45px; height: 45px; border-radius: 50%; color: #fff; background-color: #111; font-size: 20px; text-decoration: none; transition: transform 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
-                <i class="fa-brands fa-x-twitter"></i>
-            </a>
-        </div>
-        <p>&copy; 2026 Disney Magic Gallery by まい. All Rights Reserved.</p>
+        <p>&copy; 2026 Disney Magic Gallery. All Rights Reserved.</p>
         <p style="font-size: 12px; margin-top: 15px;"><a href="privacy.html" style="color: #ccc; text-decoration: none;">プライバシーポリシー</a> ｜ <a href="about.html" style="color: #ccc; text-decoration: none;">運営者情報</a> ｜ <a href="contact.html" style="color: #ccc; text-decoration: none;">お問い合わせ</a></p>
-        <p style="font-size: 11px; margin-top: 10px; color: #555;">当サイトは非公式のファンサイトであり、株式会社オリエンタルランドおよびウォルト・ディズニー・カンパニーとは一切関係ありません。</p>
             <p style="font-size: 11px; margin-top: 10px;">当サイトは非公式ファンサイトです。東京ディズニーリゾート公式サイトではありません。｜ Instagram: <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer">@mai_._._disney</a></p>
     </footer>
 </body>

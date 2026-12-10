@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mai-gallery.com/sitemap.xml

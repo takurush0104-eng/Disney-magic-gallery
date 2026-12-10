@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8581304611147220" crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Disney Magic Galleryの記事一覧ページです。撮影テクニック、パーク攻略、BGS・トリビア、映画考察、レストラン・フード、カップル向け情報まで、全記事をカテゴリ別にまとめました。">
+    <title>記事一覧 | Disney Magic Gallery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* 基本スタイル */
+        /* ヘッダーのスタイル */
+header {
+    background-color: #ffffff;
+    padding: 20px 0 10px;
+    text-align: center;
+    border-bottom: 1px solid #eaeaea;
+}
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+header h1 , header .site-logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1a1a1a;
+    letter-spacing: 1px;
+}
+header h1 span , header .site-logo span {
+    color: #00bcd4; /* Magicの部分の色 */
+}
+
+/* ナビゲーションメニューのスタイル */
+.global-nav {
+    background-color: #ffffff;
+    border-bottom: 1px solid #eaeaea;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 10px 0;
+}
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 0 20px;
+    flex-wrap: wrap; /* スマホなどで折り返す設定 */
+}
+.nav-container a {
+    text-decoration: none;
+    color: #555; /* 通常時の文字色（グレー） */
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.3s ease; /* ふわっと色が変わるアニメーション */
+}
+
+/* マウスを乗せた時(hover) と 現在いるページ(active) の色 */
+.nav-container a:hover, 
+.nav-container a.active {
+    color: #00bcd4; /* アクティブ時の文字色（青緑） */
+}
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.6; }
+
+        /* ヘッダー */
+        header { background-color: #ffffff; padding: 20px 0 10px; text-align: center; border-bottom: 1px solid #eaeaea; }
+        .header-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: center; align-items: center; }
+        header h1 , header .site-logo { font-size: 24px; font-weight: 700; color: #1a1a1a; letter-spacing: 1px; margin: 0; text-decoration: none; }
+        header h1 span , header .site-logo span { color: #00bcd4; }
+
+        /* ナビゲーションメニュー（ここが抜けていました！） */
+        .global-nav { background-color: #ffffff; border-bottom: 1px solid #eaeaea; position: sticky; top: 0; z-index: 100; padding: 10px 0; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: center; gap: 20px; padding: 0 20px; flex-wrap: wrap; }
+        .nav-container a { text-decoration: none; color: #555; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; transition: color 0.3s; }
+        .nav-container a:hover, .nav-container a.active { color: #0077ff; }
+
+        /* メインコンテンツ */
+        .main-content { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .section-title { text-align: center; margin-bottom: 40px; }
+        
+        /* ギャラリー */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; }
+        .gallery-item { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.05); transition: 0.3s; }
+        .gallery-item:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12); }
+        .image-wrapper { height: 250px; overflow: hidden; }
+        .image-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .gallery-item:hover .image-wrapper img { transform: scale(1.08); }
+        .item-info { padding: 25px; }
+        .item-title { font-size: 19px; font-weight: 700; margin-bottom: 10px; }
+        
+        /* フッター */
+        footer { background-color: #1a1a1a; color: #888; padding: 40px; text-align: center; margin-top: 60px; }
+        /* ボトムウィジェット（プロフィール＆広告） */
+        .bottom-widgets {
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            padding: 0 20px;
+            display: flex;
+            gap: 30px;
+        }
+        .bottom-profile, .bottom-ad {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            flex: 1;
+        }
+        .bottom-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+            color: #333;
+        }
+        .profile-content { display: flex; gap: 20px; align-items: center; }
+        
+        /* 画像を綺麗な円形にする設定 */
+        .profile-content img { 
+            width: 70px; 
+            height: 70px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .profile-text { font-size: 13px; color: #555; line-height: 1.6; }
+        .ad-banner-small { background-color: #eee; height: 100px; display: flex; align-items: center; justify-content: center; color: #aaa; font-size: 12px; border-radius: 8px; }
+
+        @media (max-width: 768px) {
+            .bottom-widgets { flex-direction: column; }
+            .profile-content { flex-direction: column; text-align: center; }
+        }
+   
+/* カテゴリ見出し・カテゴリ内リンク */
+.category-title { font-size: 24px; font-weight: 700; margin: 50px 0 25px; padding-left: 14px; border-left: 5px solid #00bcd4; color: #1a1a1a;}
+.category-title:first-of-type { margin-top: 10px;}
+.cat-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 10px;}
+.cat-nav a { background: #fff; border: 1px solid #e0e0e0; border-radius: 999px; padding: 8px 18px; font-size: 14px; font-weight: 600; color: #555; text-decoration: none; transition: 0.3s;}
+.cat-nav a:hover { background: #00bcd4; color: #fff; border-color: #00bcd4;}
+.item-desc { font-size: 14px; color: #666;}
+</style>
+</head>
+<body>
+<header>
+        <div class="header-container">
+            <a href="index.html" style="text-decoration: none;"><div class="site-logo">Disney<span>Magic</span> Gallery</div></a>
+        </div>
+    </header>
+
+    <nav class="global-nav">
+        <div class="nav-container">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+ <a href="articles.html" class="active"><i class="fas fa-list"></i> 記事一覧</a>
+            <a href="parade.html"><i class="fas fa-book-open"></i> パークガイド</a>
+            <a href="photo_gallery.html"><i class="fas fa-images"></i> フォトギャラリー</a>
+            <a href="food_top.html"><i class="fas fa-utensils"></i> レストラン・フード</a>
+            <a href="couple.html"><i class="fas fa-heart"></i> カップル向け情報</a>
+            <a href="movie_list.html"><i class="fas fa-film"></i> 映画・考察</a>
+            <a href="minigame.html"><i class="fas fa-gamepad"></i> ミニゲーム</a>
+            <a href="showcase.html"><i class="fas fa-trophy"></i> 投稿企画</a>
+        </div>
+    </nav>
+    
+        <main class="main-content">
+        <div class="section-title">
+            <h1>All Articles</h1>
+            <p>Disney Magic Gallery の全51記事をカテゴリ別にまとめました</p>
+        </div>
+
+        <div class="cat-nav">
+                <a href="#cat-1"><i class="fas fa-camera"></i> 撮影テクニック</a>
+                <a href="#cat-2"><i class="fas fa-map-marked-alt"></i> パーク攻略・ガイド</a>
+                <a href="#cat-3"><i class="fas fa-landmark"></i> BGS・トリビア</a>
+                <a href="#cat-4"><i class="fas fa-film"></i> 映画・考察</a>
+                <a href="#cat-5"><i class="fas fa-utensils"></i> レストラン・フード</a>
+                <a href="#cat-6"><i class="fas fa-heart"></i> カップル向け情報</a>
+                <a href="#cat-7"><i class="fas fa-gamepad"></i> 遊び・企画</a>
+        </div>
+
+        <h2 class="category-title" id="cat-1">撮影テクニック</h2>
+        <div class="gallery-grid">
+            <article class="gallery-item">
+                <a href="article.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/dsc-3555.jpg" alt="パレード撮影の設定"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">Dパレード撮影の設定公開！シャッタースピードの正解は？</h4>
+                        <p class="item-desc">パレードでブレない一枚を撮るための、シャッタースピードやAF設定など普段使っている数値とコツを公開します。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="zfc_parade_settings.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/zfc-parade-hero.jpg" alt="Nikon Zfcでパレードを撮る設定"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">Nikon Zfcでパレードを撮る設定｜物理ダイヤルとシーン別設定表</h4>
+                        <p class="item-desc">Zfcの物理ダイヤルを使いこなす、昼・夕方・夜のシーン別設定表。AF設定や手ブレ対策まで実機の操作に落として解説。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="lens_guide.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/lens-guide-hero.jpg" alt="レンズの使い分けガイド"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">ディズニーで使うレンズの使い分け｜場面別おすすめガイド</h4>
+                        <p class="item-desc">パレードの望遠、夜に効く明るい単焦点、グリーティングの標準域まで、場面別に焦点距離とF値の目安を解説します。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="parade_spots.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/parade-spots-hero.jpg" alt="パレード撮影スポット比較"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">パレード撮影スポット比較｜場所ごとに変わる背景・光・必要なレンズ</h4>
+                        <p class="item-desc">城前プラザ・出発地点・終点側など、スポット別の背景・光・必要なレンズを比較。初めて向けのおすすめ3か所も紹介。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="article2.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/gallery-t2.jpg" alt="夜のシンデレラ城の撮り方"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">夜のシンデレラ城の撮り方｜スマホ3つの裏技＋Nikon Zfc実践設定と撮影スポット比較</h4>
+                        <p class="item-desc">スマホで白飛ばしせず撮る3つの裏技と、Zfcの実践設定・スポット比較、スマホとの撮り比べまで解説します。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="fireworks_night.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/fireworks-night-hero.jpg" alt="花火と夜景の手持ち撮影"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">三脚なしで撮るディズニーの花火と夜景｜手持ち撮影の設定とタイミング</h4>
+                        <p class="item-desc">三脚なし・手持ち前提で花火と夜景を撮る実践ガイド。基本設定、タイミングの読み方と連写、構図、スマホでの割り切り方まで。</p>
+                    </div>
+                </a>
+            </article>
+        </div>
+
+        <h2 class="category-title" id="cat-2">パーク攻略・ガイド</h2>
+        <div class="gallery-grid">
+            <article class="gallery-item">
+                <a href="parade.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/in-parade-2.jpg" alt="パーク深掘りガイド"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">パーク深掘りガイド</h4>
+                        <p class="item-desc">アトラクションの攻略から、知る人ぞ知るBGS（バックグラウンドストーリー）、パレードの観賞術まで。パークを深く楽しむための知識をまとめています。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="article3.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/dsc-0884.jpg" alt="パレード待ち時間の攻略ルート"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">パレード待ち時間を劇的に減らす攻略ルート｜場所別おすすめ待ち始め時刻つき</h4>
+                        <p class="item-desc">場所別の待ち始め時刻の目安、パレードを軸にした1日のモデルスケジュール、短い待ちで済ませる妥協ラインまでまとめました。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="article4.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/dsc-5996.jpg" alt="ソアリン＆トイマニ攻略"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">ソアリン＆トイマニ両方乗る！ディズニーシーの立ち回り完全ガイド</h4>
+                        <p class="item-desc">DPAの取り方、朝の同時進行、分単位のスケジュール、20時以降の狙い目まで、両方楽しむ立ち回りを解説します。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="believe_guide.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/gallery-t1.jpg" alt="ビリーヴ鑑賞位置ガイド"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">待ち時間”30分”!! 長時間待てない方向けの究極の鑑賞位置</h4>
+                        <p class="item-desc">数時間の場所取りは厳しい…という方向けに、待ち時間30分でビリーヴを楽しめる鑑賞位置を紹介します。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="packing_list.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/packing-hero.jpg" alt="ディズニー持ち物リスト"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">ディズニー持ち物リスト｜常連のカバンの中身と、季節ごとに足すもの・抜くもの</h4>
+                        <p class="item-desc">常連のカバンの中身をそのまま公開。必須アイテム、カメラ機材、季節ごとに足すもの・抜くものまでチェックリスト形式で。</p>
+                    </div>
+                </a>
+            </article>
+        </div>
+
+        <h2 class="category-title" id="cat-3">BGS・トリビア</h2>
+        <div class="gallery-grid">
+            <article class="gallery-item">
+                <a href="article8.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/article8-hero.jpg" alt="TDLのBGS＆トリビア"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">ディズニーランド（TDL）の深すぎるBGS＆トリビア8選！</h4>
+                        <p class="item-desc">イマジニアたちが張り巡らせた、東京ディズニーランドの背景設定とトリビアを8つ厳選して紹介します。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="article5.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/article5-hero.jpg" alt="ディズニーシーのトリビア"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">待ち時間ゼロのエンタメ！ディズニーシーを歩いて味わう究極のトリビア8選</h4>
+                        <p class="item-desc">アトラクションに乗らなくても楽しめる、ディズニーシーを歩いて味わうトリビア8選です。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="article7.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/gallery-extra-05.jpg" alt="ファンタジースプリングスのBGS"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">ファンタジースプリングスの深すぎるBGS＆魔法の泉の秘密</h4>
+                        <p class="item-desc">第8のテーマポート「ファンタジースプリングス」のBGSと、「魔法の泉」の秘密を完全網羅します。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="frozensea_bgs.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/quiz-15.jpg" alt="フローズンキングダム解説"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">超小ネタを見ると分かる…暖かいアナ雪の世界</h4>
+                        <p class="item-desc">フローズンキングダムに詰め込まれた、キャラクターたちの「温かい日常」やスピンオフ短編の要素を解説します。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="article10.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/dsc-8544.jpg" alt="ネバーランドアドベンチャー考察"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">なぜジョンだけが誘拐されたのか？『ピーターパンのネバーランドアドベンチャー』に隠されたBGSと最後のセリフの真実</h4>
+                        <p class="item-desc">ロストキッズの一員となるアトラクションのBGSと、最後のセリフに隠された真実を考察します。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="article11.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/gallery-extra-02.jpg" alt="美女と野獣エリアのBGS"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">アトラクションに乗る前から物語は始まっている！『美女と野獣エリア』に隠されたチャプター構造と西の塔の野獣の影</h4>
+                        <p class="item-desc">美女と野獣エリアのチャプター構造と、西の塔に潜む野獣の影など、乗る前から始まる物語を解説します。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="haunted_mansion_bgs.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/card-haunted-night.jpg" alt="ホーンテッドマンションの真実"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">公式vs非公式!? ホーンテッドマンションの亡霊たちに隠された真実</h4>
+                        <p class="item-desc">花嫁コンスタンス、ヒッチハイキングゴースト、999人の亡霊。公式設定とファンの考察・都市伝説を区別して深掘りします。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="mysterious_bgs.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/quiz-13.jpg" alt="ミステリアスアイランド解説"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">舞台は"地図から消えた島"!? ネモ船長は何者？</h4>
+                        <p class="item-desc">プロメテウス火山のカルデラに広がるミステリアスアイランドと、ネモ船長の正体に迫ります。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="20000_leagues_bgs.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/card-crush-nemo.jpg" alt="海底2万マイル考察"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">海に沈んだ人類のロマンと、海底人の正体とは</h4>
+                        <p class="item-desc">ネモ船長が追い求めるアトランティスの仮説と、海底人の正体に迫る考察です。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="pirates_bgs.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/quiz-22.jpg" alt="カリブの海賊解説"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">聞き取れない声の正体と、海賊達の本当の目的</h4>
+                        <p class="item-desc">暗い水路に飛び交う「聞き取れない声」の正体と、海賊たちの本当の目的を解説します。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="pooh_bgs.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/pooh-hero.jpg" alt="ハニーハント解説"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">プーさんのハニーハントの入口は、なぜ本なのか？</h4>
+                        <p class="item-desc">私たちがどうやって100エーカーの森へ入り込むのか。入口が「本」である理由を解説します。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="splash_bgs.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/quiz-57.jpg" alt="スプラッシュマウンテン事前知識"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">スプラッシュマウンテンを満喫する為の事前知識</h4>
+                        <p class="item-desc">映画に登場しない完全オリジナルのBGSを、山から水が噴き出す理由や小動物たちの歴史から紐解きます。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="article6.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/quiz-56.jpg" alt="ノートルダムの鐘考察"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">なぜ『ノートルダムの鐘』はDオタを魅了し続けるのか？光と闇が紡ぐ名作の真実</h4>
+                        <p class="item-desc">異彩を放ち根強いファンを持つ1996年公開作を、光と闇のテーマから深層考察します。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="article9.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/card-woody.jpg" alt="ピクサー都市伝説の検証"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">トイ・ストーリー×インサイド・ヘッド！ピクサー作品が繋がる「隠された血縁関係」と都市伝説の真実</h4>
+                        <p class="item-desc">「ピクサー全作品同じ世界線説」の中でも議論を呼ぶ、アンディの母親をめぐる説を検証します。</p>
+                    </div>
+                </a>
+            </article>
+        </div>
+
+        <h2 class="category-title" id="cat-4">映画・考察</h2>
+        <div class="gallery-grid">
+            <article class="gallery-item">
+                <a href="movie_list.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/gallery-extra-04.jpg" alt="映画・考察一覧"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">映画・考察一覧</h4>
+                        <p class="item-desc">ディズニー映画の考察・感想記事の一覧ページ。作品ごとのテーマや演出を深掘りした考察記事へ案内します。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="movie_tangled.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/dsc-0944-2.jpg" alt="ラプンツェル"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">塔の上のラプンツェル</h4>
+                        <p class="item-desc">ランタンの光と「夢」が変わる瞬間を考察。ファンタジースプリングスのランタンフェスティバルとのつながりも紹介します。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="movie_zootopia.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/dsc-5661-2.jpg" alt="ズートピア"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">ズートピア</h4>
+                        <p class="item-desc">ジュディとニック双方が抱える偏見と和解の描き方。「誰でも何にでもなれる」の裏側を深掘りします。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="movie_peterpan.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/movie-peterpan-hero.jpg" alt="ピーター・パン"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">ピーター・パン</h4>
+                        <p class="item-desc">真の主人公はウェンディ。大人になるという選択を考察します。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="movie_pooh.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/movie-pooh-hero.jpg" alt="くまのプーさん"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">くまのプーさん 完全版</h4>
+                        <p class="item-desc">100エーカーの森と別れの物語。大人に刺さる理由を考察します。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="movie_frozen.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/movie-frozen-hero.jpg" alt="アナと雪の女王"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">アナと雪の女王</h4>
+                        <p class="item-desc">この映画が書き換えた「真実の愛」のかたちを考察します。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="movie_frozen2.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/movie-frozen2-hero.jpg" alt="アナと雪の女王2"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">アナと雪の女王2</h4>
+                        <p class="item-desc">エルサを呼ぶ「声」の正体と、自己発見の物語を考察します。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="movie_aladdin.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/movie-aladdin-hero.jpg" alt="イッツ・ア・スモールワールドの中東のシーン（『アラジン』の世界観イメージ）"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">アラジン</h4>
+                        <p class="item-desc">「ダイヤの原石」とは？嘘と自由を描く物語を読み解きます。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="movie_up.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/dsc-5712.jpg" alt="カールじいさんの空飛ぶ家"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">カールじいさんの空飛ぶ家</h4>
+                        <p class="item-desc">この映画が描く「手放す」という冒険を考察します。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="movie_sleepingbeauty.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/movie-sleepingbeauty-hero.jpg" alt="眠れる森の美女"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">眠れる森の美女</h4>
+                        <p class="item-desc">妖精と悪役が主役の異色作が色褪せない理由を考察します。</p>
+                    </div>
+                </a>
+            </article>
+        </div>
+
+        <h2 class="category-title" id="cat-5">レストラン・フード</h2>
+        <div class="gallery-grid">
+            <article class="gallery-item">
+                <a href="food_top.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/in-food-top-3.jpg" alt="レストラン・フード総合ガイド"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">レストラン・フード総合ガイド</h4>
+                        <p class="item-desc">パレード待ち（地蔵）に最適な軽食から、休憩しやすい大箱レストラン、予約必須のショーレストランまで総合的に解説します。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="map.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/in-queen-of-heart-1.jpg" alt="レストラン・フードガイド"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">レストラン・フードガイド</h4>
+                        <p class="item-desc">ランドとシーのレストラン・食べ歩きフードをマップ形式で徹底解説します。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="restaurant_land.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/quiz-37.jpg" alt="ディズニーランド レストランガイド"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">ディズニーランド レストランガイド</h4>
+                        <p class="item-desc">地蔵の強い味方になる軽食から、広くて休憩しやすい大箱レストラン、予約必須の豪華ショーレストランまで、ランドの食を徹底解説。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="restaurant.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/in-restaurant-5.jpg" alt="ディズニーシー レストランガイド"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">ディズニーシー レストランガイド</h4>
+                        <p class="item-desc">サクッと休めるお店から、特別な日に訪れたい高級感あふれるお店まで、シーのおすすめレストランをエリア別にご紹介します。</p>
+                    </div>
+                </a>
+            </article>
+        </div>
+
+        <h2 class="category-title" id="cat-6">カップル向け情報</h2>
+        <div class="gallery-grid">
+            <article class="gallery-item">
+                <a href="couple.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/quiz-60.jpg" alt="カップル向け情報"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">カップル向け情報</h4>
+                        <p class="item-desc">写真スポットやレストラン、休憩ルートなど、大好きな人との特別な1日を最高の思い出にするための情報まとめです。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="couple_photo.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/gallery-extra-08.jpg" alt="カップル写真スポット攻略"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">写真スポット＆リンクコーデ攻略</h4>
+                        <p class="item-desc">二人でお揃いのコーデをして可愛い写真を撮るための、スポットとポーズの攻略です。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="couple_photo_land.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/in-couple-photo-land-2.jpg" alt="ランド編カップル写真スポット"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">カップル写真スポット＆リンクコーデ攻略</h4>
+                        <p class="item-desc">ポップで可愛らしいランドで、お揃いコーデの写真を撮るためのスポットとコツを紹介します。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="couple_photo_sea.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/gallery-extra-10.jpg" alt="シー編カップル写真スポット"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">大人な二人のためのエモい写真スポット＆バウンドコーデ術</h4>
+                        <p class="item-desc">映画のワンシーンのようなドラマチックな写真が撮れる、シーのロケーションとバウンドコーデ術です。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="couple_rest.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/in-restaurant-10.jpg" alt="カップル向けレストラン予約"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">失敗しないレストラン予約と休憩ルート</h4>
+                        <p class="item-desc">揉めやすい「食事難民」問題を避けるための、レストラン予約と休憩ルートの考え方です。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="couple_rest_land.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/in-queen-of-heart-1.jpg" alt="ランド編カップルレストラン"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">行列回避で大満足！カップル向けレストラン予約と休憩ルート</h4>
+                        <p class="item-desc">ランドのレストラン選びとルート構築で、行列を避けて最後まで笑顔で過ごすコツを解説します。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="couple_rest_sea.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/gallery-extra-12.jpg" alt="シー編カップルレストラン"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">記念日に最適！カップル向けレストラン予約とゆったり休憩ルート</h4>
+                        <p class="item-desc">大人なデートにぴったりのシーで、記念日に最適なレストラン予約とゆったり休憩ルートを紹介します。</p>
+                    </div>
+                </a>
+            </article>
+        </div>
+
+        <h2 class="category-title" id="cat-7">遊び・企画</h2>
+        <div class="gallery-grid">
+            <article class="gallery-item">
+                <a href="photo_gallery.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/gallery-t7.jpg" alt="フォトギャラリー"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">フォトギャラリー</h4>
+                        <p class="item-desc">パークで撮影した写真を集めたギャラリー。キャラクターや風景の一瞬を切り取った作品をテーマごとに展示しています。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="showcase.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/photo-115.jpg" alt="月間フォトショーケース"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">月間フォトショーケース</h4>
+                        <p class="item-desc">毎月テーマを決めて素敵なパーク写真をピックアップする月間企画。心が動かされた理由とともに写真を紹介します。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="minigame.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/quiz-1.jpg" alt="ディズニー・フォトクイズ"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">ディズニー・フォトクイズ</h4>
+                        <p class="item-desc">パレードのキャラクター写真から正解を導き出すフォトクイズ。ランダム出題で、あなたのディズニー愛が試されます。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="parallax.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/dsc-0884.jpg" alt="2.5Dパララックス"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">2.5D Parallax Magic</h4>
+                        <p class="item-desc">深度マップを使った2.5Dパララックスで、パークの写真が立体的に動く体験ができるページです。</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="gallery-item">
+                <a href="filter.html" style="text-decoration:none; color:inherit;">
+                    <div class="image-wrapper"><img src="images/gallery-extra-01.jpg" alt="魔法の現像＆デコレーション"></div>
+                    <div class="item-info">
+                        <h4 class="item-title">魔法の現像＆デコレーション</h4>
+                        <p class="item-desc">パークで撮った写真を魔法のように現像・デコレーションできるツールページです。</p>
+                    </div>
+                </a>
+            </article>
+        </div>
+    </main>
+ <!-- 記事下：プロフィール＆控えめな広告 -->
+    <div class="bottom-widgets">
+        <div class="bottom-profile">
+            <div class="bottom-title"><i class="fas fa-user-circle" style="color: #00bcd4;"></i> Profile</div>
+            <div class="profile-content">
+                <img src="images/profile-icon.jpg" alt="プロフィール">
+                <div class="profile-text">
+                    <strong>まい🎀</strong><br>
+                     「好きなものを好きなだけ」を大切に、Disneyの世界を追いかけています。パークの風景やパレードの一瞬を切り取るのが大好きなカメラマンです。100人規模の写真サークルで代表を務めた経験を活かし、Nikonのミラーレス一眼で撮影しています。アトラクションの裏側にあるBGS（バックグラウンドストーリー）の探求も趣味のひとつ。ここでは、Instagramに載せきれない濃い情報をお届けします！DMでの交流も大歓迎です◎
+                </div>
+            </div>
+        </div>
+        <div class="bottom-ad">
+            <div class="bottom-title" style="font-size: 12px; color: #999; border:none; padding:0; margin-bottom: 8px;">スポンサーリンク</div>
+            <div class="ad-banner-small">Google AdSense 広告エリア</div>
+        </div>
+    </div>
+<footer>
+        <div style="margin-bottom: 20px; display: flex; justify-content: center; gap: 25px;">
+            <!-- Instagramリンク -->
+            <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; width: 45px; height: 45px; border-radius: 50%; color: #fff; background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aec 90%); font-size: 22px; text-decoration: none; transition: transform 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <!-- X (Twitter) リンク -->
+            <a href="https://x.com/mai_disney_1118?s=11" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; width: 45px; height: 45px; border-radius: 50%; color: #fff; background-color: #111; font-size: 20px; text-decoration: none; transition: transform 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                <i class="fa-brands fa-x-twitter"></i>
+            </a>
+        </div>
+        <p>&copy; 2026 Disney Magic Gallery by まい. All Rights Reserved.</p>
+        <p style="font-size: 12px; margin-top: 15px;"><a href="privacy.html" style="color: #ccc; text-decoration: none;">プライバシーポリシー</a> ｜ <a href="about.html" style="color: #ccc; text-decoration: none;">運営者情報</a> ｜ <a href="contact.html" style="color: #ccc; text-decoration: none;">お問い合わせ</a></p>
+        <p style="font-size: 11px; margin-top: 10px; color: #555;">当サイトは非公式のファンサイトであり、株式会社オリエンタルランドおよびウォルト・ディズニー・カンパニーとは一切関係ありません。</p>
+            <p style="font-size: 11px; margin-top: 10px;">当サイトは非公式ファンサイトです。東京ディズニーリゾート公式サイトではありません。｜ Instagram: <a href="https://www.instagram.com/mai_._._disney/" target="_blank" rel="noopener noreferrer">@mai_._._disney</a></p>
+    </footer>
+</body>
+</html>

@@ -124,3 +124,9 @@ minigame.html のJSデータ（imageFolder = "images/" ＋ ファイル名）を
 | image-intake-20261210/raw/50.jpg | images/lens-guide-hero.jpg | ハロウィーン衣装のミニーの望遠クローズアップ（横長にクロップ）。lens_guide.html のアイキャッチ／parade.html のカード |
 
 最大幅1600px・JPEG品質80に変換。
+
+## N3 花火・夜景テクニック用に追加した画像（2026-12-10）
+
+| 元ファイル | 配置名 | 内容・用途 |
+|---|---|---|
+| images/gallery-t1.jpg（元は image-intake2-20261210/raw/t1.JPG） | images/fireworks-night-hero.jpg | 夜のパレードで踊るベルと野獣を横長にクロップ。fireworks_night.html のアイキャッチ／parade.html のカード |
